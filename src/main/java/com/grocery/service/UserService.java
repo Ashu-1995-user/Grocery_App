@@ -3,7 +3,7 @@ package com.grocery.service;
 
 import com.grocery.entity.AuthRequest;
 import com.grocery.entity.MobileNumberRequest;
-import com.grocery.entity.User;
+import com.grocery.entity.Users;
 import com.grocery.repository.UserRepository;
 import com.grocery.request.UserRquestDTO;
 import com.grocery.response.UserDTO;
@@ -30,7 +30,7 @@ public class UserService {
 
     // get
     public List<UserDTO> userList() {
-       List<User> users = userRepository.findAll();
+       List<Users> users = userRepository.findAll();
        List<UserDTO> userDTOS = new ArrayList<>();
        users.forEach(user -> {
            UserDTO dto = new UserDTO();
@@ -42,14 +42,14 @@ public class UserService {
 
     // create
     public String updateOTP(MobileNumberRequest request) {
-        User user = userRepository.findByMobileNumber(request.getMobileNumber());
+        Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         user.setOtp("1234");
         userRepository.save(user);
         return "OTP sent successfully.";
     }
 
     public String authenticateUser(AuthRequest request) throws Exception {
-        User user = userRepository.findByMobileNumber(request.getMobileNumber());
+        Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getMobileNumber(), request.getOtp()));
         } catch (Exception exception) {
