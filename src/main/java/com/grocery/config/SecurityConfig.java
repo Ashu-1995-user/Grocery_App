@@ -46,7 +46,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers("/authenticate", "/verifyOTP",
                         "/user/register", "/user/getDetails",
-                        "/user/update",  "/swagger-ui/**",
+                        "/user/update",  "/swagger-ui/**", "/user/getAddresses","/user/updateAddress",
                         "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

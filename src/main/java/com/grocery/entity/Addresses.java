@@ -2,10 +2,14 @@ package com.grocery.entity;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.*;
+import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.persistence.Entity;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import java.security.PrivateKey;
 import java.util.Date;
 
 @Data
@@ -25,6 +29,7 @@ public class Addresses {
     private String flatNo;
     private String buildingName;
     private String landmark;
+    private String pincode;
     private String status;
     private Integer isDefault;
 
@@ -33,4 +38,9 @@ public class Addresses {
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date modified;
+
+    @ManyToOne
+    @JoinColumn(name = "id")
+    @DBRef
+    private Users users;
 }
