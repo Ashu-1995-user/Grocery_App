@@ -1,7 +1,7 @@
 package com.grocery.controller;
 
 import com.grocery.entity.AuthRequest;
-import com.grocery.entity.MobileNumberRequest;
+import com.grocery.response.AuthenticationResponse;
 import com.grocery.service.UserService;
 import com.grocery.util.JwUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,21 +29,12 @@ public class AuthenticationController {
     }
 
     @PostMapping("/authenticate")
-    public String authentication(@RequestBody MobileNumberRequest request) {
-       return userService.updateOTP(request);
+    public AuthenticationResponse authentication(@RequestBody AuthRequest request) {
+       return userService.authenticate(request);
     }
 
     @PostMapping("/verifyOTP")
-    public String verifyOTP(@RequestBody AuthRequest authRequest) throws Exception {
-        /*try {
-            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(authRequest.getUserName(), authRequest.getPassword()));
-        }catch (Exception exception){
-            throw new Exception("Invalid Username/Password");
-        }*/
+    public AuthenticationResponse verifyOTP(@RequestBody AuthRequest authRequest) {
         return userService.authenticateUser(authRequest);
     }
-
-
-
-
 }
