@@ -2,8 +2,8 @@ package com.grocery.service;
 
 
 import com.grocery.entity.AuthRequest;
-import com.grocery.entity.MobileNumberRequest;
 import com.grocery.entity.Users;
+import com.grocery.exception.AppException;
 import com.grocery.repository.UserRepository;
 import com.grocery.request.UserRquestDTO;
 import com.grocery.response.AuthenticationResponse;
@@ -43,7 +43,7 @@ public class UserService {
     }
 
     public AuthenticationResponse authenticate(AuthRequest request) {
-        User user = userRepository.findByMobileNumber(request.getMobileNumber());
+        Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         user.setOtp("1234");
         userRepository.save(user);
         AuthenticationResponse response = new AuthenticationResponse();
@@ -52,7 +52,7 @@ public class UserService {
     }
 
     public AuthenticationResponse authenticateUser(AuthRequest request) {
-        User user = userRepository.findByMobileNumber(request.getMobileNumber());
+        Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUserName(), request.getOtp()));
         } catch (Exception exception) {

@@ -3,10 +3,12 @@ package com.grocery.service;
 import com.grocery.entity.Users;
 import com.grocery.enums.IsNotification;
 import com.grocery.enums.Status;
+import com.grocery.exception.AppException;
 import com.grocery.repository.UserRepository;
 import com.grocery.request.UserSignUpRequestDTO;
 import org.joda.time.DateTime;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -38,7 +40,7 @@ public class UserSignUpService {
 
             userRepository.save(users);
         } catch (Exception exception) {
-            System.err.println("Exception in newUserSignUp() : " + exception);
+            System.err.println("Exception in newUserSignUp() : " + exception.getMessage());
             throw new Exception("Unable to add new user");
         }
         return "Successfully added new user";

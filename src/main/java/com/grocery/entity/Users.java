@@ -19,12 +19,8 @@ import javax.persistence.*;
 @Entity
 @Document(collection = "users")
 public class Users {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private int id;
-
+    private String id;
     private String firstName;
     private String lastName;
     private String userName;
