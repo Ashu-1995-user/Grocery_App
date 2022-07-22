@@ -1,6 +1,6 @@
 package com.grocery.service;
 
-import com.grocery.entity.User;
+import com.grocery.entity.Users;
 import com.grocery.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,7 +17,7 @@ public class UserDetailsService implements org.springframework.security.core.use
 
     @Override
     public UserDetails loadUserByUsername(String userName) throws UsernameNotFoundException{
-        User user = userRepository.findByUserName(userName);
+        Users user = userRepository.findByUserName(userName);
         return new org.springframework.security.core.userdetails.User(user.getUserName(), user.getOtp(), new ArrayList<>());
     }
 }
