@@ -6,9 +6,11 @@ import com.grocery.entity.MobileNumberRequest;
 import com.grocery.entity.Users;
 import com.grocery.repository.UserRepository;
 import com.grocery.request.UserRquestDTO;
+import com.grocery.response.AuthenticationResponse;
 import com.grocery.response.UserDTO;
 import com.grocery.util.JwUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
@@ -40,22 +42,26 @@ public class UserService {
        return userDTOS;
     }
 
-    // create
-    public String updateOTP(MobileNumberRequest request) {
-        Users user = userRepository.findByMobileNumber(request.getMobileNumber());
+    public AuthenticationResponse authenticate(AuthRequest request) {
+        User user = userRepository.findByMobileNumber(request.getMobileNumber());
         user.setOtp("1234");
         userRepository.save(user);
-        return "OTP sent successfully.";
+        AuthenticationResponse response = new AuthenticationResponse();
+        response.setMessage("OTP sent successfully.");
+        return response;
     }
 
-    public String authenticateUser(AuthRequest request) throws Exception {
-        Users user = userRepository.findByMobileNumber(request.getMobileNumber());
+    public AuthenticationResponse authenticateUser(AuthRequest request) {
+        User user = userRepository.findByMobileNumber(request.getMobileNumber());
         try {
-            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(request.getMobileNumber(), request.getOtp()));
+            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUserName(), request.getOtp()));
         } catch (Exception exception) {
-            throw new Exception("Invalid Username/Password");
+            throw new AppException(exception.getMessage(), HttpStatus.UNAUTHORIZED);
         }
-        return jwUtil.generateToken(request.getUserName());
+        AuthenticationResponse response = new AuthenticationResponse();
+        response.setToken(jwUtil.generateToken(user.getUserName()));
+        response.setMessage("User Login Successfully.");
+        return response;
     }
 
 

@@ -17,7 +17,7 @@ public class UserDetailsService implements org.springframework.security.core.use
 
     @Override
     public UserDetails loadUserByUsername(String userName) throws UsernameNotFoundException{
-        Users user = userRepository.findByMobileNumber(userName);
-        return new org.springframework.security.core.userdetails.User(user.getMobileNumber(), user.getOtp(), new ArrayList<>());
+        Users user = userRepository.findByUserName(userName);
+        return new org.springframework.security.core.userdetails.User(user.getUserName(), user.getOtp(), new ArrayList<>());
     }
 }
