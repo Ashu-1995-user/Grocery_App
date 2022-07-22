@@ -1,18 +1,15 @@
 package com.grocery.entity;
 
-import com.grocery.enums.Gender;
-import com.grocery.enums.Role;
-import com.grocery.enums.Status;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import org.joda.time.DateTime;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import lombok.*;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.persistence.*;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import java.util.Date;
 
 @Data
+@ToString
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
@@ -33,11 +30,17 @@ public class Users {
     private int enableNotification;
     private String deviceToken;
     private String deviceType;
-    private DateTime lastLogin;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
+    private Date lastLogin;
+
     private String socialId;
     private String role;
     private String status;
-    private DateTime created;
-    private DateTime modified;
 
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
+    private Date created;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
+    private Date modified;
 }
