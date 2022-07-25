@@ -1,52 +1,81 @@
 package com.grocery.controller;
 
+import com.grocery.request.AddressRequestDTO;
+import com.grocery.request.AddressUpdateRequestDTO;
 import com.grocery.request.UserSignUpRequestDTO;
-import com.grocery.service.UserSignUpService;
+import com.grocery.request.UserUpdateRequestDTO;
+import com.grocery.response.CommonResponseDTO;
+import com.grocery.service.UsersService;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping(value = "/grocery")
-@Api(value = "grocery")
+@RequestMapping(value = "/user")
+@Api(value = "user")
 public class UsersController {
 
     @Autowired
-    UserSignUpService userSignUpService;
+    UsersService usersService;
 
     @ApiOperation(value = "New User SignUp", notes = "${UserSignUpController.userSignUpAction}")
-    @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Success"),
-            @ApiResponse(code = 400, message = "Client error"),
-            @ApiResponse(code = 500, message = "Server error")})
-    @PostMapping("/userSignUp")
-    public String userSignUpAction(
+    @PostMapping("/register")
+    public CommonResponseDTO userSignUpAction(
             @ApiParam(name = "UserDetails", value = "New user details", required = true)
             @RequestBody UserSignUpRequestDTO userSignUpRequestDTO) throws Exception {
-        return userSignUpService.newUserSignUp(userSignUpRequestDTO);
+        return usersService.newUserSignUp(userSignUpRequestDTO);
     }
 
-  /*  @ApiOperation(value = "Fetch existing user details", notes = "${UserSignUpController.getUserAction}")
-    @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Success"),
-            @ApiResponse(code = 400, message = "Client error"),
-            @ApiResponse(code = 500, message = "Server error")})
-    @PostMapping("/getUserDetails")
-    public Users getUserAction(
+    @ApiOperation(value = "Fetch existing user details", notes = "${UserSignUpController.getUserAction}")
+    @GetMapping("/getDetails")
+    public CommonResponseDTO getUserAction(
             @ApiParam(name = "userId", value = "user id", required = true)
-            @RequestParam Integer userId) throws Exception {
-        return userSignUpService.getUserDetails(userId);
+            @RequestParam(name = "userId") String userId) throws Exception {
+        return usersService.getUserDetails(userId);
     }
 
     @ApiOperation(value = "update existing user profile", notes = "${UserSignUpController.upadateUserAction}")
-    @ApiResponses(value = {
-            @ApiResponse(code = 200, message = "Success"),
-            @ApiResponse(code = 400, message = "Client error"),
-            @ApiResponse(code = 500, message = "Server error")})
-    @PutMapping("/updateUser")
-    public String upadateUserAction(
-            @ApiParam(name = "UserDetails", value = "user details for update", required = true)
+    @PutMapping("/update")
+    public CommonResponseDTO upadateUserAction(
+            @ApiParam(name = "UserUpdateDetails", value = "user details for update", required = true)
             @RequestBody UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
-        return userSignUpService.updateUserDetails(userUpdateRequestDTO);
-    }*/
+        return usersService.updateUserDetails(userUpdateRequestDTO);
+    }
+
+    @PutMapping("/delete/{id}")
+    public CommonResponseDTO deleteUser(@PathVariable String id) throws Exception
+    {
+        return usersService.deleteUserDetails(id);
+    }
+
+
+    @ApiOperation(value = "Add new Address", notes = "${UserSignUpController.addressDetails}")
+    @PostMapping("/addAddress")
+    public CommonResponseDTO addressDetails(
+            @ApiParam(name = "addressDetails", value = "Add new Address", required = true)
+            @RequestBody AddressRequestDTO addressDTO) throws Exception {
+        return usersService.newAddressDetails(addressDTO);
+    }
+
+    @ApiOperation(value = "Fetch list of addresses for a user", notes = "${UserSignUpController.getAddresses}")
+    @GetMapping("/getAddresses")
+    public CommonResponseDTO getAddresses(
+            @ApiParam(name = "userId", value = "user id", required = true)
+            @RequestParam(name = "userId") String userId) throws Exception {
+        return usersService.getActiveAddresses(userId);
+    }
+
+    @ApiOperation(value = "update existing user address", notes = "${UserSignUpController.upadateAddressAction}")
+    @PutMapping("/updateAddress")
+    public CommonResponseDTO upadateAddressAction(
+            @ApiParam(name = "UserUpdateDetails", value = "address details for update", required = true)
+            @RequestBody AddressUpdateRequestDTO addressUpdateRequestDTO) throws Exception {
+        return usersService.updateAddressDetails(addressUpdateRequestDTO);
+    }
+
+    @PutMapping("/deleteAddress/{id}")
+    public CommonResponseDTO deleteAddress(@PathVariable String id) throws Exception
+    {
+        return usersService.deleteAddressDetails(id);
+    }
 }

@@ -5,9 +5,7 @@ import com.grocery.entity.AuthRequest;
 import com.grocery.entity.Users;
 import com.grocery.exception.AppException;
 import com.grocery.repository.UserRepository;
-import com.grocery.request.UserRquestDTO;
 import com.grocery.response.AuthenticationResponse;
-import com.grocery.response.UserDTO;
 import com.grocery.util.JwUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,11 +13,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
-import java.util.List;
-
 @Service
-public class UserService {
+public class AuthenticationService {
 
     @Autowired
     UserRepository userRepository;
@@ -29,18 +24,6 @@ public class UserService {
 
     @Autowired
     JwUtil jwUtil;
-
-    // get
-    public List<UserDTO> userList() {
-       List<Users> users = userRepository.findAll();
-       List<UserDTO> userDTOS = new ArrayList<>();
-       users.forEach(user -> {
-           UserDTO dto = new UserDTO();
-           dto.setUserName(user.getUserName());
-           userDTOS.add(dto);
-       });
-       return userDTOS;
-    }
 
     public AuthenticationResponse authenticate(AuthRequest request) {
         Users user = userRepository.findByMobileNumber(request.getMobileNumber());
@@ -64,30 +47,4 @@ public class UserService {
         return response;
     }
 
-
-    // update
-    public String userUpdate(UserRquestDTO user) {
-        /*userRepository
-                .findById(user.getId())
-                .ifPresentOrElse(user1 -> {
-                    user1.setUserName(user.getEmail());
-                    userRepository.save(user1);
-                }, () -> {
-                    throw new RuntimeException("Not found");
-                });*/
-        return "updated";
-    }
-
-
-    //delete
-    public String delete(Integer id) {
-       /* userRepository
-                .findById(id)
-                .ifPresentOrElse(user1 -> {
-                    userRepository.delete(user1);
-                }, () -> {
-                    throw new RuntimeException("Not found");
-                });*/
-        return "deleted";
-    }
 }

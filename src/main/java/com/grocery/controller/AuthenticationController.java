@@ -2,7 +2,7 @@ package com.grocery.controller;
 
 import com.grocery.entity.AuthRequest;
 import com.grocery.response.AuthenticationResponse;
-import com.grocery.service.UserService;
+import com.grocery.service.AuthenticationService;
 import com.grocery.util.JwUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -21,7 +21,7 @@ public class AuthenticationController {
     private AuthenticationManager authenticationManager;
 
     @Autowired
-    UserService userService;
+    AuthenticationService userService;
 
     @GetMapping("/user")
     public  String welcomeUser(){
