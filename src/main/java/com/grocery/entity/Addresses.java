@@ -32,7 +32,7 @@ public class Addresses {
     private Integer isDefault;
     private String pinCode;
     @ManyToOne
-    @JoinColumn(name = "userId")
+    @JoinColumn(name = "id")
     @DBRef
     private Users user;
 

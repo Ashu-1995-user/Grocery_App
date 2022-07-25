@@ -3,7 +3,10 @@ package com.grocery.service;
 import com.grocery.entity.Addresses;
 import com.grocery.entity.Users;
 import com.grocery.enums.Status;
+import com.grocery.repository.AddressesRepository;
 import com.grocery.repository.UserRepository;
+import com.grocery.request.AddressRequestDTO;
+import com.grocery.request.AddressUpdateRequestDTO;
 import com.grocery.request.UserSignUpRequestDTO;
 import com.grocery.request.UserUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
@@ -11,15 +14,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 @Service
-public class UserSignUpService {
+public class UsersService {
 
     @Autowired
     UserRepository userRepository;
     @Autowired
-    AddressRepository addressRepository;
+    AddressesRepository addressesRepository;
     public CommonResponseDTO newUserSignUp(UserSignUpRequestDTO userSignUpRequestDTO) throws Exception {
         try {
             Users users = Users.builder()
@@ -96,7 +100,7 @@ public class UserSignUpService {
 
     public CommonResponseDTO getActiveAddresses(String userId) throws Exception {
         try {
-            Optional<List<Addresses>> addressList = addressesRepository.findByUsersIdAndStatus(userId, Status.ACTIVE.name());
+            Optional<List<Addresses>> addressList = addressesRepository.findByUserIdAndStatus(userId, Status.ACTIVE.name());
             if (addressList.isPresent() && !addressList.get().isEmpty())
                 return CommonResponseDTO.builder()
                         .code(200)
@@ -179,7 +183,7 @@ public class UserSignUpService {
                         .isDefault(0)
                         .created(new Date())
                         .modified(new Date()).build();
-                addressRepository.save(address);
+                addressesRepository.save(address);
             }
             else{
                 return CommonResponseDTO.builder().code(500).message("Invalid user id").build();
@@ -195,12 +199,12 @@ public class UserSignUpService {
     public CommonResponseDTO deleteAddressDetails(String id) {
         try {
 
-            Optional<Addresses> addressOptional = addressRepository.findById(id);
+            Optional<Addresses> addressOptional = addressesRepository.findById(id);
             if (addressOptional.isPresent()) {
                 Addresses address = addressOptional.get();
                 address.setStatus(Status.DELETED.name());
                 address.setModified(new Date());
-                addressRepository.save(address);
+                addressesRepository.save(address);
             }else
                 return CommonResponseDTO.builder().code(500).message("Invalid user").build();
         } catch (Exception exception) {
