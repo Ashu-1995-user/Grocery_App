@@ -1,5 +1,6 @@
 package com.grocery.controller;
 
+import com.grocery.request.AddressRequestDTO;
 import com.grocery.request.UserSignUpRequestDTO;
 import com.grocery.request.UserUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
@@ -39,4 +40,23 @@ public class UsersController {
             @RequestBody UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
         return userSignUpService.updateUserDetails(userUpdateRequestDTO);
     }
+    @PutMapping("/delete/{id}")
+    public CommonResponseDTO deleteUser(@PathVariable String id) throws Exception
+    {
+        return userSignUpService.deleteUserDetails(id);
+    }
+    @ApiOperation(value = "Add new Address", notes = "${UserSignUpController.addressDetails}")
+    @PostMapping("/address")
+    public CommonResponseDTO addressDetails(
+            @ApiParam(name = "addressDetails", value = "Add new Address", required = true)
+            @RequestBody AddressRequestDTO addressDTO) throws Exception {
+        return userSignUpService.newAddressDetails(addressDTO);
+    }
+    @PutMapping("/deleteAddress/{id}")
+    public CommonResponseDTO deleteAddress(@PathVariable String id) throws Exception
+    {
+        return userSignUpService.deleteAddressDetails(id);
+    }
+
+
 }
