@@ -24,6 +24,7 @@ public class UsersService {
     UserRepository userRepository;
     @Autowired
     AddressesRepository addressesRepository;
+
     public CommonResponseDTO newUserSignUp(UserSignUpRequestDTO userSignUpRequestDTO) throws Exception {
         try {
             Users users = Users.builder()
@@ -136,7 +137,7 @@ public class UsersService {
                     address.setModified(new Date());
                     addressesRepository.save(address);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such address exist").build();
+                    return CommonResponseDTO.builder().code(500).message("No such active address exist").build();
             } else
                 return CommonResponseDTO.builder().code(500).message("Invalid address id").build();
         } catch (Exception exception) {
@@ -155,7 +156,7 @@ public class UsersService {
                 users.setStatus(Status.DELETED.name());
                 users.setModified(new Date());
                 userRepository.save(users);
-            }else
+            } else
                 return CommonResponseDTO.builder().code(500).message("Invalid user").build();
         } catch (Exception exception) {
             System.err.println("Exception in DeleteUser() : " + exception.getMessage());
@@ -165,11 +166,11 @@ public class UsersService {
 
     }
 
-    public CommonResponseDTO newAddressDetails(AddressRequestDTO addressDTO) throws Exception{
-        try{
+    public CommonResponseDTO newAddressDetails(AddressRequestDTO addressDTO) throws Exception {
+        try {
 
-            Optional<Users> u= userRepository.findById(addressDTO.getUserId());
-            if(u.isPresent()) {
+            Optional<Users> u = userRepository.findById(addressDTO.getUserId());
+            if (u.isPresent()) {
                 Addresses address = Addresses.builder().area(addressDTO.getArea())
                         .street(addressDTO.getStreet())
                         .city(addressDTO.getCity())
@@ -184,8 +185,7 @@ public class UsersService {
                         .created(new Date())
                         .modified(new Date()).build();
                 addressesRepository.save(address);
-            }
-            else{
+            } else {
                 return CommonResponseDTO.builder().code(500).message("Invalid user id").build();
             }
         } catch (Exception exception) {
@@ -205,7 +205,7 @@ public class UsersService {
                 address.setStatus(Status.DELETED.name());
                 address.setModified(new Date());
                 addressesRepository.save(address);
-            }else
+            } else
                 return CommonResponseDTO.builder().code(500).message("Invalid user").build();
         } catch (Exception exception) {
             System.err.println("Exception in deleteAddressDetails() : " + exception.getMessage());
