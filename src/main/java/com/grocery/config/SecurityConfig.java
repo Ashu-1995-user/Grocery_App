@@ -44,11 +44,14 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Override
     protected void configure(HttpSecurity httpSecurity) throws Exception {
-        httpSecurity.csrf().disable().authorizeRequests().antMatchers("/authenticate", "/verifyOTP",
-                        "/user/register", "/user/getDetails",
-                        "/user/update", "/user/delete/{id}","/user/address","/user/deleteAddress/{id}", "/swagger-ui/**",
-                        "/user/update",  "/swagger-ui/**", "/user/getAddresses","/user/updateAddress",
-                        "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
+        httpSecurity.csrf().disable().authorizeRequests().antMatchers(
+                        "/user", "/authenticate", "/verifyOTP",
+                        "/user/register", "/user/getDetails", "/user/update", "/user/deleteUser/{id}","/user/setStatus",
+                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress/{id}","/user/setAddressStatus",
+                        "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
+                        "/category/addCategory","/category/getCategories","/category/updateCategory","/category/deleteCategory/{id}","/category/setCategoryStatus",
+                        "/subcategory/addSubCategory",
+                        "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
     }
