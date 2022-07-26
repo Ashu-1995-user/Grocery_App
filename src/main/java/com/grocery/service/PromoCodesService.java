@@ -4,6 +4,7 @@ import com.grocery.entity.PromoCodes;
 import com.grocery.enums.Status;
 import com.grocery.repository.PromoCodesRepository;
 import com.grocery.request.PromoCodeRequestDTO;
+import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -98,23 +99,31 @@ public class PromoCodesService {
         return CommonResponseDTO.builder().code(200).message("Successfully updated promo code").build();
     }
 
-    public CommonResponseDTO deletePromoCode(String id) {
+    public CommonResponseDTO setPromoCodeStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
         try {
 
-            Optional<PromoCodes> promoCodesOptional = promoCodesRepository.findById(id);
+            Optional<PromoCodes> promoCodesOptional = promoCodesRepository.findById(statusUpdateRequestDTO.getId());
             if (promoCodesOptional.isPresent()) {
                 PromoCodes promoCode = promoCodesOptional.get();
-                promoCode.setStatus(Status.DELETED.name());
+                promoCode.setStatus(statusUpdateRequestDTO.getStatus());
                 promoCode.setModified(new Date());
                 promoCodesRepository.save(promoCode);
             } else
                 return CommonResponseDTO.builder().code(500).message("Invalid promo code").build();
         } catch (Exception exception) {
+            System.err.println("Exception in setPromoCodeStatus() : " + exception.getMessage());
+            return CommonResponseDTO.builder().code(500).message("Error while updating promo code status").build();
+        }
+        return CommonResponseDTO.builder().code(200).message("Promo code status updated Successfully").build();
+    }
+
+    public CommonResponseDTO deletePromoCode(String id) {
+        try {
+            promoCodesRepository.deleteById(id);
+        } catch (Exception exception) {
             System.err.println("Exception in deletePromoCode() : " + exception.getMessage());
             return CommonResponseDTO.builder().code(500).message("Error while deleting promo code").build();
         }
         return CommonResponseDTO.builder().code(200).message("Promo code deleted Successfully").build();
-
     }
-
 }

@@ -1,6 +1,7 @@
 package com.grocery.controller;
 
 import com.grocery.request.PromoCodeRequestDTO;
+import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import com.grocery.service.PromoCodesService;
 import io.swagger.annotations.Api;
@@ -39,10 +40,17 @@ public class PromoCodesController {
         return promoCodesService.updatePromoCode(addPromoCodeRequestDTO);
     }
 
-    @PutMapping("/delete")
+    @DeleteMapping("/delete")
     public CommonResponseDTO deleteUser(@RequestParam String id) throws Exception
     {
         return promoCodesService.deletePromoCode(id);
     }
 
+    @ApiOperation(value = "update status of promo code", notes = "${PromoCodesController.setPromoCodeStatus}")
+    @PutMapping("/setStatus")
+    public CommonResponseDTO setPromoCodeStatus(
+            @ApiParam(name = "PromoCodeStatusDetails", value = "set status of promo code", required = true)
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception {
+        return promoCodesService.setPromoCodeStatus(statusUpdateRequestDTO);
+    }
 }
