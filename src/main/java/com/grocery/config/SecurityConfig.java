@@ -50,7 +50,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                         "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress/{id}","/user/setAddressStatus",
                         "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
                         "/category/addCategory","/category/getCategories","/category/updateCategory","/category/deleteCategory/{id}","/category/setCategoryStatus",
-                        "/subcategory/addSubCategory",
+                        "/subcategory/addSubCategory","/subcategory/getSubCategory","/subcategory/updateSubCategory","/subcategory/deleteSubCategory/{id}","/subcategory/setSubCategoryStatus",
                         "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

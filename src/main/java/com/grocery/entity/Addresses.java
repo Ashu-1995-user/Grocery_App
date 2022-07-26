@@ -34,7 +34,7 @@ public class Addresses {
     @ManyToOne
     @JoinColumn(name = "id")
     @DBRef
-    private Users user;
+    private Users userId;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date created;

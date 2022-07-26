@@ -175,7 +175,7 @@ public class UsersService {
                         .landmark(addressDTO.getLandmark())
                         .pinCode(addressDTO.getPinCode())
                         .status(Status.ACTIVE.name())
-                        .user(userid.get())
+                        .userId(userid.get())
                         .isDefault(0)
                         .created(new Date())
                         .modified(new Date()).build();
