@@ -21,6 +21,7 @@ public class UsersService {
     UserRepository userRepository;
     @Autowired
     AddressesRepository addressesRepository;
+
     public CommonResponseDTO newUserSignUp(UserSignUpRequestDTO userSignUpRequestDTO) throws Exception {
         try {
             Users users = Users.builder()
@@ -72,6 +73,7 @@ public class UsersService {
 
     public CommonResponseDTO updateUserDetails(UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
         try {
+
             if (userUpdateRequestDTO.getUserId() != null && userUpdateRequestDTO.getUserId() != "") {
                 Optional<Users> userOptional = userRepository.findByIdAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
                 if (userOptional.isPresent()) {
@@ -132,7 +134,7 @@ public class UsersService {
                     address.setModified(new Date());
                     addressesRepository.save(address);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such address exist").build();
+                    return CommonResponseDTO.builder().code(500).message("No such active address exist").build();
             } else
                 return CommonResponseDTO.builder().code(500).message("Invalid address id").build();
         } catch (Exception exception) {
@@ -178,8 +180,7 @@ public class UsersService {
                         .created(new Date())
                         .modified(new Date()).build();
                 addressesRepository.save(address);
-            }
-            else{
+            } else {
                 return CommonResponseDTO.builder().code(500).message("Invalid user id").build();
             }
         } catch (Exception exception) {
