@@ -42,9 +42,9 @@ public class UsersController {
     @PutMapping("/setStatus")
     public CommonResponseDTO updateUserStatus(
             @ApiParam(name = "UserUpdateDetails", value = "user details for update", required = true)
-            @RequestBody StatusUpdateDTO userStatusUpdateDTO) throws Exception
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
     {
-        return usersService.updateUserStatusDetails(userStatusUpdateDTO);
+        return usersService.updateUserStatusDetails(statusUpdateRequestDTO);
     }
     @ApiOperation(value = "delete existing user profile", notes = "${UsersController.deleteUser}")
     @DeleteMapping("/deleteUser/{id}")
@@ -89,8 +89,8 @@ public class UsersController {
     @PutMapping("/setAddressStatus")
     public CommonResponseDTO updateAddressStatus(
             @ApiParam(name = "UserUpdateDetails", value = "Address details for update Status", required = true)
-            @RequestBody StatusUpdateDTO userStatusUpdateDTO) throws Exception
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
     {
-        return usersService.updateAddressStatusDetails(userStatusUpdateDTO);
+        return usersService.updateAddressStatusDetails(statusUpdateRequestDTO);
     }
 }

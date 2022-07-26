@@ -1,15 +1,13 @@
 package com.grocery.service;
 
-import com.grocery.entity.Addresses;
 import com.grocery.entity.Categories;
 
 import com.grocery.enums.Status;
 import com.grocery.repository.CategoriesRepository;
-import com.grocery.request.AddressUpdateRequestDTO;
 import com.grocery.request.CategoryRequestDTO;
 
 import com.grocery.request.CategoryUpdateDTO;
-import com.grocery.request.StatusUpdateDTO;
+import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -104,13 +102,13 @@ public class CategoryService {
         return CommonResponseDTO.builder().code(200).message("Category Deleted Successfully").build();
 
     }
-    public CommonResponseDTO updateCategoryStatus(StatusUpdateDTO statusUpdateDTO) {
+    public CommonResponseDTO updateCategoryStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
         try {
-            if(statusUpdateDTO.getStatusId()!="" || statusUpdateDTO.getStatusId()!=null) {
-                Optional<Categories> categoryOptional = categoriesRepository.findById(statusUpdateDTO.getStatusId());
+            if(statusUpdateRequestDTO.getId()!="" || statusUpdateRequestDTO.getId()!=null) {
+                Optional<Categories> categoryOptional = categoriesRepository.findById(statusUpdateRequestDTO.getId());
                 if (categoryOptional.isPresent()) {
                     Categories category = categoryOptional.get();
-                    category.setStatus(statusUpdateDTO.getStatus());
+                    category.setStatus(statusUpdateRequestDTO.getStatus());
                     category.setModified(new Date());
                     categoriesRepository.save(category);
                 } else

@@ -1,6 +1,6 @@
 package com.grocery.controller;
 
-import com.grocery.repository.CategoriesRepository;
+
 import com.grocery.request.*;
 import com.grocery.response.CommonResponseDTO;
 import com.grocery.service.CategoryService;
@@ -52,8 +52,8 @@ public class CategoriesController {
     @PutMapping("/setCategoryStatus")
     public CommonResponseDTO updateCategoryDetails(
             @ApiParam(name = "updateCategoryStatusDetails", value = "set Category status data", required = true)
-            @RequestBody StatusUpdateDTO statusUpdateDTO) throws Exception
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
     {
-        return categoryService.updateCategoryStatus(statusUpdateDTO);
+        return categoryService.updateCategoryStatus(statusUpdateRequestDTO);
     }
 }

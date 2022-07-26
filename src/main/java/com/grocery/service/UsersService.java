@@ -207,13 +207,13 @@ public class UsersService {
 
     }
 
-    public CommonResponseDTO updateUserStatusDetails(StatusUpdateDTO userStatusUpdateDTO) {
+    public CommonResponseDTO updateUserStatusDetails(StatusUpdateRequestDTO statusUpdateRequestDTO) {
         try {
-            if(userStatusUpdateDTO.getStatus()!="" || userStatusUpdateDTO.getStatusId()!=null) {
-                Optional<Users> userOptional = userRepository.findById(userStatusUpdateDTO.getStatusId());
+            if(statusUpdateRequestDTO.getId()!="" || statusUpdateRequestDTO.getId()!=null) {
+                Optional<Users> userOptional = userRepository.findById(statusUpdateRequestDTO.getId());
                 if (userOptional.isPresent()) {
                     Users users = userOptional.get();
-                    users.setStatus(userStatusUpdateDTO.getStatus());
+                    users.setStatus(statusUpdateRequestDTO.getStatus());
                     users.setModified(new Date());
                     userRepository.save(users);
                 } else
@@ -227,13 +227,13 @@ public class UsersService {
         return CommonResponseDTO.builder().code(200).message("User status updated Successfully").build();
 
     }
-    public CommonResponseDTO updateAddressStatusDetails(StatusUpdateDTO StatusUpdateDTO) {
+    public CommonResponseDTO updateAddressStatusDetails(StatusUpdateRequestDTO statusUpdateRequestDTO) {
         try {
-            if(StatusUpdateDTO.getStatusId()!="" || StatusUpdateDTO.getStatusId()!=null) {
-                Optional<Addresses> userOptional = addressesRepository.findById(StatusUpdateDTO.getStatusId());
-                if (userOptional.isPresent()) {
-                    Addresses address = userOptional.get();
-                    address.setStatus(StatusUpdateDTO.getStatus());
+            if(statusUpdateRequestDTO.getId()!="" || statusUpdateRequestDTO.getId()!=null) {
+                Optional<Addresses> AddressOptional = addressesRepository.findById(statusUpdateRequestDTO.getId());
+                if (AddressOptional.isPresent()) {
+                    Addresses address = AddressOptional.get();
+                    address.setStatus(statusUpdateRequestDTO.getStatus());
                     address.setModified(new Date());
                     addressesRepository.save(address);
                 } else
