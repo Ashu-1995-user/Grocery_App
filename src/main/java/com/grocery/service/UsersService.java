@@ -5,10 +5,7 @@ import com.grocery.entity.Users;
 import com.grocery.enums.Status;
 import com.grocery.repository.AddressesRepository;
 import com.grocery.repository.UserRepository;
-import com.grocery.request.AddressRequestDTO;
-import com.grocery.request.AddressUpdateRequestDTO;
-import com.grocery.request.UserSignUpRequestDTO;
-import com.grocery.request.UserUpdateRequestDTO;
+import com.grocery.request.*;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -75,7 +72,6 @@ public class UsersService {
 
     public CommonResponseDTO updateUserDetails(UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
         try {
-
             if (userUpdateRequestDTO.getUserId() != null && userUpdateRequestDTO.getUserId() != "") {
                 Optional<Users> userOptional = userRepository.findByIdAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
                 if (userOptional.isPresent()) {
@@ -148,15 +144,12 @@ public class UsersService {
 
     public CommonResponseDTO deleteUserDetails(String id) throws Exception {
         try {
-
-            Optional<Users> userOptional = userRepository.findById(id);
+            Optional<Users>userOptional = userRepository.findById(id);
             if (userOptional.isPresent()) {
-                Users users = userOptional.get();
-                users.setStatus(Status.DELETED.name());
-                users.setModified(new Date());
-                userRepository.save(users);
+                userRepository.deleteById(id);
             }else
-                return CommonResponseDTO.builder().code(500).message("Invalid user").build();
+                return CommonResponseDTO.builder().code(500).message("User is not available for that id").build();
+
         } catch (Exception exception) {
             System.err.println("Exception in DeleteUser() : " + exception.getMessage());
             return CommonResponseDTO.builder().code(500).message("Error while Deleting the user").build();
@@ -168,9 +161,10 @@ public class UsersService {
     public CommonResponseDTO newAddressDetails(AddressRequestDTO addressDTO) throws Exception{
         try{
 
-            Optional<Users> u= userRepository.findById(addressDTO.getUserId());
-            if(u.isPresent()) {
-                Addresses address = Addresses.builder().area(addressDTO.getArea())
+            Optional<Users> userid= userRepository.findById(addressDTO.getUserId());
+            if(userid.isPresent()) {
+                Addresses address = Addresses.builder()
+                        .area(addressDTO.getArea())
                         .street(addressDTO.getStreet())
                         .city(addressDTO.getCity())
                         .state(addressDTO.getState())
@@ -179,7 +173,7 @@ public class UsersService {
                         .landmark(addressDTO.getLandmark())
                         .pinCode(addressDTO.getPinCode())
                         .status(Status.ACTIVE.name())
-                        .user(u.get())
+                        .user(userid.get())
                         .isDefault(0)
                         .created(new Date())
                         .modified(new Date()).build();
@@ -201,12 +195,9 @@ public class UsersService {
 
             Optional<Addresses> addressOptional = addressesRepository.findById(id);
             if (addressOptional.isPresent()) {
-                Addresses address = addressOptional.get();
-                address.setStatus(Status.DELETED.name());
-                address.setModified(new Date());
-                addressesRepository.save(address);
+                addressesRepository.deleteById(id);
             }else
-                return CommonResponseDTO.builder().code(500).message("Invalid user").build();
+                return CommonResponseDTO.builder().code(500).message("Address is not available for that id").build();
         } catch (Exception exception) {
             System.err.println("Exception in deleteAddressDetails() : " + exception.getMessage());
             return CommonResponseDTO.builder().code(500).message("Error while Deleting the Address").build();
@@ -215,4 +206,44 @@ public class UsersService {
 
     }
 
+    public CommonResponseDTO updateUserStatusDetails(StatusUpdateDTO userStatusUpdateDTO) {
+        try {
+            if(userStatusUpdateDTO.getStatus()!="" || userStatusUpdateDTO.getStatusId()!=null) {
+                Optional<Users> userOptional = userRepository.findById(userStatusUpdateDTO.getStatusId());
+                if (userOptional.isPresent()) {
+                    Users users = userOptional.get();
+                    users.setStatus(userStatusUpdateDTO.getStatus());
+                    users.setModified(new Date());
+                    userRepository.save(users);
+                } else
+                    return CommonResponseDTO.builder().code(500).message("User is not available for that id").build();
+            } else
+                return CommonResponseDTO.builder().code(500).message("Invalid User id").build();
+        } catch (Exception exception) {
+            System.err.println("Exception in updateUserStatusDetails() : " + exception.getMessage());
+            return CommonResponseDTO.builder().code(500).message("Error while Updating status of the user").build();
+        }
+        return CommonResponseDTO.builder().code(200).message("User status updated Successfully").build();
+
+    }
+    public CommonResponseDTO updateAddressStatusDetails(StatusUpdateDTO StatusUpdateDTO) {
+        try {
+            if(StatusUpdateDTO.getStatusId()!="" || StatusUpdateDTO.getStatusId()!=null) {
+                Optional<Addresses> userOptional = addressesRepository.findById(StatusUpdateDTO.getStatusId());
+                if (userOptional.isPresent()) {
+                    Addresses address = userOptional.get();
+                    address.setStatus(StatusUpdateDTO.getStatus());
+                    address.setModified(new Date());
+                    addressesRepository.save(address);
+                } else
+                    return CommonResponseDTO.builder().code(500).message("Address is not available for that id").build();
+            } else
+                return CommonResponseDTO.builder().code(500).message("Invalid Address id").build();
+        } catch (Exception exception) {
+            System.err.println("Exception in updateAddressStatusDetails() : " + exception.getMessage());
+            return CommonResponseDTO.builder().code(500).message("Error while Updating status of the Address").build();
+        }
+        return CommonResponseDTO.builder().code(200).message("Address status updated Successfully").build();
+
+    }
 }

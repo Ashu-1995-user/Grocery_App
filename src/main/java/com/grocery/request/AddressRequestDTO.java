@@ -14,7 +14,6 @@ public class AddressRequestDTO {
     private String buildingName;
     private String landmark;
     private String pinCode;
-
     private String userId;
 
 }
