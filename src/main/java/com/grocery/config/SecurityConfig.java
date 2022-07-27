@@ -49,6 +49,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                         "/user/register", "/user/getDetails", "/user/update", "/user/deleteUser/{id}","/user/setStatus",
                         "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress/{id}","/user/setAddressStatus",
                         "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
+                        "/promo-code-history/add","/promo-code-history/list",
                         "/category/addCategory","/category/getCategories","/category/updateCategory","/category/deleteCategory/{id}","/category/setCategoryStatus",
                         "/subcategory/addSubCategory",
                         "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
