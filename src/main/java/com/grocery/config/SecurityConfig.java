@@ -46,12 +46,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers(
                         "/user", "/authenticate", "/verifyOTP",
-                        "/user/register", "/user/getDetails", "/user/update", "/user/deleteUser/{id}","/user/setStatus",
-                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress/{id}","/user/setAddressStatus",
+                        "/user/register", "/user/getDetails", "/user/update", "/user/deleteUser/{id}", "/user/setStatus",
+                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress/{id}", "/user/setAddressStatus",
                         "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
-                        "/promo-code-history/add","/promo-code-history/list",
-                        "/category/addCategory","/category/getCategories","/category/updateCategory","/category/deleteCategory/{id}","/category/setCategoryStatus",
+                        "/promo-code-history/add", "/promo-code-history/list",
+                        "/category/addCategory", "/category/getCategories", "/category/updateCategory", "/category/deleteCategory/{id}", "/category/setCategoryStatus",
                         "/subcategory/addSubCategory",
+                        "/product/add", "/product/list", "/product/update", "/product/delete", "/product/getDetails", "/product/setStatus",
                         "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

@@ -19,7 +19,7 @@ public class PromoCodesHistory {
     private String id;
     @DBRef
     private PromoCodes promoCode;
-    @DBRef
+    //todo - @DBRef
     private String orderId;
     @DBRef
     private Users user;
