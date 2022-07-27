@@ -40,7 +40,7 @@ public class CategoriesController {
         return categoryService.updateCategoryDetails(categoryUpdateDTO);
     }
 
-    @ApiOperation(value = "delete existing category", notes = "${CategoriesController.deleteCategory}")
+    @ApiOperation(value = "delete existing category", notes = "${CategoriesController.deleteCategoryDetails}")
     @DeleteMapping("/deleteCategory/{id}")
     public CommonResponseDTO deleteCategoryDetails(
             @ApiParam(name = "deleteCategoryDetails", value = "Delete Category data", required = true)
@@ -50,7 +50,7 @@ public class CategoriesController {
     }
     @ApiOperation(value = "set status of categories", notes = "${CategoriesController.updateCategoryDetails}")
     @PutMapping("/setCategoryStatus")
-    public CommonResponseDTO updateCategoryDetails(
+    public CommonResponseDTO updateCategoryStatusDetails(
             @ApiParam(name = "updateCategoryStatusDetails", value = "set Category status data", required = true)
             @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
     {

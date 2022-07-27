@@ -16,6 +16,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@Entity
 @Document(collection = "addresses")
 public class Addresses {
     @Id
