@@ -5,12 +5,8 @@ import lombok.*;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.persistence.Entity;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import java.util.Date;
-import java.util.List;
 
 @Data
 @ToString
@@ -26,7 +22,7 @@ public class SubCategories {
         private String status;
 
         @DBRef
-        private Categories categoryId;
+        private Categories category;
 
         @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
         private Date created;
