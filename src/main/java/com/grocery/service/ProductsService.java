@@ -4,6 +4,7 @@ import com.grocery.entity.Products;
 import com.grocery.enums.Status;
 import com.grocery.repository.CategoriesRepository;
 import com.grocery.repository.ProductsRepository;
+import com.grocery.repository.SubCategoryRepository;
 import com.grocery.request.ProductRequestDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
@@ -22,6 +23,9 @@ public class ProductsService {
 
     @Autowired
     CategoriesRepository categoriesRepository;
+
+    @Autowired
+    SubCategoryRepository subCategoryRepository;
 
     public CommonResponseDTO getProductList() throws Exception {
         try {
@@ -69,7 +73,7 @@ public class ProductsService {
                     .name(productRequestDTO.getName())
                     .description(productRequestDTO.getDescription())
                     .category(categoriesRepository.findById(productRequestDTO.getCategory()).get())
-                    .subCategory(productRequestDTO.getSubCategory())
+                    .subCategory(subCategoryRepository.findById(productRequestDTO.getSubCategory()).get())
                     .brandId(productRequestDTO.getBrandId())
                     .image(productRequestDTO.getImage())
                     .price(productRequestDTO.getPrice())

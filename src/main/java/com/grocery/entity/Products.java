@@ -5,7 +5,6 @@ import lombok.*;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.persistence.Entity;
 import javax.persistence.Id;
 import java.util.Date;
 
@@ -22,8 +21,8 @@ public class Products {
     private String description;
     @DBRef
     private Categories category;
-    //todo - @DBRef
-    private String subCategory;
+    @DBRef
+    private SubCategories subCategory;
     //todo - @DBRef
     private String brandId;
     private String image;
