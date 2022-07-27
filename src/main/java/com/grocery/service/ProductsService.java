@@ -72,8 +72,8 @@ public class ProductsService {
             Products product = Products.builder()
                     .name(productRequestDTO.getName())
                     .description(productRequestDTO.getDescription())
-                    .category(categoriesRepository.findById(productRequestDTO.getCategory()).get())
-                    .subCategory(subCategoryRepository.findById(productRequestDTO.getSubCategory()).get())
+                    .category(categoriesRepository.findById(productRequestDTO.getCategoryId()).get())
+                    .subCategory(subCategoryRepository.findById(productRequestDTO.getSubCategoryId()).get())
                     .brandId(productRequestDTO.getBrandId())
                     .image(productRequestDTO.getImage())
                     .price(productRequestDTO.getPrice())
@@ -102,7 +102,7 @@ public class ProductsService {
                     Products product = productsOptional.get();
                     product.setName(productRequestDTO.getName());
                     product.setDescription(productRequestDTO.getDescription());
-                    product.setCategory(categoriesRepository.findById(productRequestDTO.getCategory()).get());
+                    product.setCategory(categoriesRepository.findById(productRequestDTO.getCategoryId()).get());
                     product.setBrandId(productRequestDTO.getBrandId());
                     product.setImage(productRequestDTO.getImage());
                     product.setPrice(productRequestDTO.getPrice());

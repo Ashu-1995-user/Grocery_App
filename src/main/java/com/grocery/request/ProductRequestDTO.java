@@ -7,8 +7,8 @@ public class ProductRequestDTO {
     private String productId;
     private String name;
     private String description;
-    private String category;
-    private String subCategory;
+    private String categoryId;
+    private String subCategoryId;
     private String brandId;
     private String image;
     private Double price;
