@@ -105,9 +105,9 @@ public class SubCategoryService {
     public CommonResponseDTO updateSubCategoryStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
         try {
             if(statusUpdateRequestDTO.getId()!="" || statusUpdateRequestDTO.getId()!=null) {
-                Optional<SubCategories> categoryOptional = subCategoryRepository.findById(statusUpdateRequestDTO.getId());
-                if (categoryOptional.isPresent()) {
-                    SubCategories subcategory = categoryOptional.get();
+                Optional<SubCategories> subCategoryOptional = subCategoryRepository.findById(statusUpdateRequestDTO.getId());
+                if (subCategoryOptional.isPresent()) {
+                    SubCategories subcategory = subCategoryOptional.get();
                     subcategory.setStatus(statusUpdateRequestDTO.getStatus());
                     subcategory.setModified(new Date());
                     subCategoryRepository.save(subcategory);
@@ -120,6 +120,5 @@ public class SubCategoryService {
             return CommonResponseDTO.builder().code(500).message("Error while updating the SubCategory").build();
         }
         return CommonResponseDTO.builder().code(200).message("SubCategory status updated Successfully").build();
-
-    }
+  }
 }
