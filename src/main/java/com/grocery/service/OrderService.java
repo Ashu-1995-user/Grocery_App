@@ -74,7 +74,7 @@ public class OrderService {
             }else
                 return CommonResponseDTO.builder().code(500).message("No such Order exist").build();
         } catch (Exception exception) {
-            System.err.println("Exception in deleteSubCategory() : " + exception.getMessage());
+            System.err.println("Exception in deleteOrders() : " + exception.getMessage());
             return CommonResponseDTO.builder().code(500).message("Error while Deleting the Order").build();
         }
         return CommonResponseDTO.builder().code(200).message("Order Deleted Successfully").build();

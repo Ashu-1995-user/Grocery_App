@@ -10,6 +10,8 @@ import java.util.Optional;
 @Repository
 public interface SubCategoryRepository extends MongoRepository<SubCategories, String> {
 
-    Optional<List<SubCategories>> findByCategoryIdAndStatus(String categoryId, String status);
+
     Optional<SubCategories> findByIdAndStatus(String subCategoryId, String status);
+
+    Optional<List<SubCategories>> findByCategoryIdAndStatus(String categoryId, String status);
 }

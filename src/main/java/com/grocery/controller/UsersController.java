@@ -47,8 +47,8 @@ public class UsersController {
         return usersService.updateUserStatusDetails(statusUpdateRequestDTO);
     }
     @ApiOperation(value = "delete existing user profile", notes = "${UsersController.deleteUser}")
-    @DeleteMapping("/deleteUser/{id}")
-    public CommonResponseDTO deleteUser(@PathVariable String id) throws Exception
+    @DeleteMapping("/deleteUser")
+    public CommonResponseDTO deleteUser(@RequestParam String id) throws Exception
     {
         return usersService.deleteUserDetails(id);
     }
@@ -78,10 +78,10 @@ public class UsersController {
         return usersService.updateAddressDetails(addressUpdateRequestDTO);
     }
     @ApiOperation(value = "delete existing Address profile", notes = "${UsersController.deleteAddress}")
-    @DeleteMapping ("/deleteAddress/{id}")
+    @DeleteMapping ("/deleteAddress")
     public CommonResponseDTO deleteAddress(
             @ApiParam(name = "deleteAddress", value = "Delete Address", required = true)
-            @PathVariable String id) throws Exception
+            @RequestParam String id) throws Exception
     {
         return usersService.deleteAddressDetails(id);
     }

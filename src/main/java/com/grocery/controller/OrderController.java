@@ -20,7 +20,7 @@ public class OrderController {
     private OrderService orderService;
 
     @ApiOperation(value = "Add new Order", notes = "${OrderController.addOrderDetails}")
-    @PostMapping("/addOrder")
+    @PostMapping("/add")
     public CommonResponseDTO addOrderDetails(
             @ApiParam(name = "OrderDetails", value = "New Order details", required = true)
             @RequestBody OrderRequestDTO orderRequestDTO) throws Exception {
@@ -28,16 +28,16 @@ public class OrderController {
     }
 
     @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
-    @DeleteMapping("/deleteOrder/{id}")
+    @DeleteMapping("/delete")
     public CommonResponseDTO deleteOrderDetails(
             @ApiParam(name = "deleteOrderDetails", value = "Delete Order data", required = true)
-            @PathVariable String id) throws Exception
+            @RequestParam String id) throws Exception
     {
         return orderService.deleteOrders(id);
     }
 
     @ApiOperation(value = "set status of Order", notes = "${OrderController.updateOrderStatusDetails}")
-    @PutMapping("/setOrderStatus")
+    @PutMapping("/setStatus")
     public CommonResponseDTO updateOrderStatusDetails(
             @ApiParam(name = "updateOrderStatusDetails", value = "set Order status data", required = true)
             @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
@@ -46,7 +46,7 @@ public class OrderController {
     }
 
     @ApiOperation(value = "Fetch list of orders for a user", notes = "${OrderController.getOrderDetails}")
-    @GetMapping("/getOrderList")
+    @GetMapping("/list")
     public CommonResponseDTO getOrderDetails(
             @ApiParam(name = "userId", value = "user id", required = true)
             @RequestParam(name = "userId") String userId) throws Exception {
@@ -54,7 +54,7 @@ public class OrderController {
     }
 
     @ApiOperation(value = "Fetch list of orders for a user", notes = "${OrderController.getOrderDetails}")
-    @GetMapping("/getOrderById")
+    @GetMapping("/getById")
     public CommonResponseDTO getOrderDetailsById(
             @ApiParam(name = "orderId", value = "order id", required = true)
             @RequestParam(name = "orderId") String orderId) throws Exception {
@@ -62,7 +62,7 @@ public class OrderController {
     }
 
     @ApiOperation(value = "update existing order Details", notes = "${OrderController.updateOrderAction}")
-    @PutMapping("/updateOrder")
+    @PutMapping("/update")
     public CommonResponseDTO updateOrderAction(
             @ApiParam(name = "updateOrderAction", value = "Order details for update", required = true)
             @RequestBody OrderUpdateDTO orderUpdateDTO) throws Exception {

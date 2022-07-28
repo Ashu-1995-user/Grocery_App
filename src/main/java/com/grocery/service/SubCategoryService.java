@@ -46,14 +46,16 @@ public class SubCategoryService {
 
     public CommonResponseDTO getAllActiveSubCategory(String id) throws Exception {
         try {
-            Optional<List<SubCategories>> subcategories = subCategoryRepository.findByCategoryIdAndStatus(id, Status.ACTIVE.name());
-             if (subcategories.isPresent() && !subcategories.get().isEmpty())
-                return CommonResponseDTO.builder()
-                        .code(200)
-                        .message("Successfully returned subCategories list")
-                        .data(subcategories.get())
-                        .build();
-            else
+            System.out.println(id);
+            Optional<List<SubCategories>> subcategories = subCategoryRepository.findByCategoryIdAndStatus(id,Status.ACTIVE.name());
+            System.out.println(subcategories);
+             if (subcategories.isPresent() && !subcategories.get().isEmpty()) {
+                 return CommonResponseDTO.builder()
+                         .code(200)
+                         .message("Successfully returned subCategories list")
+                         .data(subcategories.get())
+                         .build();
+             }else
                 return CommonResponseDTO.builder()
                         .code(500)
                         .message("No subCategories submitted for Category")
