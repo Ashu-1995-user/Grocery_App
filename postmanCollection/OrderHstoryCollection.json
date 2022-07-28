@@ -1,0 +1,59 @@
+{
+	"info": {
+		"_postman_id": "951e1625-2ed9-4510-a9a4-0e4621671fcf",
+		"name": "OrderHstoryCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17649127"
+	},
+	"item": [
+		{
+			"name": "add",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"orderId\": \"\",\n    \"orderStatus\": \"\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/order-history/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order-history",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/order-history/list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order-history",
+						"list"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

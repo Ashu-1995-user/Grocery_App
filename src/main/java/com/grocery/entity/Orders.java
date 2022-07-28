@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.util.Date;
 
 @Data
@@ -16,12 +17,12 @@ import java.util.Date;
 @Builder
 @Document(collection = "orders")
 public class Orders {
-   @Id
+    @Id
     private String id;
 
-   @DBRef
-    private Users userId;
-   @DBRef
+    @DBRef
+    private Users user;
+    @DBRef
     private Addresses addressId;
     @DBRef
     private PromoCodes promoId;

@@ -13,7 +13,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Document(collection = "subcategories")
+@Document(collection = "sub_categories")
 public class SubCategories {
         @Id
         private String id;

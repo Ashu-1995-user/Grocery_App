@@ -5,7 +5,7 @@ import lombok.*;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
-import javax.persistence.*;
+import javax.persistence.Id;
 import java.util.Date;
 
 @Data
@@ -19,8 +19,8 @@ public class PromoCodesHistory {
     private String id;
     @DBRef
     private PromoCodes promoCode;
-    //todo - @DBRef
-    private String orderId;
+    @DBRef
+    private Orders order;
     @DBRef
     private Users user;
     private String status;

@@ -1,0 +1,169 @@
+{
+	"info": {
+		"_postman_id": "bc6a7416-3758-43c6-b5b8-614422c3ce7d",
+		"name": "ProductCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17649127"
+	},
+	"item": [
+		{
+			"name": "add",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Johnson's Baby Shampoo\",\n    \"description\": \"Johnson's Baby shampoo is as gentle to the eyes as pure water\\r\\nEquipped with a pump for easy usage\\r\\nIt gently cleanses hair and is mild to eyes\\r\\nOnly Giggles. No More Tears\\r\\nPh balanced and hypoallergenic\\r\\nRecommended by doctors\\r\\nNo Parabens, No Formaldehyde, No Dye\\r\\nEvery Johnson’s product passes a 5 level safety assurance processes, ensuring every ingredient is safe for use.\",\n    \"categoryId\": \"62d82c08b25bc447622c959f\",\n    \"subCategoryId\": \"62d82f9fb25bc447622c974a\",\n    \"brandId\": \"1\",\n    \"image\": \"[\\\"1606988454-baby_shampoo.jpg\\\"]\",\n    \"price\": \"291.0\",\n    \"priceRange\": \"[{\\\"label\\\":\\\"500ml\\\",\\\"value\\\":\\\"291\\\",\\\"stock\\\":\\\"90\\\",\\\"alert\\\":\\\"90\\\"}]\",\n    \"ratePer\": \"Millilitre\",\n    \"totalStock\": \"100.0\",\n    \"alertStock\": \"90.0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/product/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"promoCodeId\" : \"62df637d10b09413c4614fe2\",\n    \"name\": \"March\",\n    \"code\": \"MAR500\",\n    \"description\": \"Get 500 cashback on your purchase\",\n    \"validFrom\": \"2021-07-05\",\n    \"validTo\": \"2023-02-26\",\n    \"type\": \"FLAT\",\n    \"discountValue\": \"500\",\n    \"maxNoOfUse\": \"50\",\n    \"image\": \"1645628725_Promocodes_placeholder.png\",\n    \"minOrderAmount\": \"2000.0\",\n    \"maxOrderAmount\": \"500.0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code/update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/product/list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "setStatus",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": \"62df8160d5f8b441074138f7\",\n    \"status\": \"DELETED\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/product/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/product/delete?id=62df63ed10b09413c4614fe3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"delete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "62df63ed10b09413c4614fe3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getDetails",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/product/getDetails?id",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"getDetails"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": null
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
