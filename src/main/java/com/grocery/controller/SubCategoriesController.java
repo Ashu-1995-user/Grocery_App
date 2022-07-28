@@ -17,7 +17,7 @@ public class SubCategoriesController {
     private SubCategoryService subCategoryService;
 
     @ApiOperation(value = "Add new Category", notes = "${SubCategoriesController.addSubCategory}")
-    @PostMapping("/addSubCategory")
+    @PostMapping("/add")
     public CommonResponseDTO addSubCategory(
             @ApiParam(name = "CategoryDetails", value = "New Category details", required = true)
             @RequestBody SubCategoryRequestDTO subCategoryRequestDTO) throws Exception {
@@ -25,7 +25,7 @@ public class SubCategoriesController {
     }
 
     @ApiOperation(value = "Fetch list of subCategories for a Category", notes = "${SubCategoriesController.getSubCategory}")
-    @GetMapping("/getSubCategory")
+    @GetMapping("/list")
     public CommonResponseDTO getSubCategory(
             @ApiParam(name = "categoryId", value = "category id", required = true)
             @RequestParam(name = "categoryId") String categoryId) throws Exception {
@@ -33,7 +33,7 @@ public class SubCategoriesController {
     }
 
     @ApiOperation(value = "update existing SubCategory Details", notes = "${SubCategoriesController.updateSubCategoryAction}")
-    @PutMapping("/updateSubCategory")
+    @PutMapping("/update")
     public CommonResponseDTO updateSubCategoryAction(
             @ApiParam(name = "SubCategoryUpdateDetails", value = "SubCategory details for update", required = true)
             @RequestBody SubCategoryUpdateDTO subCategoryUpdateDTO) throws Exception {
@@ -42,16 +42,16 @@ public class SubCategoriesController {
 
 
     @ApiOperation(value = "delete existing Subcategory", notes = "${SubCategoriesController.deleteSubCategoryDetails}")
-    @DeleteMapping("/deleteSubCategory/{id}")
+    @DeleteMapping("/delete")
     public CommonResponseDTO deleteSubCategoryDetails(
             @ApiParam(name = "deleteSubCategoryDetails", value = "Delete SubCategory data", required = true)
-            @PathVariable String id) throws Exception
+            @RequestParam String id) throws Exception
     {
         return subCategoryService.deleteSubCategory(id);
     }
 
     @ApiOperation(value = "set status of Subcategories", notes = "${SubCategoriesController.updateSubCategoryStatusDetails}")
-    @PutMapping("/setSubCategoryStatus")
+    @PutMapping("/setStatus")
     public CommonResponseDTO updateSubCategoryStatusDetails(
             @ApiParam(name = "updateSubCategoryStatusDetails", value = "set SubCategory status data", required = true)
             @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception

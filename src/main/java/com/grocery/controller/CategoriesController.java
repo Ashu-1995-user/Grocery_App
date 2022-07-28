@@ -18,7 +18,7 @@ public class CategoriesController {
     private CategoryService categoryService;
 
     @ApiOperation(value = "Add new Category", notes = "${CategoriesController.addNewCategory}")
-    @PostMapping("/addCategory")
+    @PostMapping("/add")
     public CommonResponseDTO addCategory(
             @ApiParam(name = "CategoryDetails", value = "New Category details", required = true)
             @RequestBody CategoryRequestDTO categoryRequestDTO) throws Exception {
@@ -26,14 +26,14 @@ public class CategoriesController {
     }
 
     @ApiOperation(value = "Fetch list of categories", notes = "${CategoriesController.getAllCategories}")
-    @GetMapping("/getCategories")
+    @GetMapping("/list")
     public CommonResponseDTO getAllCategories()throws Exception
     {
         return categoryService.getCategoryDetails();
     }
 
     @ApiOperation(value = "update existing Category Details", notes = "${CategoriesController.updateCategoryAction}")
-    @PutMapping("/updateCategory")
+    @PutMapping("/update")
     public CommonResponseDTO updateCategoryAction(
             @ApiParam(name = "CategoryUpdateDetails", value = "Category details for update", required = true)
             @RequestBody CategoryUpdateDTO categoryUpdateDTO) throws Exception {
@@ -41,15 +41,15 @@ public class CategoriesController {
     }
 
     @ApiOperation(value = "delete existing category", notes = "${CategoriesController.deleteCategoryDetails}")
-    @DeleteMapping("/deleteCategory/{id}")
+    @DeleteMapping("/delete")
     public CommonResponseDTO deleteCategoryDetails(
             @ApiParam(name = "deleteCategoryDetails", value = "Delete Category data", required = true)
-            @PathVariable String id) throws Exception
+            @RequestParam String id) throws Exception
     {
         return categoryService.deleteCategory(id);
     }
     @ApiOperation(value = "set status of categories", notes = "${CategoriesController.updateCategoryDetails}")
-    @PutMapping("/setCategoryStatus")
+    @PutMapping("/setStatus")
     public CommonResponseDTO updateCategoryStatusDetails(
             @ApiParam(name = "updateCategoryStatusDetails", value = "set Category status data", required = true)
             @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception

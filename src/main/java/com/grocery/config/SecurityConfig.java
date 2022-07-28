@@ -55,6 +55,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                         "/product/add", "/product/list", "/product/update", "/product/delete", "/product/setStatus", "/product/getDetails",
                         "/order/addOrder", "/order/deleteOrder/{id}", "/order/setOrderStatus", "/order/getOrderList", "/order/getOrderById", "/order/updateOrder",
                         "/order-history/add", "/order-history/list", "/order-history/setStatus",
+                        "/cart/add","/cart/list","/cart/update","/cart/delete",
                         "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
