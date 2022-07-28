@@ -34,7 +34,7 @@ public class OrderService {
             Optional<PromoCodes> promo= promoCodesRepository.findById(orderRequestDTO.getPromoId());
             if(user.isPresent() && address.isPresent()) {
                 Orders order = Orders.builder()
-                        .userId(user.get())
+                        .user(user.get())
                         .addressId(address.get())
                         .promoId(promo.get())
                         .deliveryType(orderRequestDTO.getDeliveryType())
