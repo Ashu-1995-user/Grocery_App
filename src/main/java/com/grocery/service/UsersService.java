@@ -53,7 +53,7 @@ public class UsersService {
 
     public CommonResponseDTO getUserDetails(String userId) throws Exception {
         try {
-            Optional<Users> users = userRepository.findByIdAndStatus(userId, Status.ACTIVE.name());
+            Optional<Users> users = userRepository.findByMobileNumberAndStatus(userId, Status.ACTIVE.name());
             if (users.isPresent())
                 return CommonResponseDTO.builder()
                         .code(200)
@@ -75,7 +75,7 @@ public class UsersService {
         try {
 
             if (userUpdateRequestDTO.getUserId() != null && userUpdateRequestDTO.getUserId() != "") {
-                Optional<Users> userOptional = userRepository.findByIdAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
+                Optional<Users> userOptional = userRepository.findByMobileNumberAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
                 if (userOptional.isPresent()) {
                     Users users = userOptional.get();
                     users.setFirstName(userUpdateRequestDTO.getFirstName());

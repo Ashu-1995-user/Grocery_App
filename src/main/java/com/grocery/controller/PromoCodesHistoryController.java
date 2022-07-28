@@ -27,7 +27,7 @@ public class PromoCodesHistoryController {
 
     @ApiOperation(value = "Fetch list of promo codes in history", notes = "${PromoCodesHistoryController.getPromoCodeHistoryList}")
     @GetMapping("/list")
-    public CommonResponseDTO getPromoCodeHistoryList() throws Exception {
-        return promoCodesHistoryService.getPromoCodeHistoryList();
+    public CommonResponseDTO getPromoCodeHistoryList(@RequestParam String userId) throws Exception {
+        return promoCodesHistoryService.getPromoCodeHistoryList(userId);
     }
 }

@@ -2,6 +2,7 @@ package com.grocery.service;
 
 import com.grocery.entity.PromoCodesHistory;
 import com.grocery.enums.Status;
+import com.grocery.repository.OrderRepository;
 import com.grocery.repository.PromoCodesHistoryRepository;
 import com.grocery.repository.PromoCodesRepository;
 import com.grocery.repository.UserRepository;
@@ -12,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class PromoCodesHistoryService {
@@ -25,14 +27,17 @@ public class PromoCodesHistoryService {
     @Autowired
     UserRepository userRepository;
 
-    public CommonResponseDTO getPromoCodeHistoryList() throws Exception {
+    @Autowired
+    OrderRepository orderRepository;
+
+    public CommonResponseDTO getPromoCodeHistoryList(String userId) throws Exception {
         try {
-            List<PromoCodesHistory> promoCodesHistoryList = promoCodesHistoryRepository.findAll();
-            if (promoCodesHistoryList != null && !promoCodesHistoryList.isEmpty())
+            Optional<List<PromoCodesHistory>> promoCodesHistoryList = promoCodesHistoryRepository.findByUserId(userId);
+            if (promoCodesHistoryList.isPresent() && !promoCodesHistoryList.get().isEmpty())
                 return CommonResponseDTO.builder()
                         .code(200)
                         .message("Successfully returned promo codes history list")
-                        .data(promoCodesHistoryList)
+                        .data(promoCodesHistoryList.get())
                         .build();
             else
                 return CommonResponseDTO.builder()
@@ -49,7 +54,7 @@ public class PromoCodesHistoryService {
         try {
             PromoCodesHistory promoCodesHistory = PromoCodesHistory.builder()
                     .promoCode(promoCodesRepository.findById(promoCodeHistoryRequestDTO.getPromoCodeId()).get())
-                    .orderId(promoCodeHistoryRequestDTO.getOrderId())
+                    .order(orderRepository.findById(promoCodeHistoryRequestDTO.getOrderId()).get())
                     .user(userRepository.findById(promoCodeHistoryRequestDTO.getUserId()).get())
                     .status(Status.APPLIED.name())
                     .created(new Date())

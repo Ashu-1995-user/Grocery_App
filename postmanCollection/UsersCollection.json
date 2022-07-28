@@ -1,0 +1,149 @@
+{
+	"info": {
+		"_postman_id": "778953a8-bb2e-4b73-b7e2-09fda9073980",
+		"name": "UsersCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17649127"
+	},
+	"item": [
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"firstName\": \"bhavya\",\n    \"lastName\": \"b\",\n    \"userName\": \"bhavya@gmail.com\",\n    \"email\": \"bhavya@gmail.com\",\n    \"mobileNumber\": \"9880988022\",\n    \"gender\": \"Female\",\n    \"avatar\": \"1673423444.png\",\n    \"isVerified\": 0,\n    \"enableNotification\": 0,\n    \"deviceToken\": \"gfg\",\n    \"deviceType\": \"mobile\",\n    \"socialId\": \"fsdf4353gfgf\",\n    \"role\": \"CUSTOMER\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/user/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\" : \"62da64a67cddc51fcb6253fa\",\n    \"firstName\": \"Angadi\",\n    \"lastName\": \"Chennai\",\n    \"gender\": \"Female\",\n    \"avatar\": \"164554654242.png\",\n    \"socialId\": \"fsdf4353gfgf\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/user/update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getDetails",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/user/getDetails?userId=62da61a5f7d9117e1890d202",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"getDetails"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "62da61a5f7d9117e1890d202"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getAddresses",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/user/getAddresses?userId=62d82b65b25bc447622c957d",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"getAddresses"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "62d82b65b25bc447622c957d"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "updateAddress",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"addressId\": \"62d82b65b25bc447622c957d\",\n    \"area\": \"arumbakkam\",\n    \"street\": \"Maharishii school Street\",\n    \"city\": \"Chennai\",\n    \"state\": \"tamilnad\",\n    \"pincode\": \"600106\",\n    \"buildingName\": \"Mayura\",\n    \"isDefault\": 0,\n    \"flatNo\": \"s2\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/user/updateAddress",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"updateAddress"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

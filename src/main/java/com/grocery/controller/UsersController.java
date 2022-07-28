@@ -26,9 +26,9 @@ public class UsersController {
     @ApiOperation(value = "Fetch existing user details", notes = "${UsersController.getUserAction}")
     @GetMapping("/getDetails")
     public CommonResponseDTO getUserAction(
-            @ApiParam(name = "userId", value = "user id", required = true)
-            @RequestParam(name = "userId") String userId) throws Exception {
-        return usersService.getUserDetails(userId);
+            @ApiParam(name = "mobile", value = "mobile", required = true)
+            @RequestParam(name = "mobile") String mobile) throws Exception {
+        return usersService.getUserDetails(mobile);
     }
 
     @ApiOperation(value = "update existing user profile", notes = "${UsersController.upadateUserAction}")

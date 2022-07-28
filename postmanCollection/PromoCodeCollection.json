@@ -1,0 +1,149 @@
+{
+	"info": {
+		"_postman_id": "0d16a0b1-0b9f-48a0-b53e-6cbcf048faf6",
+		"name": "PromoCodeCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17649127"
+	},
+	"item": [
+		{
+			"name": "add",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"JULY\",\n    \"code\": \"JUL100\",\n    \"description\": \"Get 100 cashback on your purchase\",\n    \"validFrom\": \"2021-07-05\",\n    \"validTo\": \"2023-02-26\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"add"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"promoCodeId\" : \"62df637d10b09413c4614fe2\",\n    \"name\": \"March\",\n    \"code\": \"MAR500\",\n    \"description\": \"Get 500 cashback on your purchase\",\n    \"validFrom\": \"2021-07-05\",\n    \"validTo\": \"2023-02-26\",\n    \"type\": \"FLAT\",\n    \"discountValue\": \"500\",\n    \"maxNoOfUse\": \"50\",\n    \"image\": \"1645628725_Promocodes_placeholder.png\",\n    \"minOrderAmount\": \"2000.0\",\n    \"maxOrderAmount\": \"500.0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code/update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/user/getAddresses?userId=62d82b65b25bc447622c957d",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"getAddresses"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "62d82b65b25bc447622c957d"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "setStatus",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": \"62df8160d5f8b441074138f7\",\n    \"status\": \"DELETED\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/promo-code/delete?id=62df63ed10b09413c4614fe3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"delete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "62df63ed10b09413c4614fe3"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
