@@ -3,6 +3,8 @@ package com.grocery.enums;
 public enum Status {
     ACTIVE("ACTIVE"),
     INACTIVE("INACTIVE"),
+    APPLIED("APPLIED"),
+    EXPIRED("EXPIRED"),
     DELETED("DELETED"),
     ORDER_PLACED("ORDER_PLACED"),
     CONFIRMED("CONFIRMED"),

@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/promo-code")
-@Api(value = "user")
+@Api(value = "promo-code")
 public class PromoCodesController {
 
     @Autowired

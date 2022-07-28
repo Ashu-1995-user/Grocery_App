@@ -29,17 +29,13 @@ public class Users {
     private int enableNotification;
     private String deviceToken;
     private String deviceType;
-
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date lastLogin;
-
     private String socialId;
     private String role;
     private String status;
-
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date created;
-
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date modified;
 }

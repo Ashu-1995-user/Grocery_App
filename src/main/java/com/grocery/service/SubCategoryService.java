@@ -28,7 +28,7 @@ public class SubCategoryService {
                         .name(subCategoryRequestDTO.getName())
                         .description(subCategoryRequestDTO.getDescription())
                         .status(Status.ACTIVE.name())
-                        .categoryId(category.get())
+                        .category(category.get())
                         .created(new Date())
                         .modified(new Date())
                         .build();
