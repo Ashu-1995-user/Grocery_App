@@ -34,7 +34,7 @@ public class ProductsController {
     }
 
     @ApiOperation(value = "Fetch product details by Id", notes = "${ProductsController.getProductById}")
-    @GetMapping("/getDetails")
+    @GetMapping("/getById")
     public CommonResponseDTO getProductById(@RequestParam String id) throws Exception {
         return productsService.getProductById(id);
     }
