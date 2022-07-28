@@ -1,0 +1,114 @@
+{
+	"info": {
+		"_postman_id": "dea26a0b-4ecc-4dbe-9890-71bd1cc6c9f6",
+		"name": "Category",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21703118"
+	},
+	"item": [
+		{
+			"name": "get All Categories",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/category/list",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"category",
+						"list"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "set Category status",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\":\"62de48d59fae141c02b93f3b\",\r\n    \"status\":\"DELETED\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/category/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"category",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Category",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/category/delete?id=62de487e9fae141c02b93f3a",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"category",
+						"delete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "62de487e9fae141c02b93f3a"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add Category",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n     \"name\" :\"home Appliances\",\r\n    \"description\" :\"this is based on home appliances \",\r\n    \"image\" :\"1606985220-baby.jpg \",\r\n    \"mobileImage\" :\" \"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/category/add",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"category",
+						"add"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

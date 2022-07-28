@@ -91,39 +91,13 @@
 			"response": []
 		},
 		{
-			"name": "getAddresses",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://localhost:9501/user/getAddresses?userId=62d82b65b25bc447622c957d",
-					"protocol": "http",
-					"host": [
-						"localhost"
-					],
-					"port": "9501",
-					"path": [
-						"user",
-						"getAddresses"
-					],
-					"query": [
-						{
-							"key": "userId",
-							"value": "62d82b65b25bc447622c957d"
-						}
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "updateAddress",
+			"name": "setStatus",
 			"request": {
 				"method": "PUT",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"addressId\": \"62d82b65b25bc447622c957d\",\n    \"area\": \"arumbakkam\",\n    \"street\": \"Maharishii school Street\",\n    \"city\": \"Chennai\",\n    \"state\": \"tamilnad\",\n    \"pincode\": \"600106\",\n    \"buildingName\": \"Mayura\",\n    \"isDefault\": 0,\n    \"flatNo\": \"s2\"\n}",
+					"raw": "{\n    \"id\": \"62df8160d5f8b441074138f7\",\n    \"status\": \"DELETED\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -131,7 +105,27 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/user/updateAddress",
+					"raw": "http://localhost:9501/promo-code/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/user/delete?id=62df63ed10b09413c4614fe3",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -139,7 +133,13 @@
 					"port": "9501",
 					"path": [
 						"user",
-						"updateAddress"
+						"delete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "62df63ed10b09413c4614fe3"
+						}
 					]
 				}
 			},

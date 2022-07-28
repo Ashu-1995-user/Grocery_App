@@ -47,7 +47,7 @@ public class UsersController {
         return usersService.updateUserStatusDetails(statusUpdateRequestDTO);
     }
     @ApiOperation(value = "delete existing user profile", notes = "${UsersController.deleteUser}")
-    @DeleteMapping("/deleteUser")
+    @DeleteMapping("/delete")
     public CommonResponseDTO deleteUser(@RequestParam String id) throws Exception
     {
         return usersService.deleteUserDetails(id);
