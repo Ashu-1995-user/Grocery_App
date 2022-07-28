@@ -36,7 +36,7 @@ public class OrderService {
                 Orders order = Orders.builder()
                         .user(user.get())
                         .addressId(address.get())
-                        .promoId(promo.get())
+                        .promoId((promo.isPresent())? promo.get() : null)
                         .deliveryType(orderRequestDTO.getDeliveryType())
                         .deliveryOption(orderRequestDTO.getDeliveryOption())
                         .code(orderRequestDTO.getCode())
