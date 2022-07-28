@@ -1,0 +1,149 @@
+{
+	"info": {
+		"_postman_id": "778953a8-bb2e-4b73-b7e2-09fda9073980",
+		"name": "UsersCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "17649127"
+	},
+	"item": [
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"firstName\": \"bhavya\",\n    \"lastName\": \"b\",\n    \"userName\": \"bhavya@gmail.com\",\n    \"email\": \"bhavya@gmail.com\",\n    \"mobileNumber\": \"9880988022\",\n    \"gender\": \"Female\",\n    \"avatar\": \"1673423444.png\",\n    \"isVerified\": 0,\n    \"enableNotification\": 0,\n    \"deviceToken\": \"gfg\",\n    \"deviceType\": \"mobile\",\n    \"socialId\": \"fsdf4353gfgf\",\n    \"role\": \"CUSTOMER\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/user/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\" : \"62da64a67cddc51fcb6253fa\",\n    \"firstName\": \"Angadi\",\n    \"lastName\": \"Chennai\",\n    \"gender\": \"Female\",\n    \"avatar\": \"164554654242.png\",\n    \"socialId\": \"fsdf4353gfgf\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/user/update",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getDetails",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/user/getDetails?userId=62da61a5f7d9117e1890d202",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"getDetails"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "62da61a5f7d9117e1890d202"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "setStatus",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": \"62df8160d5f8b441074138f7\",\n    \"status\": \"DELETED\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/user/delete?id=62df63ed10b09413c4614fe3",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"delete"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "62df63ed10b09413c4614fe3"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

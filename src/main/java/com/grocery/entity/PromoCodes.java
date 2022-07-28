@@ -13,7 +13,6 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Entity
 @Document(collection = "promo_codes")
 public class PromoCodes {
     @Id

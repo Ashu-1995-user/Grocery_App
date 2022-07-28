@@ -46,11 +46,16 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers(
                         "/user", "/authenticate", "/verifyOTP",
-                        "/user/register", "/user/getDetails", "/user/update", "/user/deleteUser/{id}","/user/setStatus",
-                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress/{id}","/user/setAddressStatus",
+                        "/user/register", "/user/getDetails", "/user/update", "/user/delete", "/user/setStatus",
+                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress", "/user/setAddressStatus",
                         "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
-                        "/category/addCategory","/category/getCategories","/category/updateCategory","/category/deleteCategory/{id}","/category/setCategoryStatus",
-                        "/subcategory/addSubCategory",
+                        "/promo-code-history/add", "/promo-code-history/list",
+                        "/category/add", "/category/list", "/category/update", "/category/delete", "/category/setStatus",
+                        "/subcategory/add", "/subcategory/list", "/subcategory/update", "/subcategory/delete", "/subcategory/setStatus",
+                        "/product/add", "/product/list", "/product/update", "/product/delete", "/product/setStatus", "/product/getById",
+                        "/order/add", "/order/delete", "/order/setStatus", "/order/list", "/order/getById", "/order/update",
+                        "/order-history/add", "/order-history/list", "/order-history/setStatus",
+                        "/cart/add", "/cart/list", "/cart/update", "/cart/delete",
                         "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

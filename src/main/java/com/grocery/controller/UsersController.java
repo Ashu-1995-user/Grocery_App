@@ -26,9 +26,9 @@ public class UsersController {
     @ApiOperation(value = "Fetch existing user details", notes = "${UsersController.getUserAction}")
     @GetMapping("/getDetails")
     public CommonResponseDTO getUserAction(
-            @ApiParam(name = "userId", value = "user id", required = true)
-            @RequestParam(name = "userId") String userId) throws Exception {
-        return usersService.getUserDetails(userId);
+            @ApiParam(name = "mobile", value = "mobile", required = true)
+            @RequestParam(name = "mobile") String mobile) throws Exception {
+        return usersService.getUserDetails(mobile);
     }
 
     @ApiOperation(value = "update existing user profile", notes = "${UsersController.upadateUserAction}")
@@ -47,8 +47,8 @@ public class UsersController {
         return usersService.updateUserStatusDetails(statusUpdateRequestDTO);
     }
     @ApiOperation(value = "delete existing user profile", notes = "${UsersController.deleteUser}")
-    @DeleteMapping("/deleteUser/{id}")
-    public CommonResponseDTO deleteUser(@PathVariable String id) throws Exception
+    @DeleteMapping("/delete")
+    public CommonResponseDTO deleteUser(@RequestParam String id) throws Exception
     {
         return usersService.deleteUserDetails(id);
     }
@@ -78,10 +78,10 @@ public class UsersController {
         return usersService.updateAddressDetails(addressUpdateRequestDTO);
     }
     @ApiOperation(value = "delete existing Address profile", notes = "${UsersController.deleteAddress}")
-    @DeleteMapping ("/deleteAddress/{id}")
+    @DeleteMapping ("/deleteAddress")
     public CommonResponseDTO deleteAddress(
             @ApiParam(name = "deleteAddress", value = "Delete Address", required = true)
-            @PathVariable String id) throws Exception
+            @RequestParam String id) throws Exception
     {
         return usersService.deleteAddressDetails(id);
     }

@@ -1,21 +1,17 @@
 package com.grocery.service;
 
 import com.grocery.entity.Categories;
-
 import com.grocery.enums.Status;
 import com.grocery.repository.CategoriesRepository;
 import com.grocery.request.CategoryRequestDTO;
-
 import com.grocery.request.CategoryUpdateDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-
 
 @Service
 public class CategoryService {
@@ -41,9 +37,10 @@ public class CategoryService {
         }
         return CommonResponseDTO.builder().code(200).message("Successfully added new Category").build();
     }
+
     public CommonResponseDTO getCategoryDetails() throws Exception {
         try {
-            Optional<List<Categories>> categories = categoriesRepository.findByStatus( Status.ACTIVE.name());
+            Optional<List<Categories>> categories = categoriesRepository.findByStatus(Status.ACTIVE.name());
             if (categories.isPresent())
                 return CommonResponseDTO.builder()
                         .code(200)
@@ -102,6 +99,7 @@ public class CategoryService {
         return CommonResponseDTO.builder().code(200).message("Category Deleted Successfully").build();
 
     }
+
     public CommonResponseDTO updateCategoryStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
         try {
             if(statusUpdateRequestDTO.getId()!="" || statusUpdateRequestDTO.getId()!=null) {
@@ -112,7 +110,7 @@ public class CategoryService {
                     category.setModified(new Date());
                     categoriesRepository.save(category);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("category is not available for that id").build();
+                    return CommonResponseDTO.builder().code(500).message("No such Category exist").build();
             }else
                 return CommonResponseDTO.builder().code(500).message("Invalid category id").build();
         } catch (Exception exception) {
@@ -122,7 +120,4 @@ public class CategoryService {
         return CommonResponseDTO.builder().code(200).message("Category status updated Successfully").build();
 
     }
-
-
-
 }
