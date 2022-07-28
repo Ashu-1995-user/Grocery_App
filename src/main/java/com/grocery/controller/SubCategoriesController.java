@@ -50,7 +50,6 @@ public class SubCategoriesController {
         return subCategoryService.deleteSubCategory(id);
     }
 
-
     @ApiOperation(value = "set status of Subcategories", notes = "${SubCategoriesController.updateSubCategoryStatusDetails}")
     @PutMapping("/setSubCategoryStatus")
     public CommonResponseDTO updateSubCategoryStatusDetails(
