@@ -36,20 +36,18 @@ public class SubCategoryService {
                 subCategoryRepository.save(categories);
             }
             else
-                return CommonResponseDTO.builder().code(500).message("Invalid category id").build();
+                return CommonResponseDTO.builder().code(500).message("No such categoryId is exist").build();
         } catch (Exception exception) {
-            System.err.println("Exception in addNewCategory() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while adding new Category").build();
+            System.err.println("Exception in addNewSubCategory() : " + exception.getMessage());
+            return CommonResponseDTO.builder().code(500).message("Error while adding new SubCategory").build();
         }
-        return CommonResponseDTO.builder().code(200).message("Successfully added new Category").build();
+        return CommonResponseDTO.builder().code(200).message("Successfully added new SubCategory").build();
     }
 
     public CommonResponseDTO getAllActiveSubCategory(String id) throws Exception {
         try {
-            System.out.println(id);
             Optional<List<SubCategories>> subcategories = subCategoryRepository.findByCategoryIdAndStatus(id,Status.ACTIVE.name());
-            System.out.println(subcategories);
-             if (subcategories.isPresent() && !subcategories.get().isEmpty()) {
+            if (subcategories.isPresent() && !subcategories.get().isEmpty()) {
                  return CommonResponseDTO.builder()
                          .code(200)
                          .message("Successfully returned subCategories list")

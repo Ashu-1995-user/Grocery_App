@@ -53,6 +53,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                         "/category/add", "/category/list", "/category/update", "/category/delete", "/category/setStatus",
                         "/subcategory/add", "/subcategory/list", "/subcategory/update", "/subcategory/delete", "/subcategory/setStatus",
                         "/product/add", "/product/list", "/product/update", "/product/delete", "/product/setStatus", "/product/getById",
+                        "/brand/add", "/brand/list", "/brand/update", "/brand/delete","/brand/setStatus",
                         "/order/add", "/order/delete", "/order/setStatus", "/order/list", "/order/getById", "/order/update",
                         "/order-history/add", "/order-history/list", "/order-history/setStatus",
                         "/cart/add", "/cart/list", "/cart/update", "/cart/delete",

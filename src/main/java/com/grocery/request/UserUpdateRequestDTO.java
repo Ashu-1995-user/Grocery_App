@@ -11,4 +11,5 @@ public class UserUpdateRequestDTO {
     private String gender;
     private String avatar;
     private String socialId;
+
 }

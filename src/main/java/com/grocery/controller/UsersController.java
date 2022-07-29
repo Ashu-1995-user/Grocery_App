@@ -33,7 +33,7 @@ public class UsersController {
 
     @ApiOperation(value = "update existing user profile", notes = "${UsersController.upadateUserAction}")
     @PutMapping("/update")
-    public CommonResponseDTO upadateUserAction(
+    public CommonResponseDTO updateUserAction(
             @ApiParam(name = "UserUpdateDetails", value = "user details for update", required = true)
             @RequestBody UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
         return usersService.updateUserDetails(userUpdateRequestDTO);
