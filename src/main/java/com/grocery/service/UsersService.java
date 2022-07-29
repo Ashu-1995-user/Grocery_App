@@ -51,9 +51,9 @@ public class UsersService {
         return CommonResponseDTO.builder().code(200).message("Successfully added new user").build();
     }
 
-    public CommonResponseDTO getUserDetails(String userId) throws Exception {
+    public CommonResponseDTO getUserDetails(String mobile) throws Exception {
         try {
-            Optional<Users> users = userRepository.findByMobileNumberAndStatus(userId, Status.ACTIVE.name());
+            Optional<Users> users = userRepository.findByMobileNumberAndStatus(mobile, Status.ACTIVE.name());
             if (users.isPresent())
                 return CommonResponseDTO.builder()
                         .code(200)
@@ -75,7 +75,7 @@ public class UsersService {
         try {
 
             if (userUpdateRequestDTO.getUserId() != null && userUpdateRequestDTO.getUserId() != "") {
-                Optional<Users> userOptional = userRepository.findByMobileNumberAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
+                Optional<Users> userOptional = userRepository.findByIdAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
                 if (userOptional.isPresent()) {
                     Users users = userOptional.get();
                     users.setFirstName(userUpdateRequestDTO.getFirstName());

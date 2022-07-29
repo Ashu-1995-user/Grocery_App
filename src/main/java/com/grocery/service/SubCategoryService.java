@@ -58,7 +58,7 @@ public class SubCategoryService {
              }else
                 return CommonResponseDTO.builder()
                         .code(500)
-                        .message("No subCategories submitted for Category")
+                        .message("Sorry!! No Sub-Category available :(")
                         .build();
         } catch (Exception exception) {
             System.err.println("Exception in getAllActiveSubCategory() : " + exception.getMessage());

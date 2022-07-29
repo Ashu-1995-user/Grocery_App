@@ -152,7 +152,7 @@ public class OrderService {
                 if (orderOptional.isPresent()) {
                     Orders order = orderOptional.get();
                     order.setAddressId(address.get());
-                    order.setPromoId(promo.get());
+                    order.setPromoId((promo.isPresent())? promo.get() : null);
                     order.setDeliveryType(orderUpdateDTO.getDeliveryType());
                     order.setDeliveryOption(orderUpdateDTO.getDeliveryOption());
                     order.setCode(orderUpdateDTO.getCode());
