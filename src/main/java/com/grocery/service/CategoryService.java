@@ -41,7 +41,7 @@ public class CategoryService {
     public CommonResponseDTO getCategoryDetails() throws Exception {
         try {
             Optional<List<Categories>> categories = categoriesRepository.findByStatus(Status.ACTIVE.name());
-            if (categories.isPresent())
+            if (categories.isPresent() && !categories.get().isEmpty())
                 return CommonResponseDTO.builder()
                         .code(200)
                         .message("Successfully returned all Categories Details")
@@ -50,7 +50,7 @@ public class CategoryService {
             else
                 return CommonResponseDTO.builder()
                         .code(500)
-                        .message("No such active Category exist")
+                        .message("Sorry!! No Category available :(")
                         .build();
         } catch (Exception exception) {
             System.err.println("Exception in getCategoriesDetails() : " + exception.getMessage());
