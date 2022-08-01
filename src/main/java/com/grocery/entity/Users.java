@@ -21,7 +21,7 @@ public class Users {
     private String lastName;
     private String userName;
     private String email;
-    private String otp;
+    private String otp = "";
     private String mobileNumber;
     private String gender;
     private String avatar;
