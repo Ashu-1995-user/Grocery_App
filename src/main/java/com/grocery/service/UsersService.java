@@ -3,11 +3,13 @@ package com.grocery.service;
 import com.grocery.entity.Addresses;
 import com.grocery.entity.Users;
 import com.grocery.enums.Status;
+import com.grocery.exception.AppException;
 import com.grocery.repository.AddressesRepository;
 import com.grocery.repository.UserRepository;
 import com.grocery.request.*;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -22,37 +24,39 @@ public class UsersService {
     @Autowired
     AddressesRepository addressesRepository;
 
-    public CommonResponseDTO newUserSignUp(UserSignUpRequestDTO userSignUpRequestDTO) throws Exception {
-        try {
-            Users users = Users.builder()
-                    .firstName(userSignUpRequestDTO.getFirstName())
-                    .lastName(userSignUpRequestDTO.getLastName())
-                    .userName(userSignUpRequestDTO.getEmail())
-                    .email(userSignUpRequestDTO.getEmail())
-                    .mobileNumber(userSignUpRequestDTO.getMobileNumber())
-                    .gender(userSignUpRequestDTO.getGender())
-                    .avatar(userSignUpRequestDTO.getAvatar())
-                    .isVerified(0)
-                    .enableNotification(0)
-                    .deviceToken(userSignUpRequestDTO.getDeviceToken())
-                    .deviceType(userSignUpRequestDTO.getDeviceType())
-                    .socialId(userSignUpRequestDTO.getSocialId())
-                    .role(userSignUpRequestDTO.getRole())
-                    .status(Status.ACTIVE.name())
-                    .created(new Date())
-                    .modified(new Date())
-                    .build();
-
-            userRepository.save(users);
-        } catch (Exception exception) {
-            System.err.println("Exception in newUserSignUp() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while adding new user").build();
+    public CommonResponseDTO newUserSignUp(UserSignUpRequestDTO userSignUpRequestDTO) {
+        if (userSignUpRequestDTO.getMobileNumber() != null && userSignUpRequestDTO.getMobileNumber().length() < 10) {
+           throw new AppException("Please check your mobile number", HttpStatus.BAD_REQUEST);
         }
+
+        if(userSignUpRequestDTO.getEmail() != null && !userSignUpRequestDTO.getEmail().matches("^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$")) {
+           throw new AppException("Please check your email", HttpStatus.BAD_REQUEST);
+        }
+
+        Users users = Users.builder()
+                .firstName(userSignUpRequestDTO.getFirstName())
+                .lastName(userSignUpRequestDTO.getLastName())
+                .userName(userSignUpRequestDTO.getEmail())
+                .email(userSignUpRequestDTO.getEmail())
+                .mobileNumber(userSignUpRequestDTO.getMobileNumber())
+                .gender(userSignUpRequestDTO.getGender())
+                .avatar(userSignUpRequestDTO.getAvatar())
+                .isVerified(0)
+                .enableNotification(0)
+                .deviceToken(userSignUpRequestDTO.getDeviceToken())
+                .deviceType(userSignUpRequestDTO.getDeviceType())
+                .socialId(userSignUpRequestDTO.getSocialId())
+                .role(userSignUpRequestDTO.getRole())
+                .status(Status.ACTIVE.name())
+                .created(new Date())
+                .modified(new Date())
+                .build();
+        userRepository.save(users);
+
         return CommonResponseDTO.builder().code(200).message("Successfully added new user").build();
     }
 
-    public CommonResponseDTO getUserDetails(String mobile) throws Exception {
-        try {
+    public CommonResponseDTO getUserDetails(String mobile) {
             Optional<Users> users = userRepository.findByMobileNumberAndStatus(mobile, Status.ACTIVE.name());
             if (users.isPresent())
                 return CommonResponseDTO.builder()
@@ -61,14 +65,7 @@ public class UsersService {
                         .data(users.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(500)
-                        .message("No such active user exist")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getUserDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching user details").build();
-        }
+                throw new AppException("No such active user exist", HttpStatus.BAD_REQUEST);
     }
 
     public CommonResponseDTO updateUserDetails(UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
@@ -118,7 +115,6 @@ public class UsersService {
 
     public CommonResponseDTO updateAddressDetails(AddressUpdateRequestDTO addressUpdateRequestDTO) throws Exception {
         try {
-
             if (addressUpdateRequestDTO.getAddressId() != null && addressUpdateRequestDTO.getAddressId() != "") {
                 Optional<Addresses> addressOptional = addressesRepository.findByIdAndStatus(addressUpdateRequestDTO.getAddressId(), Status.ACTIVE.name());
                 if (addressOptional.isPresent()) {

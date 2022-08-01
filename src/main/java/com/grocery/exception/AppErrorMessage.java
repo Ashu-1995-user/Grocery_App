@@ -14,21 +14,22 @@ import java.util.TreeMap;
 @NoArgsConstructor
 public class AppErrorMessage {
 
+    private String error = "";
     private List<String> errors = new ArrayList<>();
     private Map<String, String> errorFields = new TreeMap<>();
 
     public AppErrorMessage(String errorMessage) {
-	errors.add(errorMessage);
+        error = errorMessage;
     }
 
     public AppErrorMessage addErrorMessage(String errorMessage) {
-	this.errors.add(errorMessage);
-	return this;
+        this.errors.add(errorMessage);
+        return this;
     }
 
     public AppErrorMessage addErrorMessage(String field, String errorMessage) {
-	this.errorFields.put(field, errorMessage);
-	return this;
+        this.errorFields.put(field, errorMessage);
+        return this;
     }
 
 }
