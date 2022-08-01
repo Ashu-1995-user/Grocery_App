@@ -30,6 +30,11 @@ public class UsersController {
             @RequestParam(name = "mobile") String mobile) throws Exception {
         return usersService.getUserDetails(mobile);
     }
+    @ApiOperation(value = "Fetch existing user details", notes = "${UsersController.getUserAction}")
+    @GetMapping("/getAllDetails")
+    public CommonResponseDTO getcUserDetails() throws Exception {
+        return usersService.getAllDetails();
+    }
 
     @ApiOperation(value = "update existing user profile", notes = "${UsersController.upadateUserAction}")
     @PutMapping("/update")

@@ -46,7 +46,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers(
                         "/user", "/authenticate", "/verifyOTP",
-                        "/user/register", "/user/getDetails", "/user/update", "/user/deleteUser","/user/setStatus",
+                        "/user/register", "/user/getDetails", "/user/update", "/user/deleteUser","/user/setStatus","/user/getAllDetails",
                         "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress","/user/setAddressStatus",
                         "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
                         "/promo-code-history/add", "/promo-code-history/list",

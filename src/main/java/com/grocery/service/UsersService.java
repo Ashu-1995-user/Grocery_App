@@ -248,4 +248,23 @@ public class UsersService {
         return CommonResponseDTO.builder().code(200).message("Address status updated Successfully").build();
 
     }
+    public CommonResponseDTO getAllDetails() throws Exception {
+        try {
+            Optional<List<Users>> user = Optional.of(userRepository.findAll());
+            if (user.isPresent() )
+                return CommonResponseDTO.builder()
+                        .code(200)
+                        .message("Successfully Fetch User list ")
+                        .data(user.get())
+                        .build();
+            else
+                return CommonResponseDTO.builder()
+                        .code(500)
+                        .message("No User submitted ")
+                        .build();
+        } catch (Exception exception) {
+            System.err.println("Exception in getAllDetails() : " + exception.getMessage());
+            return CommonResponseDTO.builder().code(500).message("Error while fetching User Details").build();
+        }
+    }
 }
