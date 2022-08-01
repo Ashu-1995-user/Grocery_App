@@ -13,7 +13,7 @@ import java.util.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-@Document(collection = "cart_Item")
+@Document(collection = "cart_item")
 public class CartItem {
     @Id
     private String id;
