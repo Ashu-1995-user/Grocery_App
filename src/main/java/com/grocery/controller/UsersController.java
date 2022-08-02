@@ -16,7 +16,7 @@ public class UsersController {
     UsersService usersService;
 
     @ApiOperation(value = "New User SignUp", notes = "${UsersController.userSignUpAction}")
-    @PostMapping("/register")
+    @PostMapping()
     public CommonResponseDTO userSignUpAction(
             @ApiParam(name = "UserDetails", value = "New user details", required = true)
             @RequestBody UserSignUpRequestDTO userSignUpRequestDTO) {
@@ -24,16 +24,21 @@ public class UsersController {
     }
 
     @ApiOperation(value = "Fetch existing user details", notes = "${UsersController.getUserAction}")
-    @GetMapping("/getDetails")
+    @GetMapping("/{mobile}")
     public CommonResponseDTO getUserAction(
             @ApiParam(name = "mobile", value = "mobile", required = true)
-            @RequestParam(name = "mobile") String mobile) throws Exception {
+            @PathVariable(name = "mobile") String mobile) throws Exception {
         return usersService.getUserDetails(mobile);
+    }
+    @ApiOperation(value = "Fetch existing user details", notes = "${UsersController.getUserAction}")
+    @GetMapping("/getAllDetails")
+    public CommonResponseDTO getAllUserDetails()  {
+        return usersService.getAllDetails();
     }
 
     @ApiOperation(value = "update existing user profile", notes = "${UsersController.upadateUserAction}")
-    @PutMapping("/update")
-    public CommonResponseDTO upadateUserAction(
+    @PutMapping()
+    public CommonResponseDTO updateUserAction(
             @ApiParam(name = "UserUpdateDetails", value = "user details for update", required = true)
             @RequestBody UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
         return usersService.updateUserDetails(userUpdateRequestDTO);
@@ -48,8 +53,8 @@ public class UsersController {
     }
 
     @ApiOperation(value = "delete existing user profile", notes = "${UsersController.deleteUser}")
-    @DeleteMapping("/delete")
-    public CommonResponseDTO deleteUser(@RequestParam String id) throws Exception {
+    @DeleteMapping("/{id}")
+    public CommonResponseDTO deleteUser(@PathVariable String id) throws Exception {
         return usersService.deleteUserDetails(id);
     }
 
@@ -69,9 +74,9 @@ public class UsersController {
         return usersService.getActiveAddresses(userId);
     }
 
-    @ApiOperation(value = "update existing user address", notes = "${UsersController.upadateAddressAction}")
+    @ApiOperation(value = "update existing user address", notes = "${UsersController.updateAddressAction}")
     @PutMapping("/updateAddress")
-    public CommonResponseDTO upadateAddressAction(
+    public CommonResponseDTO updateAddressAction(
             @ApiParam(name = "UserUpdateDetails", value = "address details for update", required = true)
             @RequestBody AddressUpdateRequestDTO addressUpdateRequestDTO) throws Exception {
         return usersService.updateAddressDetails(addressUpdateRequestDTO);

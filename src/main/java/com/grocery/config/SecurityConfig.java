@@ -46,16 +46,18 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers(
                         "/user", "/authenticate", "/verifyOTP",
-                        "/user/register", "/user/getDetails", "/user/update", "/user/delete", "/user/setStatus",
-                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress", "/user/setAddressStatus",
+                        "/user", "/user/{mobile}", "/user", "/user/{id}","/user/setStatus",
+                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress","/user/setAddressStatus",
                         "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
                         "/promo-code-history/add", "/promo-code-history/list",
-                        "/category/add", "/category/list", "/category/update", "/category/delete", "/category/setStatus",
-                        "/subcategory/add", "/subcategory/list", "/subcategory/update", "/subcategory/delete", "/subcategory/setStatus",
-                        "/product/add", "/product/list", "/product/update", "/product/delete", "/product/setStatus", "/product/getById",
-                        "/order/add", "/order/delete", "/order/setStatus", "/order/list", "/order/getById", "/order/update",
-                        "/order-history/add", "/order-history/list", "/order-history/setStatus",
-                        "/cart/add", "/cart/list", "/cart/update", "/cart/delete",
+                        "/category","/category/{id}", "/category/setStatus",
+                        "/subcategory","/subcategory/setStatus","/subcategory/{id}","/subcategory/{categoryId}",
+                        "/product",  "/product/{productId}", "/product/{id}", "/product/setStatus",
+                        "/brand","/brand/{id}","/brand/setStatus","brand/{categoryId}",
+                        "/order", "/order/{id}", "/order/setStatus",  "/order/getById","/order/{userId}",
+                        "/order-history", "/order-history/{userId}", "/order-history/setStatus",
+                        "/cart", "/cart/{id}","/cart/{userId}",
+                        "/banner", "/banner/{id}",
                         "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

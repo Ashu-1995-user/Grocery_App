@@ -2,12 +2,14 @@ package com.grocery.service;
 
 import com.grocery.entity.Categories;
 import com.grocery.enums.Status;
+import com.grocery.exception.AppException;
 import com.grocery.repository.CategoriesRepository;
 import com.grocery.request.CategoryRequestDTO;
 import com.grocery.request.CategoryUpdateDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
@@ -18,7 +20,7 @@ public class CategoryService {
     @Autowired
     private CategoriesRepository categoriesRepository;
 
-    public CommonResponseDTO addNewCategory(CategoryRequestDTO categoryRequestDTO) throws Exception {
+    public CommonResponseDTO addNewCategory(CategoryRequestDTO categoryRequestDTO) {
         try {
             Categories categories=Categories.builder()
                     .name(categoryRequestDTO.getName())
@@ -38,8 +40,7 @@ public class CategoryService {
         return CommonResponseDTO.builder().code(200).message("Successfully added new Category").build();
     }
 
-    public CommonResponseDTO getCategoryDetails() throws Exception {
-        try {
+    public CommonResponseDTO getCategoryDetails() {
             Optional<List<Categories>> categories = categoriesRepository.findByStatus(Status.ACTIVE.name());
             if (categories.isPresent() && !categories.get().isEmpty())
                 return CommonResponseDTO.builder()
@@ -48,18 +49,10 @@ public class CategoryService {
                         .data(categories.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(500)
-                        .message("Sorry!! No Category available :(")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getCategoriesDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching Category details").build();
-        }
+                throw new AppException("Sorry!! No Category available :(", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO updateCategoryDetails(CategoryUpdateDTO categoryUpdateDTO)  throws Exception{
-        try {
+    public CommonResponseDTO updateCategoryDetails(CategoryUpdateDTO categoryUpdateDTO) {
 
             if (categoryUpdateDTO.getCategoryId() != null && categoryUpdateDTO.getCategoryId()  != "") {
                 Optional<Categories> categoryOptional = categoriesRepository.findByIdAndStatus(categoryUpdateDTO.getCategoryId(), Status.ACTIVE.name());
@@ -73,35 +66,24 @@ public class CategoryService {
                     category.setModified(new Date());
                     categoriesRepository.save(category);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such Category exist").build();
+                    throw new AppException("Sorry!! No such Category exist :(", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid Category id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateCategoryDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating category details").build();
-        }
+                throw new AppException("Invalid Category id", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Successfully updated Category Details").build();
 
     }
 
     public CommonResponseDTO deleteCategory(String id) {
-        try {
-
             Optional<Categories> categoryOptional = categoriesRepository.findById(id);
             if (categoryOptional.isPresent()) {
                 categoriesRepository.deleteById(id);
             }else
-                return CommonResponseDTO.builder().code(500).message("Invalid Category").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in deleteCategory() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while Deleting the category").build();
-        }
+                throw new AppException("Sorry!! No such Category exist :(", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Category Deleted Successfully").build();
 
     }
 
     public CommonResponseDTO updateCategoryStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
-        try {
             if(statusUpdateRequestDTO.getId()!="" || statusUpdateRequestDTO.getId()!=null) {
                 Optional<Categories> categoryOptional = categoriesRepository.findById(statusUpdateRequestDTO.getId());
                 if (categoryOptional.isPresent()) {
@@ -110,13 +92,9 @@ public class CategoryService {
                     category.setModified(new Date());
                     categoriesRepository.save(category);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such Category exist").build();
+                    throw new AppException("Sorry!! No such Category exist :(", HttpStatus.BAD_REQUEST);
             }else
-                return CommonResponseDTO.builder().code(500).message("Invalid category id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateCategoryStatus() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating the category").build();
-        }
+                throw new AppException("Invalid category id", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Category status updated Successfully").build();
 
     }

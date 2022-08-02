@@ -32,26 +32,29 @@ public class UsersService {
         if(userSignUpRequestDTO.getEmail() != null && !userSignUpRequestDTO.getEmail().matches("^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$")) {
            throw new AppException("Please check your email", HttpStatus.BAD_REQUEST);
         }
-
-        Users users = Users.builder()
-                .firstName(userSignUpRequestDTO.getFirstName())
-                .lastName(userSignUpRequestDTO.getLastName())
-                .userName(userSignUpRequestDTO.getEmail())
-                .email(userSignUpRequestDTO.getEmail())
-                .mobileNumber(userSignUpRequestDTO.getMobileNumber())
-                .gender(userSignUpRequestDTO.getGender())
-                .avatar(userSignUpRequestDTO.getAvatar())
-                .isVerified(0)
-                .enableNotification(0)
-                .deviceToken(userSignUpRequestDTO.getDeviceToken())
-                .deviceType(userSignUpRequestDTO.getDeviceType())
-                .socialId(userSignUpRequestDTO.getSocialId())
-                .role(userSignUpRequestDTO.getRole())
-                .status(Status.ACTIVE.name())
-                .created(new Date())
-                .modified(new Date())
-                .build();
-        userRepository.save(users);
+        Optional<Users> user = Optional.ofNullable(userRepository.findByMobileNumber(userSignUpRequestDTO.getMobileNumber()));
+        if(!user.isPresent()) {
+            Users users = Users.builder()
+                    .firstName(userSignUpRequestDTO.getFirstName())
+                    .lastName(userSignUpRequestDTO.getLastName())
+                    .userName(userSignUpRequestDTO.getEmail())
+                    .email(userSignUpRequestDTO.getEmail())
+                    .mobileNumber(userSignUpRequestDTO.getMobileNumber())
+                    .gender(userSignUpRequestDTO.getGender())
+                    .avatar(userSignUpRequestDTO.getAvatar())
+                    .isVerified(0)
+                    .enableNotification(0)
+                    .deviceToken(userSignUpRequestDTO.getDeviceToken())
+                    .deviceType(userSignUpRequestDTO.getDeviceType())
+                    .socialId(userSignUpRequestDTO.getSocialId())
+                    .role(userSignUpRequestDTO.getRole())
+                    .status(Status.ACTIVE.name())
+                    .created(new Date())
+                    .modified(new Date())
+                    .build();
+            userRepository.save(users);
+        }else
+            throw new AppException("User Is Already Present", HttpStatus.BAD_REQUEST);
 
         return CommonResponseDTO.builder().code(200).message("Successfully added new user").build();
     }
@@ -65,12 +68,10 @@ public class UsersService {
                         .data(users.get())
                         .build();
             else
-                throw new AppException("No such active user exist", HttpStatus.BAD_REQUEST);
+                throw new AppException("No such active User exist", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO updateUserDetails(UserUpdateRequestDTO userUpdateRequestDTO) throws Exception {
-        try {
-
+    public CommonResponseDTO updateUserDetails(UserUpdateRequestDTO userUpdateRequestDTO){
             if (userUpdateRequestDTO.getUserId() != null && userUpdateRequestDTO.getUserId() != "") {
                 Optional<Users> userOptional = userRepository.findByIdAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
                 if (userOptional.isPresent()) {
@@ -83,18 +84,15 @@ public class UsersService {
                     users.setModified(new Date());
                     userRepository.save(users);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such active user exist").build();
+                    throw new AppException("No such active user exist", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid user id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateUserDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating user details").build();
-        }
+                throw new AppException("Invalid user Id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully updated user profile").build();
     }
 
-    public CommonResponseDTO getActiveAddresses(String userId) throws Exception {
-        try {
+    public CommonResponseDTO getActiveAddresses(String userId) {
+        if("".equalsIgnoreCase(userId) || userId!=null) {
             Optional<List<Addresses>> addressList = addressesRepository.findByUserIdAndStatus(userId, Status.ACTIVE.name());
             if (addressList.isPresent() && !addressList.get().isEmpty())
                 return CommonResponseDTO.builder()
@@ -103,18 +101,12 @@ public class UsersService {
                         .data(addressList.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(500)
-                        .message("No address submitted for user")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getActiveAddresses() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching addresses").build();
+                throw new AppException("No address submitted for user", HttpStatus.BAD_REQUEST);
         }
+            throw new AppException("Error while fetching addresses", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO updateAddressDetails(AddressUpdateRequestDTO addressUpdateRequestDTO) throws Exception {
-        try {
+    public CommonResponseDTO updateAddressDetails(AddressUpdateRequestDTO addressUpdateRequestDTO) {
             if (addressUpdateRequestDTO.getAddressId() != null && addressUpdateRequestDTO.getAddressId() != "") {
                 Optional<Addresses> addressOptional = addressesRepository.findByIdAndStatus(addressUpdateRequestDTO.getAddressId(), Status.ACTIVE.name());
                 if (addressOptional.isPresent()) {
@@ -130,36 +122,27 @@ public class UsersService {
                     address.setModified(new Date());
                     addressesRepository.save(address);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such active address exist").build();
+                    throw new AppException("No such active Address exist", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid address id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateAddressDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating address details").build();
-        }
-        return CommonResponseDTO.builder().code(200).message("Successfully updated user address").build();
-    }
+                throw new AppException("Invalid Address Id", HttpStatus.BAD_REQUEST);
 
-    public CommonResponseDTO deleteUserDetails(String id) throws Exception {
-        try {
+            return CommonResponseDTO.builder().code(200).message("Successfully updated user address Details").build();
+  }
+    public CommonResponseDTO deleteUserDetails(String id){
             Optional<Users> userOptional = userRepository.findById(id);
             if (userOptional.isPresent()) {
                 userRepository.deleteById(id);
             } else
-                return CommonResponseDTO.builder().code(500).message("User is not available for that id").build();
+                throw new AppException("User is not available for that Id", HttpStatus.BAD_REQUEST);
 
-        } catch (Exception exception) {
-            System.err.println("Exception in DeleteUser() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while Deleting the user").build();
-        }
         return CommonResponseDTO.builder().code(200).message("User Deleted Successfully").build();
-
     }
 
-    public CommonResponseDTO newAddressDetails(AddressRequestDTO addressDTO) throws Exception {
-        try {
-
-            Optional<Users> usersOptional = userRepository.findById(addressDTO.getUserId());
+    public CommonResponseDTO newAddressDetails(AddressRequestDTO addressDTO){
+        if (addressDTO.getPinCode() != null && !addressDTO.getPinCode().matches("^[1-9]{1}[0-9]{2}\\s{0,1}[0-9]{3}$")) {
+            throw new AppException("Please Enter valid PinCode", HttpStatus.BAD_REQUEST);
+        }
+       Optional<Users> usersOptional = userRepository.findById(addressDTO.getUserId());
             if (usersOptional.isPresent()) {
                 Addresses address = Addresses.builder()
                         .area(addressDTO.getArea())
@@ -176,35 +159,25 @@ public class UsersService {
                         .created(new Date())
                         .modified(new Date()).build();
                 addressesRepository.save(address);
-            } else {
-                return CommonResponseDTO.builder().code(500).message("Invalid user id").build();
-            }
-        } catch (Exception exception) {
-            System.err.println("Exception in newAddressDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while adding new Address").build();
-        }
+            } else
+                throw new AppException("User is not Present", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully added new Address").build();
     }
 
 
     public CommonResponseDTO deleteAddressDetails(String id) {
-        try {
-
             Optional<Addresses> addressOptional = addressesRepository.findById(id);
             if (addressOptional.isPresent()) {
                 addressesRepository.deleteById(id);
             } else
-                return CommonResponseDTO.builder().code(500).message("Address is not available for that id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in deleteAddressDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while Deleting the Address").build();
-        }
+                throw new AppException("Address is not available for that id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Address Deleted Successfully").build();
 
     }
 
     public CommonResponseDTO updateUserStatusDetails(StatusUpdateRequestDTO statusUpdateRequestDTO) {
-        try {
             if (statusUpdateRequestDTO.getId() != "" || statusUpdateRequestDTO.getId() != null) {
                 Optional<Users> userOptional = userRepository.findById(statusUpdateRequestDTO.getId());
                 if (userOptional.isPresent()) {
@@ -213,19 +186,15 @@ public class UsersService {
                     users.setModified(new Date());
                     userRepository.save(users);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("User is not available for that id").build();
+                    throw new AppException("User is not available for that id", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid User id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateUserStatusDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while Updating status of the user").build();
-        }
+                throw new AppException("Invalid User id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("User status updated Successfully").build();
 
     }
 
     public CommonResponseDTO updateAddressStatusDetails(StatusUpdateRequestDTO statusUpdateRequestDTO) {
-        try {
             if (statusUpdateRequestDTO.getId() != "" || statusUpdateRequestDTO.getId() != null) {
                 Optional<Addresses> AddressOptional = addressesRepository.findById(statusUpdateRequestDTO.getId());
                 if (AddressOptional.isPresent()) {
@@ -234,14 +203,22 @@ public class UsersService {
                     address.setModified(new Date());
                     addressesRepository.save(address);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("Address is not available for that id").build();
+                    throw new AppException("Address is not available for that id", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid Address id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateAddressStatusDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while Updating status of the Address").build();
-        }
+                throw new AppException("Invalid Address id", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Address status updated Successfully").build();
 
+    }
+    public CommonResponseDTO getAllDetails(){
+
+            Optional<List<Users>> user = Optional.of(userRepository.findAll());
+            if (user.isPresent() )
+                return CommonResponseDTO.builder()
+                        .code(200)
+                        .message("Successfully Fetch User list ")
+                        .data(user.get())
+                        .build();
+            else
+                throw new AppException("No User submitted", HttpStatus.BAD_REQUEST);
     }
 }

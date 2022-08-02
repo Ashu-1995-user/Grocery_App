@@ -25,10 +25,10 @@ public class SubCategoriesController {
     }
 
     @ApiOperation(value = "Fetch list of subCategories for a Category", notes = "${SubCategoriesController.getSubCategory}")
-    @GetMapping()
+    @GetMapping("/{categoryId}")
     public CommonResponseDTO getSubCategory(
             @ApiParam(name = "categoryId", value = "category id", required = true)
-            @RequestParam(name = "categoryId") String categoryId) throws Exception {
+            @PathVariable(name = "categoryId") String categoryId) throws Exception {
         return subCategoryService.getAllActiveSubCategory(categoryId);
     }
 
@@ -41,10 +41,10 @@ public class SubCategoriesController {
     }
 
     @ApiOperation(value = "delete existing Subcategory", notes = "${SubCategoriesController.deleteSubCategoryDetails}")
-    @DeleteMapping()
+    @DeleteMapping("/{id}")
     public CommonResponseDTO deleteSubCategoryDetails(
             @ApiParam(name = "deleteSubCategoryDetails", value = "Delete SubCategory data", required = true)
-            @RequestParam String id) throws Exception {
+            @PathVariable String id) throws Exception {
         return subCategoryService.deleteSubCategory(id);
     }
 

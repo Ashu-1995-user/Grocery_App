@@ -18,6 +18,7 @@ public enum Status {
     COMPLETED("COMPLETED"),
     NOT_DELIVERED("NOT_DELIVERED");
 
+
     private final String status;
 
     Status(String status) {
