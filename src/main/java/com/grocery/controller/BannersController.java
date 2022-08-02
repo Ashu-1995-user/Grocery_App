@@ -18,29 +18,29 @@ public class BannersController {
     BannersService bannersService;
 
     @ApiOperation(value = "Add new banner", notes = "${BannersController.addBanner}")
-    @PostMapping("/add")
+    @PostMapping()
     public CommonResponseDTO addBanner(
             @ApiParam(name = "BannersDetails", value = "Add new banner", required = true)
-            @RequestBody BannerRequestDTO bannerRequestDTO) throws Exception {
+            @RequestBody BannerRequestDTO bannerRequestDTO) {
         return bannersService.addBanner(bannerRequestDTO);
     }
 
     @ApiOperation(value = "Fetch list of banners", notes = "${BannersController.getBannerList}")
-    @GetMapping("/list")
-    public CommonResponseDTO getBannerList() throws Exception {
+    @GetMapping()
+    public CommonResponseDTO getBannerList() {
         return bannersService.getBannerList();
     }
 
     @ApiOperation(value = "update existing banner", notes = "${BannersController.updateBanner}")
-    @PutMapping("/update")
+    @PutMapping()
     public CommonResponseDTO updateBanner(
             @ApiParam(name = "BannerUpdateDetails", value = "banner details for update", required = true)
-            @RequestBody BannerRequestDTO bannerRequestDTO) throws Exception {
+            @RequestBody BannerRequestDTO bannerRequestDTO) {
         return bannersService.updateBanner(bannerRequestDTO);
     }
 
-    @DeleteMapping("/delete")
-    public CommonResponseDTO deleteBanner(@RequestParam String id) throws Exception {
+    @DeleteMapping("/{id}")
+    public CommonResponseDTO deleteBanner(@PathVariable String id){
         return bannersService.deleteBanner(id);
     }
 }

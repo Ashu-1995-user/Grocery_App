@@ -46,7 +46,9 @@ public class SubCategoryService {
 
     public CommonResponseDTO getAllActiveSubCategory(String id) throws Exception {
         try {
+            System.out.println(id);
             Optional<List<SubCategories>> subcategories = subCategoryRepository.findByCategoryIdAndStatus(id,Status.ACTIVE.name());
+            System.out.println(subcategories);
             if (subcategories.isPresent() && !subcategories.get().isEmpty()) {
                  return CommonResponseDTO.builder()
                          .code(200)

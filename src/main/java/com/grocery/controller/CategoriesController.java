@@ -18,7 +18,7 @@ public class CategoriesController {
     private CategoryService categoryService;
 
     @ApiOperation(value = "Add new Category", notes = "${CategoriesController.addNewCategory}")
-    @PostMapping("/add")
+    @PostMapping()
     public CommonResponseDTO addCategory(
             @ApiParam(name = "CategoryDetails", value = "New Category details", required = true)
             @RequestBody CategoryRequestDTO categoryRequestDTO) throws Exception {
@@ -26,14 +26,14 @@ public class CategoriesController {
     }
 
     @ApiOperation(value = "Fetch list of categories", notes = "${CategoriesController.getAllCategories}")
-    @GetMapping("/list")
+    @GetMapping()
     public CommonResponseDTO getAllCategories()throws Exception
     {
         return categoryService.getCategoryDetails();
     }
 
     @ApiOperation(value = "update existing Category Details", notes = "${CategoriesController.updateCategoryAction}")
-    @PutMapping("/update")
+    @PutMapping()
     public CommonResponseDTO updateCategoryAction(
             @ApiParam(name = "CategoryUpdateDetails", value = "Category details for update", required = true)
             @RequestBody CategoryUpdateDTO categoryUpdateDTO) throws Exception {
@@ -41,10 +41,10 @@ public class CategoriesController {
     }
 
     @ApiOperation(value = "delete existing category", notes = "${CategoriesController.deleteCategoryDetails}")
-    @DeleteMapping("/delete")
+    @DeleteMapping("/{id}")
     public CommonResponseDTO deleteCategoryDetails(
             @ApiParam(name = "deleteCategoryDetails", value = "Delete Category data", required = true)
-            @RequestParam String id) throws Exception
+            @PathVariable String id) throws Exception
     {
         return categoryService.deleteCategory(id);
     }

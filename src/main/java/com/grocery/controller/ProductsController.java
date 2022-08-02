@@ -20,7 +20,7 @@ public class ProductsController {
     ProductsService productsService;
 
     @ApiOperation(value = "Add new product", notes = "${ProductsController.addProduct}")
-    @PostMapping("/add")
+    @PostMapping()
     public CommonResponseDTO addProduct(
             @ApiParam(name = "PromoCodesDetails", value = "Add new product", required = true)
             @RequestBody ProductRequestDTO productRequestDTO) throws Exception {
@@ -28,19 +28,19 @@ public class ProductsController {
     }
 
     @ApiOperation(value = "Fetch list of products", notes = "${ProductsController.getProductList}")
-    @GetMapping("/list")
+    @GetMapping()
     public CommonResponseDTO getProductList() throws Exception {
         return productsService.getProductList();
     }
 
     @ApiOperation(value = "Fetch product details by Id", notes = "${ProductsController.getProductById}")
-    @GetMapping("/getById")
-    public CommonResponseDTO getProductById(@RequestParam String id) throws Exception {
+    @GetMapping("/{productId}")
+    public CommonResponseDTO getProductById(@PathVariable String id) throws Exception {
         return productsService.getProductById(id);
     }
 
     @ApiOperation(value = "update existing product", notes = "${ProductsController.updateProduct}")
-    @PutMapping("/update")
+    @PutMapping()
     public CommonResponseDTO updateProduct(
             @ApiParam(name = "PromoCodeUpdateDetails", value = "product details for update", required = true)
             @RequestBody ProductRequestDTO productRequestDTO) throws Exception {
@@ -48,7 +48,7 @@ public class ProductsController {
     }
 
     @ApiOperation(value = "Delete product", notes = "${ProductsController.deleteProduct}")
-    @DeleteMapping("/delete")
+    @DeleteMapping("/{id}")
     public CommonResponseDTO deleteProduct(@RequestParam String id) throws Exception {
         return productsService.deleteProduct(id);
     }

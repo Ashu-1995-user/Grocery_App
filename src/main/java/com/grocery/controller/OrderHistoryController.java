@@ -19,7 +19,7 @@ public class OrderHistoryController {
     private OrderHistoryService orderHistoryService;
 
     @ApiOperation(value = "Add new Order to history", notes = "${OrderHistoryController.addOrderToHistory}")
-    @PostMapping("/add")
+    @PostMapping()
     public CommonResponseDTO addOrderToHistory(
             @ApiParam(name = "OrderHistoryDetails", value = "Add order to history", required = true)
             @RequestBody OrderHistoryRequestDTO orderHistoryRequestDTO) throws Exception {
@@ -27,10 +27,10 @@ public class OrderHistoryController {
     }
 
     @ApiOperation(value = "Fetch list of orderHistorys for a user", notes = "${OrderHistoryController.getOrderHistoryList}")
-    @GetMapping("/list")
+    @GetMapping("/{userId}")
     public CommonResponseDTO getOrderHistoryList(
             @ApiParam(name = "userId", value = "user id", required = true)
-            @RequestParam(name = "userId") String userId) throws Exception {
+            @PathVariable(name = "userId") String userId) throws Exception {
         return orderHistoryService.getOrderHistoryList(userId);
     }
 }

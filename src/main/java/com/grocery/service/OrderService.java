@@ -2,6 +2,7 @@ package com.grocery.service;
 
 import com.grocery.entity.*;
 import com.grocery.enums.Status;
+import com.grocery.exception.AppException;
 import com.grocery.repository.AddressesRepository;
 import com.grocery.repository.OrderRepository;
 import com.grocery.repository.PromoCodesRepository;
@@ -11,6 +12,7 @@ import com.grocery.request.OrderUpdateDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
@@ -27,16 +29,18 @@ public class OrderService {
     @Autowired
     private PromoCodesRepository promoCodesRepository;
 
-    public CommonResponseDTO addNewOrder(OrderRequestDTO orderRequestDTO) throws Exception {
-        try {
-            Optional<Users> user= userRepository.findById(orderRequestDTO.getUserId());
-            Optional<Addresses> address= addressesRepository.findById(orderRequestDTO.getAddressId());
-            Optional<PromoCodes> promo= promoCodesRepository.findById(orderRequestDTO.getPromoId());
-            if(user.isPresent() && address.isPresent()) {
+    public CommonResponseDTO addNewOrder(OrderRequestDTO orderRequestDTO) {
+        if(!"".equalsIgnoreCase(orderRequestDTO.getUserId())|| !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
+                ||orderRequestDTO.getUserId()!=null ||orderRequestDTO.getAddressId()!=null
+                || !"".equalsIgnoreCase(orderRequestDTO.getPromoId()) ||orderRequestDTO.getPromoId()!=null) {
+            Optional<Users> user = userRepository.findById(orderRequestDTO.getUserId());
+            Optional<Addresses> address = addressesRepository.findById(orderRequestDTO.getAddressId());
+            Optional<PromoCodes> promo = promoCodesRepository.findById(orderRequestDTO.getPromoId());
+            if (user.isPresent() && address.isPresent()) {
                 Orders order = Orders.builder()
                         .user(user.get())
                         .addressId(address.get())
-                        .promoId((promo.isPresent())? promo.get() : null)
+                        .promoId((promo.isPresent()) ? promo.get() : null)
                         .deliveryType(orderRequestDTO.getDeliveryType())
                         .deliveryOption(orderRequestDTO.getDeliveryOption())
                         .code(orderRequestDTO.getCode())
@@ -55,35 +59,26 @@ public class OrderService {
                         .modified(new Date())
                         .build();
 
-            orderRepository.save(order);
-           }
-            else
-                return CommonResponseDTO.builder().code(500).message("Invalid User id or Address Id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in addNewOrder() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while adding new Order").build();
-        }
+                orderRepository.save(order);
+            } else
+                throw new AppException("Data us noy available for User id or Address Id", HttpStatus.BAD_REQUEST);
+        }else
+            throw new AppException("Invalid  User id or Address Id or promo code", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Successfully added new Order").build();
     }
 
     public CommonResponseDTO deleteOrders(String id) {
-        try {
             Optional<Orders> ordersOptional = orderRepository.findById(id);
             if (ordersOptional.isPresent()) {
                 orderRepository.deleteById(id);
             }else
-                return CommonResponseDTO.builder().code(500).message("No such Order exist").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in deleteOrders() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while Deleting the Order").build();
-        }
+                throw new AppException("No such Order exist", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Order Deleted Successfully").build();
 
     }
 
     public CommonResponseDTO updateOrderStatus(StatusUpdateRequestDTO statusUpdateRequestDTO)
     {
-        try {
             if (statusUpdateRequestDTO.getId() != "" || statusUpdateRequestDTO.getId() != null) {
                 Optional<Orders> orderOptional = orderRepository.findById(statusUpdateRequestDTO.getId());
                 if(orderOptional.isPresent())
@@ -92,18 +87,16 @@ public class OrderService {
                     order.setStatus(statusUpdateRequestDTO.getStatus());
                     order.setModified(new Date());
                     orderRepository.save(order);
-                }
+                }else
+                    throw new AppException("No such Order exist", HttpStatus.BAD_REQUEST);
            } else
-                return CommonResponseDTO.builder().code(500).message("No such Order is exist").build();
-        } catch (Exception exception) {
-        System.err.println("Exception in updateOrderStatus() : " + exception.getMessage());
-        return CommonResponseDTO.builder().code(500).message("Error while updating the Order Status").build();
-    }
+                throw new AppException("Invalid Order id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Order status updated Successfully").build();
     }
 
     public CommonResponseDTO getAllOrderList(String id) throws Exception {
-        try {
+        if(!"".equalsIgnoreCase(id) ||id!=null) {
             Optional<List<Orders>> orders = orderRepository.findByUserId(id);
             if (orders.isPresent() && !orders.get().isEmpty())
                 return CommonResponseDTO.builder()
@@ -112,39 +105,30 @@ public class OrderService {
                         .data(orders.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(500)
-                        .message("No Order submitted for User")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getAllOrderList() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching Orders").build();
-        }
+                throw new AppException("No Order submitted for User", HttpStatus.BAD_REQUEST);
+        }else
+            throw new AppException("Invalid User Id", HttpStatus.BAD_REQUEST);
+
     }
 
     public CommonResponseDTO getOrderDetailsById(String id) throws Exception {
-        try {
+        if(!"".equalsIgnoreCase(id) ||id!=null) {
             Optional<Orders> orders = orderRepository.findById(id);
-            if (orders.isPresent() )
+            if (orders.isPresent())
                 return CommonResponseDTO.builder()
                         .code(200)
                         .message("Successfully returned Order list")
                         .data(orders.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(500)
-                        .message("No Order submitted for User")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getAllOrderList() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching Orders").build();
-        }
+                throw new AppException("No Order submitted for User", HttpStatus.BAD_REQUEST);
+        }else
+        throw new AppException("Invalid User Id", HttpStatus.BAD_REQUEST);
+
     }
 
 
     public CommonResponseDTO updateOrderDetails(OrderUpdateDTO orderUpdateDTO)  throws Exception{
-        try {
             Optional<Addresses> address= addressesRepository.findById(orderUpdateDTO.getAddressId());
             Optional<PromoCodes> promo= promoCodesRepository.findById(orderUpdateDTO.getPromoId());
             if (orderUpdateDTO.getOrderId() != null && orderUpdateDTO.getOrderId()  != "") {
@@ -169,13 +153,10 @@ public class OrderService {
                      order.setModified(new Date());
                     orderRepository.save(order);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such order is exist").build();
+                    throw new AppException("No such order is exist", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid Order id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateOrderDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating order details").build();
-        }
+                throw new AppException("Invalid Order id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully updated Order Details").build();
     }
 

@@ -1,7 +1,9 @@
 package com.grocery.service;
 
+
 import com.grocery.entity.Products;
 import com.grocery.enums.Status;
+import com.grocery.exception.AppException;
 import com.grocery.repository.CategoriesRepository;
 import com.grocery.repository.ProductsRepository;
 import com.grocery.repository.SubCategoryRepository;
@@ -9,6 +11,7 @@ import com.grocery.request.ProductRequestDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 import java.util.Date;
@@ -28,7 +31,6 @@ public class ProductsService {
     SubCategoryRepository subCategoryRepository;
 
     public CommonResponseDTO getProductList() throws Exception {
-        try {
             Optional<List<Products>> productsList = productsRepository.findByStatus(Status.ACTIVE.name());
             if (productsList.isPresent() && !productsList.get().isEmpty())
                 return CommonResponseDTO.builder()
@@ -37,18 +39,11 @@ public class ProductsService {
                         .data(productsList.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(200)
-                        .message("Sorry!! No product available :(")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getProductList() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching products").build();
-        }
+                throw new AppException("Sorry!! No product available :(", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO getProductById(String id) throws Exception {
-        try {
+    public CommonResponseDTO getProductById(String id)  {
+        if(!"".equalsIgnoreCase(id) ||id!=null) {
             Optional<Products> productsList = productsRepository.findByIdAndStatus(id, Status.ACTIVE.name());
             if (productsList.isPresent())
                 return CommonResponseDTO.builder()
@@ -57,17 +52,12 @@ public class ProductsService {
                         .data(productsList.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(500)
-                        .message("No such active product exist")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getProductById() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching product details").build();
-        }
+                throw new AppException("No Product submitted for User", HttpStatus.BAD_REQUEST);
+        }else
+            throw new AppException("Invalid User Id", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO addProduct(ProductRequestDTO productRequestDTO) throws Exception {
+    public CommonResponseDTO addProduct(ProductRequestDTO productRequestDTO) {
         try {
             Products product = Products.builder()
                     .name(productRequestDTO.getName())
@@ -93,9 +83,7 @@ public class ProductsService {
         return CommonResponseDTO.builder().code(200).message("Successfully added new product").build();
     }
 
-    public CommonResponseDTO updateProduct(ProductRequestDTO productRequestDTO) throws Exception {
-        try {
-
+    public CommonResponseDTO updateProduct(ProductRequestDTO productRequestDTO) {
             if (productRequestDTO.getProductId() != null && productRequestDTO.getProductId() != "") {
                 Optional<Products> productsOptional = productsRepository.findByIdAndStatus(productRequestDTO.getProductId(), Status.ACTIVE.name());
                 if (productsOptional.isPresent()) {
@@ -113,41 +101,35 @@ public class ProductsService {
                     product.setModified(new Date());
                     productsRepository.save(product);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such active product exist").build();
+                    throw new AppException("No such active product exist", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid product").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateProduct() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating product").build();
-        }
+                throw new AppException("Invalid product", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully updated product").build();
     }
 
     public CommonResponseDTO setProductStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
-        try {
-
+        if (statusUpdateRequestDTO.getId() != "" || statusUpdateRequestDTO.getId() != null) {
             Optional<Products> productsOptional = productsRepository.findById(statusUpdateRequestDTO.getId());
             if (productsOptional.isPresent()) {
                 Products product = productsOptional.get();
                 product.setStatus(statusUpdateRequestDTO.getStatus());
                 product.setModified(new Date());
                 productsRepository.save(product);
-            } else
-                return CommonResponseDTO.builder().code(500).message("Invalid product").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in setProductStatus() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating product status").build();
-        }
+            }else
+                throw new AppException("No such Product exist", HttpStatus.BAD_REQUEST);
+        } else
+            throw new AppException("Invalid Product id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Promo code status updated Successfully").build();
     }
 
     public CommonResponseDTO deleteProduct(String id) {
-        try {
+        Optional<Products> productOptional = productsRepository.findById(id);
+        if (productOptional.isPresent()) {
             productsRepository.deleteById(id);
-        } catch (Exception exception) {
-            System.err.println("Exception in deleteProduct() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while deleting product").build();
-        }
-        return CommonResponseDTO.builder().code(200).message("Promo code deleted Successfully").build();
+        }else
+            throw new AppException("No such Product exist",HttpStatus.BAD_REQUEST);
+        return CommonResponseDTO.builder().code(200).message("Product deleted Successfully").build();
     }
 }

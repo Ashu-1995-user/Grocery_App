@@ -19,7 +19,7 @@ public class CartController {
     private CartItemService cartItemService;
 
     @ApiOperation(value = "Add new cartItem", notes = "${CartController.addCartItemDetails}")
-    @PostMapping("/add")
+    @PostMapping()
     public CommonResponseDTO addCartItemDetails(
             @ApiParam(name = "addCartItemDetails", value = "New CartItem details", required = true)
             @RequestBody CartItemRequestDTO cartItemRequestDTO) throws Exception {
@@ -27,24 +27,24 @@ public class CartController {
     }
 
     @ApiOperation(value = "delete existing Item from the cart", notes = "${CartController.deleteCartItemDetails}")
-    @DeleteMapping("/delete")
+    @DeleteMapping("/{id}")
     public CommonResponseDTO deleteCartItemDetails(
             @ApiParam(name = "deleteCartItemDetails", value = "Delete Items from the Cart", required = true)
-            @RequestParam String id) throws Exception
+            @PathVariable String id) throws Exception
     {
         return cartItemService.deleteCartItem(id);
     }
 
     @ApiOperation(value = "Fetch list of Items for a user", notes = "${CartController.getItemDetails}")
-    @GetMapping("/list")
+    @GetMapping("/{userId}")
     public CommonResponseDTO getItemDetails(
             @ApiParam(name = "userId", value = "user id", required = true)
-            @RequestParam(name = "userId") String userId) throws Exception {
+            @PathVariable(name = "userId") String userId) throws Exception {
         return cartItemService.getAllItemList(userId);
     }
 
     @ApiOperation(value = "update existing Item", notes = "${CartController.updateItem}")
-    @PutMapping("/update")
+    @PutMapping()
     public CommonResponseDTO updateItem(
             @ApiParam(name = "updateItem", value = "CartItem details for update", required = true)
             @RequestBody  CartItemUpdateDTO cartItemUpdateDTO) throws Exception {
