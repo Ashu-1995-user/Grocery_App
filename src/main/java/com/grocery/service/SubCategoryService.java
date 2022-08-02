@@ -3,11 +3,13 @@ package com.grocery.service;
 import com.grocery.entity.Categories;
 import com.grocery.entity.SubCategories;
 import com.grocery.enums.Status;
+import com.grocery.exception.AppException;
 import com.grocery.repository.CategoriesRepository;
 import com.grocery.repository.SubCategoryRepository;
 import com.grocery.request.*;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
@@ -20,8 +22,8 @@ public class SubCategoryService {
     @Autowired
     CategoriesRepository CategoriesRepository;
 
-    public CommonResponseDTO addNewSubCategory(SubCategoryRequestDTO subCategoryRequestDTO) throws Exception {
-        try {
+    public CommonResponseDTO addNewSubCategory(SubCategoryRequestDTO subCategoryRequestDTO){
+        if (subCategoryRequestDTO.getCategoryId() != null && subCategoryRequestDTO.getCategoryId() != "") {
             Optional<Categories> category= CategoriesRepository.findById(subCategoryRequestDTO.getCategoryId());
             if(category.isPresent()) {
                 SubCategories categories = SubCategories.builder()
@@ -34,21 +36,17 @@ public class SubCategoryService {
                         .build();
 
                 subCategoryRepository.save(categories);
-            }
-            else
-                return CommonResponseDTO.builder().code(500).message("No such categoryId is exist").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in addNewSubCategory() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while adding new SubCategory").build();
-        }
+            }else
+                throw new AppException("No such categoryId is exist", HttpStatus.BAD_REQUEST);
+        }else
+            throw new AppException("Invalid Category Id",HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully added new SubCategory").build();
     }
 
-    public CommonResponseDTO getAllActiveSubCategory(String id) throws Exception {
-        try {
-            System.out.println(id);
-            Optional<List<SubCategories>> subcategories = subCategoryRepository.findByCategoryIdAndStatus(id,Status.ACTIVE.name());
-            System.out.println(subcategories);
+    public CommonResponseDTO getAllActiveSubCategory(String categoryId) {
+        if(!"".equalsIgnoreCase(categoryId) || !categoryId.isEmpty()){
+            Optional<List<SubCategories>> subcategories = subCategoryRepository.findByCategoryIdAndStatus(categoryId,Status.ACTIVE.name());
             if (subcategories.isPresent() && !subcategories.get().isEmpty()) {
                  return CommonResponseDTO.builder()
                          .code(200)
@@ -56,18 +54,13 @@ public class SubCategoryService {
                          .data(subcategories.get())
                          .build();
              }else
-                return CommonResponseDTO.builder()
-                        .code(500)
-                        .message("Sorry!! No Sub-Category available :(")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getAllActiveSubCategory() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching subCategories").build();
-        }
+                throw new AppException("Sorry!! No such active Sub-Category available :(", HttpStatus.BAD_REQUEST);
+        }else
+            throw new AppException("Invalid category Id", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO updateSubCategoryDetails(SubCategoryUpdateDTO subCategoryUpdateDTO)  throws Exception{
-        try {
+    public CommonResponseDTO updateSubCategoryDetails(SubCategoryUpdateDTO subCategoryUpdateDTO){
+
             if (subCategoryUpdateDTO.getSubCategoryId() != null && subCategoryUpdateDTO.getSubCategoryId()  != "") {
                 Optional<SubCategories> subCategoryOptional = subCategoryRepository.findByIdAndStatus(subCategoryUpdateDTO.getSubCategoryId(), Status.ACTIVE.name());
                 if (subCategoryOptional.isPresent()) {
@@ -78,34 +71,25 @@ public class SubCategoryService {
                     subcategory.setModified(new Date());
                     subCategoryRepository.save(subcategory);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such SubCategory exist").build();
+                    throw new AppException("Sorry!! No such active Sub-Category available :(", HttpStatus.BAD_REQUEST);
             } else
-                return CommonResponseDTO.builder().code(500).message("Invalid SubCategory id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateSubCategoryDetails() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating subcategory details").build();
-        }
+                throw new AppException("Invalid SubCategory Id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully updated Category Details").build();
 
     }
 
     public CommonResponseDTO deleteSubCategory(String id) {
-        try {
             Optional<SubCategories> subcategoryOptional = subCategoryRepository.findById(id);
             if (subcategoryOptional.isPresent()) {
                 subCategoryRepository.deleteById(id);
             }else
-                return CommonResponseDTO.builder().code(500).message("No such SubCategory exist").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in deleteSubCategory() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while Deleting the Subcategory").build();
-        }
-        return CommonResponseDTO.builder().code(200).message("SubCategory Deleted Successfully").build();
+                throw new AppException("No such SubCategory exist", HttpStatus.BAD_REQUEST);
 
-    }
+            return CommonResponseDTO.builder().code(200).message("SubCategory Deleted Successfully").build();
+  }
 
     public CommonResponseDTO updateSubCategoryStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
-        try {
             if(statusUpdateRequestDTO.getId()!="" || statusUpdateRequestDTO.getId()!=null) {
                 Optional<SubCategories> subCategoryOptional = subCategoryRepository.findById(statusUpdateRequestDTO.getId());
                 if (subCategoryOptional.isPresent()) {
@@ -114,13 +98,10 @@ public class SubCategoryService {
                     subcategory.setModified(new Date());
                     subCategoryRepository.save(subcategory);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such SubCategory exist").build();
+                    throw new AppException("No such SubCategory exist", HttpStatus.BAD_REQUEST);
             }else
-                return CommonResponseDTO.builder().code(500).message("Invalid SubCategory id").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updateCategoryStatus() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating the SubCategory").build();
-        }
+                throw new AppException("Invalid SubCategory Id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("SubCategory status updated Successfully").build();
   }
 }

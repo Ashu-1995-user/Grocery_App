@@ -49,7 +49,7 @@ public class OrderController {
     @GetMapping("/{userId}")
     public CommonResponseDTO getOrderDetails(
             @ApiParam(name = "userId", value = "user id", required = true)
-            @RequestParam(name = "userId") String userId) throws Exception {
+            @PathVariable(name = "userId") String userId) throws Exception {
         return orderService.getAllOrderList(userId);
     }
 

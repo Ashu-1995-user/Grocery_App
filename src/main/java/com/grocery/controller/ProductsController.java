@@ -1,7 +1,6 @@
 package com.grocery.controller;
 
 import com.grocery.request.ProductRequestDTO;
-import com.grocery.request.PromoCodeRequestDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import com.grocery.service.ProductsService;
@@ -49,7 +48,7 @@ public class ProductsController {
 
     @ApiOperation(value = "Delete product", notes = "${ProductsController.deleteProduct}")
     @DeleteMapping("/{id}")
-    public CommonResponseDTO deleteProduct(@RequestParam String id) throws Exception {
+    public CommonResponseDTO deleteProduct(@PathVariable String id) throws Exception {
         return productsService.deleteProduct(id);
     }
 

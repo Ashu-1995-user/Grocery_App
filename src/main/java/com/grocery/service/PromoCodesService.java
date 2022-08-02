@@ -2,13 +2,14 @@ package com.grocery.service;
 
 import com.grocery.entity.PromoCodes;
 import com.grocery.enums.Status;
+import com.grocery.exception.AppException;
 import com.grocery.repository.PromoCodesRepository;
 import com.grocery.request.PromoCodeRequestDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -19,8 +20,7 @@ public class PromoCodesService {
     @Autowired
     PromoCodesRepository promoCodesRepository;
 
-    public CommonResponseDTO getPromoCodeList() throws Exception {
-        try {
+    public CommonResponseDTO getPromoCodeList(){
             Optional<List<PromoCodes>> promoCodesList = promoCodesRepository.findByStatus(Status.ACTIVE.name());
             if (promoCodesList.isPresent() && !promoCodesList.get().isEmpty())
                 return CommonResponseDTO.builder()
@@ -29,17 +29,10 @@ public class PromoCodesService {
                         .data(promoCodesList.get())
                         .build();
             else
-                return CommonResponseDTO.builder()
-                        .code(200)
-                        .message("Sorry!! No promo code available :(")
-                        .build();
-        } catch (Exception exception) {
-            System.err.println("Exception in getPromoCodeList() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while fetching promo codes").build();
-        }
+                throw new AppException("Sorry!! No promo code available :(", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO addPromoCode(PromoCodeRequestDTO addPromoCodeRequestDTO) throws Exception {
+    public CommonResponseDTO addPromoCode(PromoCodeRequestDTO addPromoCodeRequestDTO){
         try {
             PromoCodes promoCode = PromoCodes.builder()
                     .name(addPromoCodeRequestDTO.getName())
@@ -66,9 +59,7 @@ public class PromoCodesService {
         return CommonResponseDTO.builder().code(200).message("Successfully added new promo code").build();
     }
 
-    public CommonResponseDTO updatePromoCode(PromoCodeRequestDTO addPromoCodeRequestDTO) throws Exception {
-        try {
-
+    public CommonResponseDTO updatePromoCode(PromoCodeRequestDTO addPromoCodeRequestDTO) {
             if (addPromoCodeRequestDTO.getPromoCodeId() != null && addPromoCodeRequestDTO.getPromoCodeId() != "") {
                 Optional<PromoCodes> promoCodesOptional = promoCodesRepository.findByIdAndStatus(addPromoCodeRequestDTO.getPromoCodeId(), Status.ACTIVE.name());
                 if (promoCodesOptional.isPresent()) {
@@ -89,41 +80,36 @@ public class PromoCodesService {
                     promoCode.setModified(new Date());
                     promoCodesRepository.save(promoCode);
                 } else
-                    return CommonResponseDTO.builder().code(500).message("No such active promo code exist").build();
-            } else
-                return CommonResponseDTO.builder().code(500).message("Invalid promo code").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in updatePromoCode() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating promo code").build();
-        }
+                    throw new AppException("No such active promo code exist", HttpStatus.BAD_REQUEST);
+            }else
+                throw new AppException("Invalid promo code", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully updated promo code").build();
     }
 
     public CommonResponseDTO setPromoCodeStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
-        try {
-
+        if (statusUpdateRequestDTO.getId() != "" || statusUpdateRequestDTO.getId() != null) {
             Optional<PromoCodes> promoCodesOptional = promoCodesRepository.findById(statusUpdateRequestDTO.getId());
             if (promoCodesOptional.isPresent()) {
                 PromoCodes promoCode = promoCodesOptional.get();
                 promoCode.setStatus(statusUpdateRequestDTO.getStatus());
                 promoCode.setModified(new Date());
                 promoCodesRepository.save(promoCode);
-            } else
-                return CommonResponseDTO.builder().code(500).message("Invalid promo code").build();
-        } catch (Exception exception) {
-            System.err.println("Exception in setPromoCodeStatus() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while updating promo code status").build();
-        }
+            }else
+                throw new AppException("No such promo code exist", HttpStatus.BAD_REQUEST);
+        } else
+            throw new AppException("Invalid promo code id", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Promo code status updated Successfully").build();
     }
 
     public CommonResponseDTO deletePromoCode(String id) {
-        try {
+        Optional<PromoCodes> promoOptional = promoCodesRepository.findById(id);
+        if (promoOptional.isPresent()) {
             promoCodesRepository.deleteById(id);
-        } catch (Exception exception) {
-            System.err.println("Exception in deletePromoCode() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while deleting promo code").build();
-        }
+        } else
+            throw new AppException("No such promo code exist",HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Promo code deleted Successfully").build();
     }
 }
