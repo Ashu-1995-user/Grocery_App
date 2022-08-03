@@ -1,0 +1,167 @@
+{
+	"info": {
+		"_postman_id": "b61dda70-cac4-4358-9c20-5ce45e0650bb",
+		"name": "ProductCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21703118"
+	},
+	"item": [
+		{
+			"name": "add",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Johnson's Baby Shampoo\",\n    \"description\": \"Johnson's Baby shampoo is as gentle to the eyes as pure water\\r\\nEquipped with a pump for easy usage\\r\\nIt gently cleanses hair and is mild to eyes\\r\\nOnly Giggles. No More Tears\\r\\nPh balanced and hypoallergenic\\r\\nRecommended by doctors\\r\\nNo Parabens.\",\n    \"categoryId\": \"62e37cbbcb321b6652837dfe\",\n    \"subCategoryId\": \"62e785773e4dba15397ceb5e\",\n    \"brandId\": \"1\",\n    \"image\": \"[\\\"1606988454-baby_shampoo.jpg\\\"]\",\n    \"price\": \"291.0\",\n    \"priceRange\": \"[{\\\"label\\\":\\\"500ml\\\",\\\"value\\\":\\\"291\\\",\\\"stock\\\":\\\"90\\\",\\\"alert\\\":\\\"90\\\"}]\",\n    \"ratePer\": \"Millilitre\",\n    \"totalStock\": \"100.0\",\n    \"alertStock\": \"90.0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/product",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"productId\":\"62e8c669ce578045861d8c82\",\n    \"name\": \"Johnson's Baby Shampoo\",\n    \"description\": \"dfg\",\n    \"categoryId\": \"62e37cbbcb321b6652837dfe\",\n    \"subCategoryId\": \"62e785773e4dba15397ceb5e\",\n    \"brandId\": \"1\",\n    \"image\": \"[\\\"1606988454-baby_shampoo.jpg\\\"]\",\n    \"price\": \"291.0\",\n    \"priceRange\": \"[{\\\"label\\\":\\\"500ml\\\",\\\"value\\\":\\\"291\\\",\\\"stock\\\":\\\"90\\\",\\\"alert\\\":\\\"90\\\"}]\",\n    \"ratePer\": \"Millilitre\",\n    \"totalStock\": \"100.0\",\n    \"alertStock\": \"90.0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/product",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/product",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "setStatus",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": \"62e8c669ce578045861d8c82\",\n    \"status\": \"DELETED\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/product/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/product/62e8c669ce578045861d8c82",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"62e8c669ce578045861d8c82"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "62df63ed10b09413c4614fe3",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "getById",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/product/getById?id",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"product",
+						"getById"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

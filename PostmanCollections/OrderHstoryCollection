@@ -1,0 +1,58 @@
+{
+	"info": {
+		"_postman_id": "b320c244-c70d-49cf-98d3-8f92012a0c01",
+		"name": "OrderHstoryCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21703118"
+	},
+	"item": [
+		{
+			"name": "add",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"orderId\": \"62e3a7974f041e5fdf80c0f1\",\n    \"orderStatus\": \"Accepted\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/order-history",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order-history"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/order-history/62e3a7974f041e5fdf80c0f1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order-history",
+						"62e3a7974f041e5fdf80c0f1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

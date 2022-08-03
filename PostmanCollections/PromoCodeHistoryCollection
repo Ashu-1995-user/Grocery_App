@@ -1,0 +1,65 @@
+{
+	"info": {
+		"_postman_id": "e806a138-7ebe-4467-b77a-f3fac06f4c37",
+		"name": "PromoCodeHistoryCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21703118"
+	},
+	"item": [
+		{
+			"name": "add",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"promoCodeId\": \"62e39823f7fe6a6a4263731e\",\n    \"orderId\": \"62e7946e8abae052902fd16e\",\n    \"userId\": \"62e797f884b8457f789c836b\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code-history",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code-history"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/promo-code-history/62e797f884b8457f789c836b",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code-history",
+						"62e797f884b8457f789c836b"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "62e28684fa6dee0f7410ee7e",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

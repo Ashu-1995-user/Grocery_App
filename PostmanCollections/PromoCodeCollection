@@ -1,0 +1,141 @@
+{
+	"info": {
+		"_postman_id": "d1d9e1a4-1989-4f20-9580-d471e65bf4ed",
+		"name": "PromoCodeCollection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21703118"
+	},
+	"item": [
+		{
+			"name": "add",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"ashu\",\n    \"code\": \"JUL100\",\n    \"description\": \"Get 100 cashback on your purchase\",\n    \"validFrom\": \"2021-07-05\",\n    \"validTo\": \"2023-02-26\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"promoCodeId\" : \"62e8d4e3dd21b460103da81e\",\n    \"name\": \"Satish\",\n    \"code\": \"MAR500\",\n    \"description\": \"Get 500 cashback on your purchase\",\n    \"validFrom\": \"2021-07-05\",\n    \"validTo\": \"2023-02-26\",\n    \"type\": \"FLAT\",\n    \"discountValue\": \"500\",\n    \"maxNoOfUse\": \"50\",\n    \"image\": \"1645628725_Promocodes_placeholder.png\",\n    \"minOrderAmount\": \"2000.0\",\n    \"maxOrderAmount\": \"500.0\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "list",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/promo-code",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "setStatus",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"id\": \"62e8d4e3dd21b460103da81e\",\n    \"status\": \"DELETED\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/promo-code/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/promo-code/62e8d4e3dd21b460103da81e",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"promo-code",
+						"62e8d4e3dd21b460103da81e"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "62e3982bf7fe6a6a4263731f",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
