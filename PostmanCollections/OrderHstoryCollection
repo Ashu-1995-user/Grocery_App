@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "faaf47e7-c13e-4a10-b717-5c024ac38c6b",
-		"name": "PromoCodeHistoryCollection",
+		"_postman_id": "b320c244-c70d-49cf-98d3-8f92012a0c01",
+		"name": "OrderHstoryCollection",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "17649127"
+		"_exporter_id": "21703118"
 	},
 	"item": [
 		{
@@ -13,7 +13,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"promoCodeId\": \"62df8160d5f8b441074138f7\",\n    \"orderId\": \"62d82d8eb25bc447622c968a\",\n    \"userId\": \"62da647d7cddc51fcb6253f9\"\n}",
+					"raw": "{\n    \"orderId\": \"62e3a7974f041e5fdf80c0f1\",\n    \"orderStatus\": \"Accepted\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -21,15 +21,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/promo-code-history/add",
+					"raw": "http://localhost:9501/order-history",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"promo-code-history",
-						"add"
+						"order-history"
 					]
 				}
 			},
@@ -41,21 +40,15 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/promo-code-history/list?userId",
+					"raw": "http://localhost:9501/order-history/62e3a7974f041e5fdf80c0f1",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"promo-code-history",
-						"list"
-					],
-					"query": [
-						{
-							"key": "userId",
-							"value": null
-						}
+						"order-history",
+						"62e3a7974f041e5fdf80c0f1"
 					]
 				}
 			},

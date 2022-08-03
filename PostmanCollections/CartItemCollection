@@ -1,19 +1,19 @@
 {
 	"info": {
-		"_postman_id": "2c746dff-4c47-44a4-8335-51fd1f5e1075",
-		"name": "BannersCollection",
+		"_postman_id": "2ccc6787-fb32-4762-b11a-497d13860927",
+		"name": "CartItem",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "17649127"
+		"_exporter_id": "21703118"
 	},
 	"item": [
 		{
-			"name": "add",
+			"name": "Add Cart",
 			"request": {
 				"method": "POST",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"quantity\": 4,\r\n    \"userId\": \"62e35b3367f475024d3b24ee\",\r\n    \"productId\": \"62e35de2d5ea0d09745a7ccc\"\r\n}",
+					"raw": "{\r\n  \"quantity\":9,\r\n   \"userId\":\"62e79f99eb9513785364da1f\",\r\n    \"productId\":\"62e39760f7fe6a6a4263731c\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -21,22 +21,21 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/cart/add",
+					"raw": "http://localhost:9501/cart",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"cart",
-						"add"
+						"cart"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "delete",
+			"name": "Delete Cart",
 			"request": {
 				"method": "DELETE",
 				"header": [],
@@ -62,12 +61,12 @@
 			"response": []
 		},
 		{
-			"name": "list",
+			"name": "get all CartItems",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/cart/list?userId=62e23d77a61b07692249f602",
+					"raw": "http://localhost:9501/cart/62e79f99eb9513785364da1f",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -75,26 +74,20 @@
 					"port": "9501",
 					"path": [
 						"cart",
-						"list"
-					],
-					"query": [
-						{
-							"key": "userId",
-							"value": "62e23d77a61b07692249f602"
-						}
+						"62e79f99eb9513785364da1f"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "update",
+			"name": "Update Cart",
 			"request": {
 				"method": "PUT",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"bannerId\": \"62e390845f1b663556951a2c\",\r\n    \"name\": \"Home Delivery Free\",\r\n    \"image\": \"1678567856.png\"\r\n}",
+					"raw": "{\r\n    \"cartId\":\"62e7c04ccbc4690299c1153d\",\r\n    \"quantity\":7,\r\n        \"productId\":\"62e39760f7fe6a6a4263731c\"\r\n       \r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -102,15 +95,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/banner/update",
+					"raw": "http://localhost:9501/cart",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"banner",
-						"update"
+						"cart"
 					]
 				}
 			},

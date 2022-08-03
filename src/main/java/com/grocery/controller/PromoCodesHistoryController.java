@@ -18,7 +18,7 @@ public class PromoCodesHistoryController {
     PromoCodesHistoryService promoCodesHistoryService;
 
     @ApiOperation(value = "Add new promo code", notes = "${PromoCodesHistoryController.addPromoCodeToHistory}")
-    @PostMapping("/add")
+    @PostMapping()
     public CommonResponseDTO addPromoCodeToHistory(
             @ApiParam(name = "PromoCodesDetails", value = "Add promo code to history", required = true)
             @RequestBody PromoCodeHistoryRequestDTO promoCodeHistoryRequestDTO) throws Exception {
@@ -26,8 +26,8 @@ public class PromoCodesHistoryController {
     }
 
     @ApiOperation(value = "Fetch list of promo codes in history", notes = "${PromoCodesHistoryController.getPromoCodeHistoryList}")
-    @GetMapping("/list")
-    public CommonResponseDTO getPromoCodeHistoryList(@RequestParam String userId) throws Exception {
+    @GetMapping("/{userId}")
+    public CommonResponseDTO getPromoCodeHistoryList(@PathVariable String userId) throws Exception {
         return promoCodesHistoryService.getPromoCodeHistoryList(userId);
     }
 }

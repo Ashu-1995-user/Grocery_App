@@ -23,7 +23,7 @@ public class OrderHistoryService {
     @Autowired
     OrderHistoryRepository orderHistoryRepository;
 
-    public CommonResponseDTO addOrderToHistory(OrderHistoryRequestDTO orderHistoryRequestDTO) throws Exception {
+    public CommonResponseDTO addOrderToHistory(OrderHistoryRequestDTO orderHistoryRequestDTO){
         if(!"".equalsIgnoreCase(orderHistoryRequestDTO.getOrderId()) ||orderHistoryRequestDTO.getOrderId()!=null) {
             Optional<Orders> order = orderRepository.findById(orderHistoryRequestDTO.getOrderId());
             if (order.isPresent()) {

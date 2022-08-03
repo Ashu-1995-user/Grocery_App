@@ -1,7 +1,9 @@
 package com.grocery.service;
 
 
+import com.grocery.entity.Categories;
 import com.grocery.entity.Products;
+import com.grocery.entity.SubCategories;
 import com.grocery.enums.Status;
 import com.grocery.exception.AppException;
 import com.grocery.repository.CategoriesRepository;
@@ -13,7 +15,6 @@ import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
@@ -43,7 +44,7 @@ public class ProductsService {
     }
 
     public CommonResponseDTO getProductById(String id)  {
-        if(!"".equalsIgnoreCase(id) ||id!=null) {
+        if(!"".equalsIgnoreCase(id) || id!=null) {
             Optional<Products> productsList = productsRepository.findByIdAndStatus(id, Status.ACTIVE.name());
             if (productsList.isPresent())
                 return CommonResponseDTO.builder()
@@ -58,28 +59,33 @@ public class ProductsService {
     }
 
     public CommonResponseDTO addProduct(ProductRequestDTO productRequestDTO) {
-        try {
-            Products product = Products.builder()
-                    .name(productRequestDTO.getName())
-                    .description(productRequestDTO.getDescription())
-                    .category(categoriesRepository.findById(productRequestDTO.getCategoryId()).get())
-                    .subCategory(subCategoryRepository.findById(productRequestDTO.getSubCategoryId()).get())
-                    .brandId(productRequestDTO.getBrandId())
-                    .image(productRequestDTO.getImage())
-                    .price(productRequestDTO.getPrice())
-                    .priceRange(productRequestDTO.getPriceRange())
-                    .ratePer(productRequestDTO.getRatePer())
-                    .totalStock(productRequestDTO.getTotalStock())
-                    .alertStock(productRequestDTO.getAlertStock())
-                    .status(Status.ACTIVE.name())
-                    .created(new Date())
-                    .modified(new Date())
-                    .build();
-            productsRepository.save(product);
-        } catch (Exception exception) {
-            System.err.println("Exception in addProduct() : " + exception.getMessage());
-            return CommonResponseDTO.builder().code(500).message("Error while adding new product").build();
-        }
+        if(!"".equalsIgnoreCase(productRequestDTO.getCategoryId())|| !"".equalsIgnoreCase(productRequestDTO.getSubCategoryId())
+                ||productRequestDTO.getCategoryId()!=null ||productRequestDTO.getSubCategoryId()!=null) {
+                Optional<Categories> category = categoriesRepository.findById(productRequestDTO.getCategoryId());
+                Optional<SubCategories> subCategory = subCategoryRepository.findById(productRequestDTO.getSubCategoryId());
+                 if (category.isPresent() && subCategory.isPresent()) {
+                    Products product = Products.builder()
+                        .name(productRequestDTO.getName())
+                        .description(productRequestDTO.getDescription())
+                        .category(category.get())
+                        .subCategory(subCategory.get())
+                        .brandId(productRequestDTO.getBrandId())
+                        .image(productRequestDTO.getImage())
+                        .price(productRequestDTO.getPrice())
+                        .priceRange(productRequestDTO.getPriceRange())
+                        .ratePer(productRequestDTO.getRatePer())
+                        .totalStock(productRequestDTO.getTotalStock())
+                        .alertStock(productRequestDTO.getAlertStock())
+                        .status(Status.ACTIVE.name())
+                        .created(new Date())
+                        .modified(new Date())
+                        .build();
+                     productsRepository.save(product);
+                 } else
+                     throw new AppException("Data is not available for Category and SubCategory", HttpStatus.BAD_REQUEST);
+            }else
+                throw new AppException("Invalid  CategoryId  and SubCategoryId", HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Successfully added new product").build();
     }
 
@@ -121,7 +127,7 @@ public class ProductsService {
         } else
             throw new AppException("Invalid Product id", HttpStatus.BAD_REQUEST);
 
-        return CommonResponseDTO.builder().code(200).message("Promo code status updated Successfully").build();
+        return CommonResponseDTO.builder().code(200).message("Product status updated Successfully").build();
     }
 
     public CommonResponseDTO deleteProduct(String id) {
@@ -130,6 +136,7 @@ public class ProductsService {
             productsRepository.deleteById(id);
         }else
             throw new AppException("No such Product exist",HttpStatus.BAD_REQUEST);
+
         return CommonResponseDTO.builder().code(200).message("Product deleted Successfully").build();
     }
 }

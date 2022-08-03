@@ -31,8 +31,7 @@ public class OrderService {
 
     public CommonResponseDTO addNewOrder(OrderRequestDTO orderRequestDTO) {
         if(!"".equalsIgnoreCase(orderRequestDTO.getUserId())|| !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
-                ||orderRequestDTO.getUserId()!=null ||orderRequestDTO.getAddressId()!=null
-                || !"".equalsIgnoreCase(orderRequestDTO.getPromoId()) ||orderRequestDTO.getPromoId()!=null) {
+                ||orderRequestDTO.getUserId()!=null ||orderRequestDTO.getAddressId()!=null) {
             Optional<Users> user = userRepository.findById(orderRequestDTO.getUserId());
             Optional<Addresses> address = addressesRepository.findById(orderRequestDTO.getAddressId());
             Optional<PromoCodes> promo = promoCodesRepository.findById(orderRequestDTO.getPromoId());
@@ -61,9 +60,9 @@ public class OrderService {
 
                 orderRepository.save(order);
             } else
-                throw new AppException("Data us noy available for User id or Address Id", HttpStatus.BAD_REQUEST);
+                throw new AppException("Data is not available for User id or Address Id", HttpStatus.BAD_REQUEST);
         }else
-            throw new AppException("Invalid  User id or Address Id or promo code", HttpStatus.BAD_REQUEST);
+            throw new AppException("Invalid  User id or Address Id", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Successfully added new Order").build();
     }
 

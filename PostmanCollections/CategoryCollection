@@ -1,7 +1,7 @@
 {
 	"info": {
 		"_postman_id": "dea26a0b-4ecc-4dbe-9890-71bd1cc6c9f6",
-		"name": "Category",
+		"name": "CategoryCollection",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "21703118"
 	},
@@ -12,15 +12,14 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/category/list",
+					"raw": "http://localhost:9501/category",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"category",
-						"list"
+						"category"
 					]
 				}
 			},
@@ -33,7 +32,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"id\":\"62de48d59fae141c02b93f3b\",\r\n    \"status\":\"DELETED\"\r\n}",
+					"raw": "{\r\n    \"id\":\"62e37ce2cb321b6652837dff\",\r\n    \"status\":\"ACTIVE\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -61,7 +60,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/category/delete?id=62de487e9fae141c02b93f3a",
+					"raw": "http://localhost:9501/category/62e7bbe992b19b702e21e30d",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -69,12 +68,13 @@
 					"port": "9501",
 					"path": [
 						"category",
-						"delete"
+						"62e7bbe992b19b702e21e30d"
 					],
 					"query": [
 						{
 							"key": "id",
-							"value": "62de487e9fae141c02b93f3a"
+							"value": "62de487e9fae141c02b93f3a",
+							"disabled": true
 						}
 					]
 				}
@@ -88,7 +88,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n     \"name\" :\"home Appliances\",\r\n    \"description\" :\"this is based on home appliances \",\r\n    \"image\" :\"1606985220-baby.jpg \",\r\n    \"mobileImage\" :\" \"\r\n}",
+					"raw": "{\r\n     \"name\" :\"Baby Care\",\r\n    \"description\" :\"this is for Babies \",\r\n    \"image\" :\"baby.jpg \",\r\n    \"mobileImage\" :\" xcv\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -96,15 +96,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/category/add",
+					"raw": "http://localhost:9501/category",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"category",
-						"add"
+						"category"
 					]
 				}
 			},

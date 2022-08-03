@@ -1,0 +1,168 @@
+{
+	"info": {
+		"_postman_id": "d3ba6727-b1ee-4084-a652-aa88bda08318",
+		"name": "Orders",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "21703118"
+	},
+	"item": [
+		{
+			"name": "Add Orders Details ",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"userId\" :\"62e797f884b8457f789c836b\",\r\n    \"addressId\" :\"62e39402f7fe6a6a42637316\",\r\n    \"promoId\" :\"62e39823f7fe6a6a4263731e\",\r\n    \"deliveryType\" :\"immediate\",\r\n    \"deliveryOption\" :\"immediate\",\r\n    \"code\" :\"dfghj\",\r\n    \"deliveryCharges\" :49.30,\r\n    \"packingCharges\" :49.30,\r\n    \"taxAmount\" :49.30,\r\n    \"totalPrice\" :492.30,\r\n    \"offerPrice\" :49.30,\r\n    \"promoCharges\" :49.30,\r\n    \"orderPrice\" :49.30,\r\n    \"paymentMethod\" :\"cod\",\r\n    \"specialInstruction\" :\"sdfghjk\",\r\n\r\n    \"paymentDate\" :\"2022-07-27\"\r\n    \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/order",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get order Details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/order/62e797f884b8457f789c836b",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order",
+						"62e797f884b8457f789c836b"
+					],
+					"query": [
+						{
+							"key": "orderId",
+							"value": "62e3a7974f041e5fdf80c0f1",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete Order",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/order/62e3a7974f041e5fdf80c0f1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order",
+						"62e3a7974f041e5fdf80c0f1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get order details by order id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/order/getById?orderId=62e7946e8abae052902fd16e",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order",
+						"getById"
+					],
+					"query": [
+						{
+							"key": "orderId",
+							"value": "62e7946e8abae052902fd16e"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "set Status of Order",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\":\"62e7946e8abae052902fd16e\",\r\n    \"status\":\"CANCELLED\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/order/setStatus",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order",
+						"setStatus"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update order",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"orderId\":\"62e7946e8abae052902fd16e\",\r\n        \"addressId\":\"62e39402f7fe6a6a42637316\",\r\n        \"promoId\":\"62e39823f7fe6a6a4263731e\",\r\n        \"deliveryType\": \"Scheduled\",\r\n        \"deliveryOption\": \"immediate\",\r\n        \"code\": \"1234567\",\r\n        \"deliveryCharges\": 49.3,\r\n        \"packingCharges\": 49.3,\r\n        \"taxAmount\": 49.3,\r\n        \"totalPrice\": 492.3,\r\n        \"offerPrice\": 49.3,\r\n        \"promoCharges\": 49.3,\r\n        \"orderPrice\": 49.3,\r\n        \"paymentMethod\": \"cod\",\r\n        \"specialInstruction\": \"sdfghjk\",\r\n       \r\n        \"paymentDate\": \"2022-07-27 \"\r\n        \r\n            \r\n            \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/order",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"order"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

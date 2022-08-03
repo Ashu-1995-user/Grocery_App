@@ -19,7 +19,7 @@ public class PromoCodesController {
     PromoCodesService promoCodesService;
 
     @ApiOperation(value = "Add new promo code", notes = "${PromoCodesController.addPromoCode}")
-    @PostMapping("/add")
+    @PostMapping()
     public CommonResponseDTO addPromoCode(
             @ApiParam(name = "PromoCodesDetails", value = "Add new promo code", required = true)
             @RequestBody PromoCodeRequestDTO addPromoCodeRequestDTO) throws Exception {
@@ -27,21 +27,21 @@ public class PromoCodesController {
     }
 
     @ApiOperation(value = "Fetch list of promo codes", notes = "${PromoCodesController.getPromoCodeList}")
-    @GetMapping("/list")
-    public CommonResponseDTO getPromoCodeList() throws Exception {
+    @GetMapping()
+    public CommonResponseDTO getPromoCodeList()  {
         return promoCodesService.getPromoCodeList();
     }
 
     @ApiOperation(value = "update existing promo code", notes = "${PromoCodesController.updatePromoCode}")
-    @PutMapping("/update")
+    @PutMapping()
     public CommonResponseDTO updatePromoCode(
             @ApiParam(name = "PromoCodeUpdateDetails", value = "promo code details for update", required = true)
             @RequestBody PromoCodeRequestDTO addPromoCodeRequestDTO) throws Exception {
         return promoCodesService.updatePromoCode(addPromoCodeRequestDTO);
     }
 
-    @DeleteMapping("/delete")
-    public CommonResponseDTO deleteUser(@RequestParam String id) throws Exception
+    @DeleteMapping("/{id}")
+    public CommonResponseDTO deleteUser(@PathVariable String id)
     {
         return promoCodesService.deletePromoCode(id);
     }
@@ -50,7 +50,7 @@ public class PromoCodesController {
     @PutMapping("/setStatus")
     public CommonResponseDTO setPromoCodeStatus(
             @ApiParam(name = "PromoCodeStatusDetails", value = "set status of promo code", required = true)
-            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception {
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO){
         return promoCodesService.setPromoCodeStatus(statusUpdateRequestDTO);
     }
 }
