@@ -17,7 +17,7 @@ public class CategoriesController {
     @Autowired
     private CategoryService categoryService;
 
-    @ApiOperation(value = "Add new Category", notes = "${CategoriesController.addNewCategory}")
+    //@ApiOperation(value = "Add new Category", notes = "${CategoriesController.addNewCategory}")
     @PostMapping()
     public CommonResponseDTO addCategory(
             @ApiParam(name = "CategoryDetails", value = "New Category details", required = true)
@@ -25,14 +25,14 @@ public class CategoriesController {
         return categoryService.addNewCategory(categoryRequestDTO);
     }
 
-    @ApiOperation(value = "Fetch list of categories", notes = "${CategoriesController.getAllCategories}")
+    //@ApiOperation(value = "Fetch list of categories", notes = "${CategoriesController.getAllCategories}")
     @GetMapping()
     public CommonResponseDTO getAllCategories()throws Exception
     {
         return categoryService.getCategoryDetails();
     }
 
-    @ApiOperation(value = "update existing Category Details", notes = "${CategoriesController.updateCategoryAction}")
+    //@ApiOperation(value = "update existing Category Details", notes = "${CategoriesController.updateCategoryAction}")
     @PutMapping()
     public CommonResponseDTO updateCategoryAction(
             @ApiParam(name = "CategoryUpdateDetails", value = "Category details for update", required = true)
@@ -40,7 +40,7 @@ public class CategoriesController {
         return categoryService.updateCategoryDetails(categoryUpdateDTO);
     }
 
-    @ApiOperation(value = "delete existing category", notes = "${CategoriesController.deleteCategoryDetails}")
+    //@ApiOperation(value = "delete existing category", notes = "${CategoriesController.deleteCategoryDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteCategoryDetails(
             @ApiParam(name = "deleteCategoryDetails", value = "Delete Category data", required = true)
@@ -48,7 +48,7 @@ public class CategoriesController {
     {
         return categoryService.deleteCategory(id);
     }
-    @ApiOperation(value = "set status of categories", notes = "${CategoriesController.updateCategoryDetails}")
+    //@ApiOperation(value = "set status of categories", notes = "${CategoriesController.updateCategoryDetails}")
     @PutMapping("/setStatus")
     public CommonResponseDTO updateCategoryStatusDetails(
             @ApiParam(name = "updateCategoryStatusDetails", value = "set Category status data", required = true)
