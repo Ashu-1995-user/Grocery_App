@@ -80,7 +80,6 @@ public class BrandService {
     }
 
     public CommonResponseDTO deleteBrand(String id) {
-
             Optional<Brands> brandsOptional = brandRepository.findById(id);
             if (brandsOptional.isPresent()) {
                 brandRepository.deleteById(id);

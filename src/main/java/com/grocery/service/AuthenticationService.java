@@ -4,6 +4,7 @@ package com.grocery.service;
 import com.grocery.entity.AuthRequest;
 import com.grocery.entity.Users;
 import com.grocery.exception.AppException;
+import com.grocery.model.MobileNumberRequest;
 import com.grocery.repository.UserRepository;
 import com.grocery.response.AuthenticationResponse;
 import com.grocery.util.JwUtil;
@@ -25,7 +26,7 @@ public class AuthenticationService {
     @Autowired
     JwUtil jwUtil;
 
-    public AuthenticationResponse authenticate(AuthRequest request) {
+    public AuthenticationResponse authenticate(MobileNumberRequest request) {
         Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         user.setOtp("1234");
         userRepository.save(user);

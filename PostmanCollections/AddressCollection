@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "fdff1340-8770-4af2-8924-e87e48db4ded",
-		"name": "Address",
+		"_postman_id": "05b3aa0e-b852-43bf-80c4-e0000267f4e9",
+		"name": "AddressCollection",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "17649127"
+		"_exporter_id": "21703118"
 	},
 	"item": [
 		{
@@ -13,7 +13,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"addressId\": \"62d82b65b25bc447622c957d\",\n    \"area\": \"arumbakkam\",\n    \"street\": \"Maharishii school Street\",\n    \"city\": \"Chennai\",\n    \"state\": \"tamilnad\",\n    \"pincode\": \"600106\",\n    \"buildingName\": \"Mayura\",\n    \"isDefault\": 0,\n    \"flatNo\": \"s2\"\n}",
+					"raw": "{\n    \"addressId\": \"62e39402f7fe6a6a42637316\",\n    \"area\": \"arumbakkam\",\n    \"street\": \"Maharishii school Street\",\n    \"city\": \"Chennai\",\n    \"state\": \"tamilnad\",\n    \"pincode\": \"600106\",\n    \"buildingName\": \"Mayura\",\n    \"isDefault\": 0,\n    \"flatNo\": \"s2\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -41,7 +41,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/user/deleteAddress?id=62dfbde7fcccbc1e6ab6fb21",
+					"raw": "http://localhost:9501/user/deleteAddress?id=62e394a2f7fe6a6a42637318",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -54,7 +54,7 @@
 					"query": [
 						{
 							"key": "id",
-							"value": "62dfbde7fcccbc1e6ab6fb21"
+							"value": "62e394a2f7fe6a6a42637318"
 						}
 					]
 				}
@@ -68,7 +68,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \r\n    \"area\": \"satara \",\r\n    \"street\": \"satara \",\r\n    \"city\": \"pune \",\r\n    \"state\": \"Maharashtra \",\r\n    \"flatNo\": \"10/23\",\r\n    \"buildingName\": \"Rams Apartment \",\r\n    \"landmark\": \" near M R Mahal\",\r\n    \"pinCode\": \"415507\",\r\n    \"userId\" :\"62da7af5be439416aab0d56d\"\r\n}",
+					"raw": "{\r\n    \r\n    \"area\": \"T Nagar \",\r\n    \"street\": \"Chennai \",\r\n    \"city\": \"Chennai\",\r\n    \"state\": \"Tamil Nadu \",\r\n    \"flatNo\": \"10/23\",\r\n    \"buildingName\": \"Rams Apartment \",\r\n    \"landmark\": \" near M R Mahal\",\r\n    \"pinCode\": \"600033\",\r\n    \"userId\" :\"62e28684fa6dee0f7410ee7e\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -96,7 +96,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/user/getAddresses?userId=62d82b65b25bc447622c957d",
+					"raw": "http://localhost:9501/user/getAddresses?userId=62e28684fa6dee0f7410ee7e",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -109,8 +109,36 @@
 					"query": [
 						{
 							"key": "userId",
-							"value": "62d82b65b25bc447622c957d"
+							"value": "62e28684fa6dee0f7410ee7e"
 						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Authentication",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n     \"userName\" :\" ashu\",\r\n    \"lastName\" :\" password\",\r\n    \"mobileNumber\" :\"9880988022\",\r\n    \"otp\":\"1234\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9501/authenticate",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"authenticate"
 					]
 				}
 			},

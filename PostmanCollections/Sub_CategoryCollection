@@ -13,7 +13,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n     \"name\" :\"Ice Cream\",\r\n    \"description\" :\"this is Bakery Products\",\r\n    \"categoryId\" :\"62de48d59fae141c02b93f3b\"\r\n    \r\n}",
+					"raw": "{\r\n            \"categoryId\": \"62e37cbbcb321b6652837dfe\",\r\n            \"name\": \"Baby Soap\",\r\n            \"description\": \"this product is for baby\"\r\n            \r\n            \r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -21,15 +21,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/subcategory/add",
+					"raw": "http://localhost:9501/subcategory",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"subcategory",
-						"add"
+						"subcategory"
 					]
 				}
 			},
@@ -42,7 +41,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"id\":\"62e268a748230901ace49533\",\r\n    \"status\":\"DELETED\"\r\n}",
+					"raw": "{\r\n    \"id\":\"62e8eb4e8a663e7f166f57d0\",\r\n    \"status\":\"ACTIVE\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -65,12 +64,12 @@
 			"response": []
 		},
 		{
-			"name": "get All SubCategories",
+			"name": "get All subCategories",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/subcategory/list?categoryId=62de48d59fae141c02b93f3b",
+					"raw": "http://localhost:9501/subcategory/62e37cbbcb321b6652837dfe",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -78,13 +77,7 @@
 					"port": "9501",
 					"path": [
 						"subcategory",
-						"list"
-					],
-					"query": [
-						{
-							"key": "categoryId",
-							"value": "62de48d59fae141c02b93f3b"
-						}
+						"62e37cbbcb321b6652837dfe"
 					]
 				}
 			},
@@ -97,7 +90,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n            \"subCategoryId\": \"62df980f011dd5517779341e\",\r\n            \"name\": \"Baby Shampoos\",\r\n            \"description\": \"this product is for baby\"\r\n            \r\n            \r\n}",
+					"raw": "{\r\n            \"subCategoryId\": \"62e8eb4e8a663e7f166f57d0\",\r\n            \"name\": \"Baby Shampoo..\",\r\n            \"description\": \"this product is for babies\"\r\n            \r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -105,15 +98,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/subcategory/update",
+					"raw": "http://localhost:9501/subcategory",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"subcategory",
-						"update"
+						"subcategory"
 					]
 				}
 			},
@@ -125,7 +117,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/subcategory/delete?id=62e268a748230901ace49533",
+					"raw": "http://localhost:9501/subcategory/62e8eb4e8a663e7f166f57d0",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -133,12 +125,13 @@
 					"port": "9501",
 					"path": [
 						"subcategory",
-						"delete"
+						"62e8eb4e8a663e7f166f57d0"
 					],
 					"query": [
 						{
 							"key": "id",
-							"value": "62e268a748230901ace49533"
+							"value": "62e39703f7fe6a6a4263731b",
+							"disabled": true
 						}
 					]
 				}

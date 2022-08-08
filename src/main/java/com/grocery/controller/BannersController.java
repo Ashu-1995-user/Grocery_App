@@ -17,7 +17,7 @@ public class BannersController {
     @Autowired
     BannersService bannersService;
 
-    @ApiOperation(value = "Add new banner", notes = "${BannersController.addBanner}")
+    //@ApiOperation(value = "Add new banner", notes = "${BannersController.addBanner}")
     @PostMapping()
     public CommonResponseDTO addBanner(
             @ApiParam(name = "BannersDetails", value = "Add new banner", required = true)
@@ -25,13 +25,13 @@ public class BannersController {
         return bannersService.addBanner(bannerRequestDTO);
     }
 
-    @ApiOperation(value = "Fetch list of banners", notes = "${BannersController.getBannerList}")
+    //@ApiOperation(value = "Fetch list of banners", notes = "${BannersController.getBannerList}")
     @GetMapping()
     public CommonResponseDTO getBannerList() {
         return bannersService.getBannerList();
     }
 
-    @ApiOperation(value = "update existing banner", notes = "${BannersController.updateBanner}")
+    //@ApiOperation(value = "update existing banner", notes = "${BannersController.updateBanner}")
     @PutMapping()
     public CommonResponseDTO updateBanner(
             @ApiParam(name = "BannerUpdateDetails", value = "banner details for update", required = true)

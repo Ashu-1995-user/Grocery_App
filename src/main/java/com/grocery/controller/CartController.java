@@ -18,7 +18,7 @@ public class CartController {
     @Autowired
     private CartItemService cartItemService;
 
-    @ApiOperation(value = "Add new cartItem", notes = "${CartController.addCartItemDetails}")
+    //@ApiOperation(value = "Add new cartItem", notes = "${CartController.addCartItemDetails}")
     @PostMapping()
     public CommonResponseDTO addCartItemDetails(
             @ApiParam(name = "addCartItemDetails", value = "New CartItem details", required = true)
@@ -26,7 +26,7 @@ public class CartController {
         return cartItemService.addItemsToCart(cartItemRequestDTO);
     }
 
-    @ApiOperation(value = "delete existing Item from the cart", notes = "${CartController.deleteCartItemDetails}")
+    //@ApiOperation(value = "delete existing Item from the cart", notes = "${CartController.deleteCartItemDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteCartItemDetails(
             @ApiParam(name = "deleteCartItemDetails", value = "Delete Items from the Cart", required = true)
@@ -35,7 +35,7 @@ public class CartController {
         return cartItemService.deleteCartItem(id);
     }
 
-    @ApiOperation(value = "Fetch list of Items for a user", notes = "${CartController.getItemDetails}")
+    //@ApiOperation(value = "Fetch list of Items for a user", notes = "${CartController.getItemDetails}")
     @GetMapping("/{userId}")
     public CommonResponseDTO getItemDetails(
             @ApiParam(name = "userId", value = "user id", required = true)
@@ -43,7 +43,7 @@ public class CartController {
         return cartItemService.getAllItemList(userId);
     }
 
-    @ApiOperation(value = "update existing Item", notes = "${CartController.updateItem}")
+    //@ApiOperation(value = "update existing Item", notes = "${CartController.updateItem}")
     @PutMapping()
     public CommonResponseDTO updateItem(
             @ApiParam(name = "updateItem", value = "CartItem details for update", required = true)

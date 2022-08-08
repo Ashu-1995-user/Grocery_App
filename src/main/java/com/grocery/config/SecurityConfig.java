@@ -9,6 +9,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.BeanIds;
 import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -23,12 +24,26 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Autowired
     private UserDetailsService userDetailsServiceService;
 
+    private static final String[] AUTH_WHITELIST = {
+            "/swagger-resources/**",
+            "/swagger-ui.html",
+            "/v2/api-docs",
+            "/v3/api-docs",
+            "/webjars/**",
+            "/swagger-ui/**"
+    };
+
     @Autowired
     private JwtFilter jwtFilter;
 
     @Override
     protected void configure(AuthenticationManagerBuilder authenticationManagerBuilder) throws Exception {
         authenticationManagerBuilder.userDetailsService(userDetailsServiceService);
+    }
+
+    @Override
+    public void configure(WebSecurity web) throws Exception {
+        web.ignoring().antMatchers(AUTH_WHITELIST);
     }
 
     @Bean
@@ -46,19 +61,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers(
                         "/user", "/authenticate", "/verifyOTP",
-                        "/user", "/user/{mobile}", "/user", "/user/{id}","/user/setStatus",
-                        "/user/getAddresses", "/user/updateAddress", "/user/addAddress", "/user/deleteAddress","/user/setAddressStatus",
-                        "/promo-code/add", "/promo-code/list", "/promo-code/update", "/promo-code/delete", "/promo-code/setStatus",
-                        "/promo-code-history/add", "/promo-code-history/list",
-                        "/category","/category/{id}", "/category/setStatus",
-                        "/subcategory","/subcategory/setStatus","/subcategory/{id}","/subcategory/{categoryId}",
-                        "/product",  "/product/{productId}", "/product/{id}", "/product/setStatus",
-                        "/brand","/brand/{id}","/brand/setStatus","brand/{categoryId}",
-                        "/order", "/order/{id}", "/order/setStatus",  "/order/getById","/order/{userId}",
-                        "/order-history", "/order-history/{userId}", "/order-history/setStatus",
-                        "/cart", "/cart/{id}","/cart/{userId}",
-                        "/banner", "/banner/{id}",
-                        "/swagger-ui/**", "/swagger-ui.html", "/api-docs").permitAll().anyRequest().
+                        "/user/register",
+                        "**/swagger-resources/**",
+                        "/swagger-ui.html",
+                        "/v2/api-docs",
+                        "/v3/api-docs",
+                        "/webjars/**",
+                        "/swagger-ui/**", "/api-docs").permitAll().anyRequest().
                 authenticated().and().exceptionHandling().and().sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
         httpSecurity.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
     }

@@ -19,7 +19,7 @@ public class OrderController {
     @Autowired
     private OrderService orderService;
 
-    @ApiOperation(value = "Add new Order", notes = "${OrderController.addOrderDetails}")
+    //@ApiOperation(value = "Add new Order", notes = "${OrderController.addOrderDetails}")
     @PostMapping()
     public CommonResponseDTO addOrderDetails(
             @ApiParam(name = "OrderDetails", value = "New Order details", required = true)
@@ -27,7 +27,7 @@ public class OrderController {
         return orderService.addNewOrder(orderRequestDTO);
     }
 
-    @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
+    //@ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteOrderDetails(
             @ApiParam(name = "deleteOrderDetails", value = "Delete Order data", required = true)
@@ -36,7 +36,7 @@ public class OrderController {
         return orderService.deleteOrders(id);
     }
 
-    @ApiOperation(value = "set status of Order", notes = "${OrderController.updateOrderStatusDetails}")
+    //@ApiOperation(value = "set status of Order", notes = "${OrderController.updateOrderStatusDetails}")
     @PutMapping("/setStatus")
     public CommonResponseDTO updateOrderStatusDetails(
             @ApiParam(name = "updateOrderStatusDetails", value = "set Order status data", required = true)
@@ -45,15 +45,15 @@ public class OrderController {
         return orderService.updateOrderStatus(statusUpdateRequestDTO);
     }
 
-    @ApiOperation(value = "Fetch list of orders for a user", notes = "${OrderController.getOrderDetails}")
+    //@ApiOperation(value = "Fetch list of orders for a user", notes = "${OrderController.getOrderDetails}")
     @GetMapping("/{userId}")
     public CommonResponseDTO getOrderDetails(
             @ApiParam(name = "userId", value = "user id", required = true)
-            @RequestParam(name = "userId") String userId) throws Exception {
+            @PathVariable(name = "userId") String userId) throws Exception {
         return orderService.getAllOrderList(userId);
     }
 
-    @ApiOperation(value = "Fetch list of orders for a user", notes = "${OrderController.getOrderDetails}")
+    //@ApiOperation(value = "Fetch list of orders for a user", notes = "${OrderController.getOrderDetails}")
     @GetMapping("/getById")
     public CommonResponseDTO getOrderDetailsById(
             @ApiParam(name = "orderId", value = "order id", required = true)
@@ -61,7 +61,7 @@ public class OrderController {
         return orderService.getOrderDetailsById(orderId);
     }
 
-    @ApiOperation(value = "update existing order Details", notes = "${OrderController.updateOrderAction}")
+    //@ApiOperation(value = "update existing order Details", notes = "${OrderController.updateOrderAction}")
     @PutMapping()
     public CommonResponseDTO updateOrderAction(
             @ApiParam(name = "updateOrderAction", value = "Order details for update", required = true)

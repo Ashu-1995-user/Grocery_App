@@ -1,19 +1,19 @@
 {
 	"info": {
-		"_postman_id": "0d16a0b1-0b9f-48a0-b53e-6cbcf048faf6",
-		"name": "PromoCodeCollection",
+		"_postman_id": "be76bd74-34b1-4775-9391-a59978b5fcfc",
+		"name": "UsersCollection",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "17649127"
+		"_exporter_id": "21703118"
 	},
 	"item": [
 		{
-			"name": "add",
+			"name": "register",
 			"request": {
 				"method": "POST",
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"name\": \"JULY\",\n    \"code\": \"JUL100\",\n    \"description\": \"Get 100 cashback on your purchase\",\n    \"validFrom\": \"2021-07-05\",\n    \"validTo\": \"2023-02-26\"\n}",
+					"raw": "{\n    \"firstName\": \"Ashvini\",\n    \"lastName\": \"bhavya@gmail.com\",\n    \"userName\": \"ashvini@gmail.com\",\n    \"email\": \"ashvini@gmail.com\",\n    \"mobileNumber\": \"8975163267\",\n    \"gender\": \"Female\",\n    \"avatar\": \"1673423444.png\",\n    \"isVerified\": 0,\n    \"enableNotification\": 0,\n    \"deviceToken\": \"gfg\",\n    \"deviceType\": \"mobile\",\n    \"socialId\": \"fsdf4353gfgf\",\n    \"role\": \"CUSTOMER\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -21,15 +21,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/promo-code/add",
+					"raw": "http://localhost:9501/user",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"promo-code",
-						"add"
+						"user"
 					]
 				}
 			},
@@ -42,7 +41,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"promoCodeId\" : \"62df637d10b09413c4614fe2\",\n    \"name\": \"March\",\n    \"code\": \"MAR500\",\n    \"description\": \"Get 500 cashback on your purchase\",\n    \"validFrom\": \"2021-07-05\",\n    \"validTo\": \"2023-02-26\",\n    \"type\": \"FLAT\",\n    \"discountValue\": \"500\",\n    \"maxNoOfUse\": \"50\",\n    \"image\": \"1645628725_Promocodes_placeholder.png\",\n    \"minOrderAmount\": \"2000.0\",\n    \"maxOrderAmount\": \"500.0\"\n}",
+					"raw": "{\n    \n    \"userId\" : \"62e7a6fec3d4d1248ebaeada\",\n    \"firstName\": \"Angadi\",\n    \"lastName\": \"Chennai\",\n    \"gender\": \"Female\",\n    \"avatar\": \"164554654242.png\",\n    \"socialId\": \"fsdf4353gfgf\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -50,27 +49,26 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/promo-code/update",
+					"raw": "http://localhost:9501/user",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"promo-code",
-						"update"
+						"user"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "list",
+			"name": "getDetails",
 			"request": {
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/user/getAddresses?userId=62d82b65b25bc447622c957d",
+					"raw": "http://localhost:9501/user/8975163267",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -78,12 +76,13 @@
 					"port": "9501",
 					"path": [
 						"user",
-						"getAddresses"
+						"8975163267"
 					],
 					"query": [
 						{
-							"key": "userId",
-							"value": "62d82b65b25bc447622c957d"
+							"key": "mobile",
+							"value": "9096808225",
+							"disabled": true
 						}
 					]
 				}
@@ -105,14 +104,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/promo-code/setStatus",
+					"raw": "http://localhost:9501/user/setStatus",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"promo-code",
+						"user",
 						"setStatus"
 					]
 				}
@@ -125,20 +124,47 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/promo-code/delete?id=62df63ed10b09413c4614fe3",
+					"raw": "http://localhost:9501/user/delete?id=62df63ed10b09413c4614fe3",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"promo-code",
+						"user",
 						"delete"
 					],
 					"query": [
 						{
 							"key": "id",
 							"value": "62df63ed10b09413c4614fe3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get All User Details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9501/user/getAllDetails",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9501",
+					"path": [
+						"user",
+						"getAllDetails"
+					],
+					"query": [
+						{
+							"key": "mobile",
+							"value": "9096808225",
+							"disabled": true
 						}
 					]
 				}

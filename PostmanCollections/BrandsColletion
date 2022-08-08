@@ -13,7 +13,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n            \"categoryId\": \"62e37ce2cb321b6652837dff\",\r\n            \"name\": \"Himalaya Baby Product \",\r\n            \"description\": \"this brand is for baby\"\r\n            \r\n            \r\n}",
+					"raw": "{\r\n            \"categoryId\": \"62e37cbbcb321b6652837dfe\",\r\n            \"name\": \"Himalaya Baby Product \",\r\n            \"description\": \"this brand is for baby\"\r\n            \r\n            \r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -21,15 +21,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/brand/add",
+					"raw": "http://localhost:9501/brand",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"brand",
-						"add"
+						"brand"
 					]
 				}
 			},
@@ -41,7 +40,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:9501/brand/list?categoryId=62e37ce2cb321b6652837dff",
+					"raw": "http://localhost:9501/brand/62e37ce2cb321b6652837dff",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -49,12 +48,13 @@
 					"port": "9501",
 					"path": [
 						"brand",
-						"list"
+						"62e37ce2cb321b6652837dff"
 					],
 					"query": [
 						{
 							"key": "categoryId",
-							"value": "62e37ce2cb321b6652837dff"
+							"value": "62e37ce2cb321b6652837dff",
+							"disabled": true
 						}
 					]
 				}
@@ -68,7 +68,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n    \"id\":\"62e38cfdc21bc242b2c849b1\",\r\n    \"status\":\"ACTIVE\"\r\n}",
+					"raw": "{\r\n    \"id\":\"62e7b8188e22ac439f1f8338\",\r\n    \"status\":\"ACTIVE\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -97,7 +97,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n            \"brandId\": \"62e38cfdc21bc242b2c849b1\",\r\n            \"name\": \"Baby Shampoos\",\r\n            \"description\": \"this product is for baby\"\r\n            \r\n}",
+					"raw": "{\r\n            \"brandId\": \"62e7b8188e22ac439f1f8338\",\r\n            \"name\": \"Baby Shampoos\",\r\n            \"description\": \"this product is for baby\"\r\n            \r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -105,15 +105,14 @@
 					}
 				},
 				"url": {
-					"raw": "http://localhost:9501/brand/update",
+					"raw": "http://localhost:9501/brand",
 					"protocol": "http",
 					"host": [
 						"localhost"
 					],
 					"port": "9501",
 					"path": [
-						"brand",
-						"update"
+						"brand"
 					]
 				}
 			},
