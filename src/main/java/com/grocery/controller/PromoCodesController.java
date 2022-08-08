@@ -18,7 +18,7 @@ public class PromoCodesController {
     @Autowired
     PromoCodesService promoCodesService;
 
-    @ApiOperation(value = "Add new promo code", notes = "${PromoCodesController.addPromoCode}")
+    //@ApiOperation(value = "Add new promo code", notes = "${PromoCodesController.addPromoCode}")
     @PostMapping()
     public CommonResponseDTO addPromoCode(
             @ApiParam(name = "PromoCodesDetails", value = "Add new promo code", required = true)
@@ -26,13 +26,13 @@ public class PromoCodesController {
         return promoCodesService.addPromoCode(addPromoCodeRequestDTO);
     }
 
-    @ApiOperation(value = "Fetch list of promo codes", notes = "${PromoCodesController.getPromoCodeList}")
+    //@ApiOperation(value = "Fetch list of promo codes", notes = "${PromoCodesController.getPromoCodeList}")
     @GetMapping()
     public CommonResponseDTO getPromoCodeList()  {
         return promoCodesService.getPromoCodeList();
     }
 
-    @ApiOperation(value = "update existing promo code", notes = "${PromoCodesController.updatePromoCode}")
+    //@ApiOperation(value = "update existing promo code", notes = "${PromoCodesController.updatePromoCode}")
     @PutMapping()
     public CommonResponseDTO updatePromoCode(
             @ApiParam(name = "PromoCodeUpdateDetails", value = "promo code details for update", required = true)
@@ -46,7 +46,7 @@ public class PromoCodesController {
         return promoCodesService.deletePromoCode(id);
     }
 
-    @ApiOperation(value = "update status of promo code", notes = "${PromoCodesController.setPromoCodeStatus}")
+    //@ApiOperation(value = "update status of promo code", notes = "${PromoCodesController.setPromoCodeStatus}")
     @PutMapping("/setStatus")
     public CommonResponseDTO setPromoCodeStatus(
             @ApiParam(name = "PromoCodeStatusDetails", value = "set status of promo code", required = true)

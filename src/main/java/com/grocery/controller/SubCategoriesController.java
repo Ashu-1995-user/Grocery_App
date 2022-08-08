@@ -16,7 +16,7 @@ public class SubCategoriesController {
     @Autowired
     private SubCategoryService subCategoryService;
 
-    @ApiOperation(value = "Add new Category", notes = "${SubCategoriesController.addSubCategory}")
+    //@ApiOperation(value = "Add new Category", notes = "${SubCategoriesController.addSubCategory}")
     @PostMapping()
     public CommonResponseDTO addSubCategory(
             @ApiParam(name = "CategoryDetails", value = "New Category details", required = true)
@@ -24,7 +24,7 @@ public class SubCategoriesController {
         return subCategoryService.addNewSubCategory(subCategoryRequestDTO);
     }
 
-    @ApiOperation(value = "Fetch list of subCategories for a Category", notes = "${SubCategoriesController.getSubCategory}")
+    //@ApiOperation(value = "Fetch list of subCategories for a Category", notes = "${SubCategoriesController.getSubCategory}")
     @GetMapping("/{categoryId}")
     public CommonResponseDTO getSubCategory(
             @ApiParam(name = "categoryId", value = "category id", required = true)
@@ -32,7 +32,7 @@ public class SubCategoriesController {
         return subCategoryService.getAllActiveSubCategory(categoryId);
     }
 
-    @ApiOperation(value = "update existing SubCategory Details", notes = "${SubCategoriesController.updateSubCategoryAction}")
+    //@ApiOperation(value = "update existing SubCategory Details", notes = "${SubCategoriesController.updateSubCategoryAction}")
     @PutMapping()
     public CommonResponseDTO updateSubCategoryAction(
             @ApiParam(name = "SubCategoryUpdateDetails", value = "SubCategory details for update", required = true)
@@ -40,7 +40,7 @@ public class SubCategoriesController {
         return subCategoryService.updateSubCategoryDetails(subCategoryUpdateDTO);
     }
 
-    @ApiOperation(value = "delete existing Subcategory", notes = "${SubCategoriesController.deleteSubCategoryDetails}")
+    //@ApiOperation(value = "delete existing Subcategory", notes = "${SubCategoriesController.deleteSubCategoryDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteSubCategoryDetails(
             @ApiParam(name = "deleteSubCategoryDetails", value = "Delete SubCategory data", required = true)
@@ -48,7 +48,7 @@ public class SubCategoriesController {
         return subCategoryService.deleteSubCategory(id);
     }
 
-    @ApiOperation(value = "set status of Subcategories", notes = "${SubCategoriesController.updateSubCategoryStatusDetails}")
+    //@ApiOperation(value = "set status of Subcategories", notes = "${SubCategoriesController.updateSubCategoryStatusDetails}")
     @PutMapping("/setStatus")
     public CommonResponseDTO updateSubCategoryStatusDetails(
             @ApiParam(name = "updateSubCategoryStatusDetails", value = "set SubCategory status data", required = true)

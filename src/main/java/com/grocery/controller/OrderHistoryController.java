@@ -18,7 +18,7 @@ public class OrderHistoryController {
     @Autowired
     private OrderHistoryService orderHistoryService;
 
-    @ApiOperation(value = "Add new Order to history", notes = "${OrderHistoryController.addOrderToHistory}")
+    //@ApiOperation(value = "Add new Order to history", notes = "${OrderHistoryController.addOrderToHistory}")
     @PostMapping()
     public CommonResponseDTO addOrderToHistory(
             @ApiParam(name = "OrderHistoryDetails", value = "Add order to history", required = true)
@@ -26,7 +26,7 @@ public class OrderHistoryController {
         return orderHistoryService.addOrderToHistory(orderHistoryRequestDTO);
     }
 
-    @ApiOperation(value = "Fetch list of orderHistorys for a user", notes = "${OrderHistoryController.getOrderHistoryList}")
+    //@ApiOperation(value = "Fetch list of orderHistorys for a user", notes = "${OrderHistoryController.getOrderHistoryList}")
     @GetMapping("/{userId}")
     public CommonResponseDTO getOrderHistoryList(
             @ApiParam(name = "userId", value = "user id", required = true)
