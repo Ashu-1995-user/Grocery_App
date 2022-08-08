@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-
+//--
 @Service
 public class OrderHistoryService {
 
@@ -41,9 +41,9 @@ public class OrderHistoryService {
         return CommonResponseDTO.builder().code(200).message("Successfully added order to history").build();
     }
 
-    public CommonResponseDTO getOrderHistoryList(String userId) throws Exception {
-        if(!"".equalsIgnoreCase(userId) || userId!=null) {
-            Optional<List<OrderHistory>> promoCodesHistoryList = orderHistoryRepository.findByOrderUserId(userId);
+    public CommonResponseDTO getOrderHistoryList(String histId) throws Exception {
+        if(!"".equalsIgnoreCase(histId) || histId!=null) {
+            Optional<List<OrderHistory>> promoCodesHistoryList = orderHistoryRepository.findByOrderUserId(histId);
             if (promoCodesHistoryList.isPresent() && !promoCodesHistoryList.get().isEmpty())
                 return CommonResponseDTO.builder()
                         .code(200)
