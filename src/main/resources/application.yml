@@ -7,3 +7,4 @@ spring:
       uri: mongodb://localhost:27017/grocery
   main:
     allow-bean-definition-overriding: true
+

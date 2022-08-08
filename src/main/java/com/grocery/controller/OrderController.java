@@ -26,7 +26,13 @@ public class OrderController {
             @RequestBody OrderRequestDTO orderRequestDTO) throws Exception {
         return orderService.addNewOrder(orderRequestDTO);
     }
-
+    @ApiOperation(value = "Add new Order", notes = "${OrderController.addOrderDetails}")
+    @PostMapping("/add")
+    public CommonResponseDTO addOrder(
+            @ApiParam(name = "OrderDetails", value = "New Order details", required = true)
+            @RequestParam int amount ) throws Exception {
+        return orderService.addOrder(amount);
+    }
     @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteOrderDetails(
@@ -49,7 +55,7 @@ public class OrderController {
     @GetMapping("/{userId}")
     public CommonResponseDTO getOrderDetails(
             @ApiParam(name = "userId", value = "user id", required = true)
-            @PathVariable(name = "userId") String userId) throws Exception {
+            @PathVariable(name = "userId") String userId){
         return orderService.getAllOrderList(userId);
     }
 
@@ -57,7 +63,7 @@ public class OrderController {
     @GetMapping("/getById")
     public CommonResponseDTO getOrderDetailsById(
             @ApiParam(name = "orderId", value = "order id", required = true)
-            @RequestParam(name = "orderId") String orderId) throws Exception {
+            @RequestParam(name = "orderId") String orderId)  {
         return orderService.getOrderDetailsById(orderId);
     }
 
