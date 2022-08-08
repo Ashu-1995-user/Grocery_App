@@ -18,7 +18,7 @@ public class ProductsController {
     @Autowired
     ProductsService productsService;
 
-    @ApiOperation(value = "Add new product", notes = "${ProductsController.addProduct}")
+    //@ApiOperation(value = "Add new product", notes = "${ProductsController.addProduct}")
     @PostMapping()
     public CommonResponseDTO addProduct(
             @ApiParam(name = "PromoCodesDetails", value = "Add new product", required = true)
@@ -26,19 +26,19 @@ public class ProductsController {
         return productsService.addProduct(productRequestDTO);
     }
 
-    @ApiOperation(value = "Fetch list of products", notes = "${ProductsController.getProductList}")
+    //@ApiOperation(value = "Fetch list of products", notes = "${ProductsController.getProductList}")
     @GetMapping()
     public CommonResponseDTO getProductList() throws Exception {
         return productsService.getProductList();
     }
 
-    @ApiOperation(value = "Fetch product details by Id", notes = "${ProductsController.getProductById}")
+    //@ApiOperation(value = "Fetch product details by Id", notes = "${ProductsController.getProductById}")
     @GetMapping("/{productId}")
     public CommonResponseDTO getProductById(@PathVariable String id) throws Exception {
         return productsService.getProductById(id);
     }
 
-    @ApiOperation(value = "update existing product", notes = "${ProductsController.updateProduct}")
+    //@ApiOperation(value = "update existing product", notes = "${ProductsController.updateProduct}")
     @PutMapping()
     public CommonResponseDTO updateProduct(
             @ApiParam(name = "PromoCodeUpdateDetails", value = "product details for update", required = true)
@@ -46,13 +46,13 @@ public class ProductsController {
         return productsService.updateProduct(productRequestDTO);
     }
 
-    @ApiOperation(value = "Delete product", notes = "${ProductsController.deleteProduct}")
+    //@ApiOperation(value = "Delete product", notes = "${ProductsController.deleteProduct}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteProduct(@PathVariable String id) throws Exception {
         return productsService.deleteProduct(id);
     }
 
-    @ApiOperation(value = "update status of product", notes = "${ProductsController.setProductStatus}")
+    //@ApiOperation(value = "update status of product", notes = "${ProductsController.setProductStatus}")
     @PutMapping("/setStatus")
     public CommonResponseDTO setProductStatus(
             @ApiParam(name = "PromoCodeStatusDetails", value = "set status of product", required = true)

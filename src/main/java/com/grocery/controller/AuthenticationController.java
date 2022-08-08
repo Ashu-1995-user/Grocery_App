@@ -1,6 +1,7 @@
 package com.grocery.controller;
 
 import com.grocery.entity.AuthRequest;
+import com.grocery.model.MobileNumberRequest;
 import com.grocery.response.AuthenticationResponse;
 import com.grocery.service.AuthenticationService;
 import com.grocery.util.JwUtil;
@@ -27,7 +28,7 @@ public class AuthenticationController {
     }
 
     @PostMapping("/authenticate")
-    public AuthenticationResponse authentication(@RequestBody AuthRequest request) {
+    public AuthenticationResponse authentication(@RequestBody MobileNumberRequest request) {
        return userService.authenticate(request);
     }
 

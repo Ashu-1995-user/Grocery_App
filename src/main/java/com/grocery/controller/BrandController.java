@@ -17,14 +17,14 @@ public class BrandController {
     @Autowired
     private BrandService brandService;
 
-    @ApiOperation(value = "Add new brand", notes = "${BrandController.addBrandDetails}")
+    //@ApiOperation(value = "Add new brand", notes = "${BrandController.addBrandDetails}")
     @PostMapping()
     public CommonResponseDTO addBrandDetails(
             @ApiParam(name = "addBrandDetails", value = "New Brand details", required = true)
             @RequestBody BrandRequestDTO brandRequestDTO) throws Exception {
         return brandService.addNewBrand(brandRequestDTO);
     }
-    @ApiOperation(value = "Fetch list of Brands for a Category", notes = "${BrandController.getAllBrands}")
+    //@ApiOperation(value = "Fetch list of Brands for a Category", notes = "${BrandController.getAllBrands}")
     @GetMapping("/{categoryId}")
     public CommonResponseDTO getAllBrands(
             @ApiParam(name = "categoryId", value = "category id", required = true)
@@ -32,7 +32,7 @@ public class BrandController {
         return brandService.getAllActiveSBrands(categoryId);
     }
 
-    @ApiOperation(value = "update existing brands Details", notes = "${BrandController.updateBrandAction}")
+    //@ApiOperation(value = "update existing brands Details", notes = "${BrandController.updateBrandAction}")
     @PutMapping()
     public CommonResponseDTO updateBrandAction(
             @ApiParam(name = "updateBrandAction", value = "SubCategory details for update", required = true)
@@ -41,7 +41,7 @@ public class BrandController {
     }
 
 
-    @ApiOperation(value = "delete existing brand", notes = "${BrandController.deleteBrandDetails}")
+    //@ApiOperation(value = "delete existing brand", notes = "${BrandController.deleteBrandDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteBrandDetails(
             @ApiParam(name = "deleteBrandDetails", value = "Delete Brand data", required = true)
@@ -50,7 +50,7 @@ public class BrandController {
         return brandService.deleteBrand(id);
     }
 
-    @ApiOperation(value = "set status of Subcategories", notes = "${BrandController.updateBrandStatusDetails}")
+    //@ApiOperation(value = "set status of Subcategories", notes = "${BrandController.updateBrandStatusDetails}")
     @PutMapping("/setStatus")
     public CommonResponseDTO updateBrandStatusDetails(
             @ApiParam(name = "updateBrandStatusDetails", value = "set Brand status data", required = true)
