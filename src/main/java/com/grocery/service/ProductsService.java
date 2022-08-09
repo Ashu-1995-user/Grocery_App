@@ -1,14 +1,17 @@
 package com.grocery.service;
 
 
+import com.grocery.entity.Brands;
 import com.grocery.entity.Categories;
 import com.grocery.entity.Products;
 import com.grocery.entity.SubCategories;
 import com.grocery.enums.Status;
 import com.grocery.exception.AppException;
+import com.grocery.repository.BrandRepository;
 import com.grocery.repository.CategoriesRepository;
 import com.grocery.repository.ProductsRepository;
 import com.grocery.repository.SubCategoryRepository;
+import com.grocery.request.BrandUpdateDTO;
 import com.grocery.request.ProductRequestDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
@@ -30,6 +33,9 @@ public class ProductsService {
 
     @Autowired
     SubCategoryRepository subCategoryRepository;
+
+    @Autowired
+    BrandRepository brandRepository;
 
     public CommonResponseDTO getProductList() throws Exception {
             Optional<List<Products>> productsList = productsRepository.findByStatus(Status.ACTIVE.name());
@@ -59,17 +65,19 @@ public class ProductsService {
     }
 
     public CommonResponseDTO addProduct(ProductRequestDTO productRequestDTO) {
-        if(!"".equalsIgnoreCase(productRequestDTO.getCategoryId())|| !"".equalsIgnoreCase(productRequestDTO.getSubCategoryId())
-                ||productRequestDTO.getCategoryId()!=null ||productRequestDTO.getSubCategoryId()!=null) {
+        if(!"".equalsIgnoreCase(productRequestDTO.getCategoryId())|| !"".equalsIgnoreCase(productRequestDTO.getSubCategoryId()) || !"".equalsIgnoreCase(productRequestDTO.getBrandId())
+                ||productRequestDTO.getCategoryId()!=null ||productRequestDTO.getSubCategoryId()!=null ||productRequestDTO.getBrandId()!=null) {
                 Optional<Categories> category = categoriesRepository.findById(productRequestDTO.getCategoryId());
                 Optional<SubCategories> subCategory = subCategoryRepository.findById(productRequestDTO.getSubCategoryId());
-                 if (category.isPresent() && subCategory.isPresent()) {
+            Optional<Brands> brands = brandRepository.findById(productRequestDTO.getBrandId());
+System.out.println("brands"+productRequestDTO.getBrandId());
+            if (category.isPresent() && subCategory.isPresent() && brands.isPresent()) {
                     Products product = Products.builder()
                         .name(productRequestDTO.getName())
                         .description(productRequestDTO.getDescription())
                         .category(category.get())
                         .subCategory(subCategory.get())
-                        .brandId(productRequestDTO.getBrandId())
+                        .brandId(brands.get())
                         .image(productRequestDTO.getImage())
                         .price(productRequestDTO.getPrice())
                         .priceRange(productRequestDTO.getPriceRange())
@@ -97,7 +105,7 @@ public class ProductsService {
                     product.setName(productRequestDTO.getName());
                     product.setDescription(productRequestDTO.getDescription());
                     product.setCategory(categoriesRepository.findById(productRequestDTO.getCategoryId()).get());
-                    product.setBrandId(productRequestDTO.getBrandId());
+                    product.setBrandId(brandRepository.findById(productRequestDTO.getBrandId()).get());
                     product.setImage(productRequestDTO.getImage());
                     product.setPrice(productRequestDTO.getPrice());
                     product.setPriceRange(productRequestDTO.getPriceRange());
