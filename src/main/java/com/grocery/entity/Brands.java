@@ -18,7 +18,7 @@ public class Brands {
     @Id
     private String id;
     @DBRef
-    private Categories categoryId;
+    private Categories category;
     private String name;
     private String description;
     private String status;

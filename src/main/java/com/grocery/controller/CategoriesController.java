@@ -21,13 +21,13 @@ public class CategoriesController {
     @PostMapping()
     public CommonResponseDTO addCategory(
             @ApiParam(name = "CategoryDetails", value = "New Category details", required = true)
-            @RequestBody CategoryRequestDTO categoryRequestDTO) throws Exception {
+            @RequestBody CategoryRequestDTO categoryRequestDTO) {
         return categoryService.addNewCategory(categoryRequestDTO);
     }
 
     //@ApiOperation(value = "Fetch list of categories", notes = "${CategoriesController.getAllCategories}")
     @GetMapping()
-    public CommonResponseDTO getAllCategories()throws Exception
+    public CommonResponseDTO getAllCategories()
     {
         return categoryService.getCategoryDetails();
     }
@@ -36,7 +36,7 @@ public class CategoriesController {
     @PutMapping()
     public CommonResponseDTO updateCategoryAction(
             @ApiParam(name = "CategoryUpdateDetails", value = "Category details for update", required = true)
-            @RequestBody CategoryUpdateDTO categoryUpdateDTO) throws Exception {
+            @RequestBody CategoryUpdateDTO categoryUpdateDTO) {
         return categoryService.updateCategoryDetails(categoryUpdateDTO);
     }
 

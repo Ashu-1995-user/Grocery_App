@@ -41,14 +41,16 @@ public class OrderHistoryService {
         return CommonResponseDTO.builder().code(200).message("Successfully added order to history").build();
     }
 
-    public CommonResponseDTO getOrderHistoryList(String userId) throws Exception {
+    public CommonResponseDTO getOrderHistoryList(String userId) {
+        System.out.println("userid "+userId);
         if(!"".equalsIgnoreCase(userId) || userId!=null) {
-            Optional<List<OrderHistory>> promoCodesHistoryList = orderHistoryRepository.findByOrderUserId(userId);
-            if (promoCodesHistoryList.isPresent() && !promoCodesHistoryList.get().isEmpty())
+            Optional<List<OrderHistory>> orderCodesHistoryList = orderHistoryRepository.findByOrderUserId(userId);
+            System.out.println("orderCodesHistoryList "+orderCodesHistoryList);
+            if (orderCodesHistoryList.isPresent() && !orderCodesHistoryList.get().isEmpty())
                 return CommonResponseDTO.builder()
                         .code(200)
                         .message("Successfully returned order history list")
-                        .data(promoCodesHistoryList.get())
+                        .data(orderCodesHistoryList.get())
                         .build();
             else
                 throw new AppException("Sorry!! No order history available :(", HttpStatus.BAD_REQUEST);

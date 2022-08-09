@@ -27,7 +27,7 @@ public class CategoryService {
                     .description(categoryRequestDTO.getDescription())
                     .image(categoryRequestDTO.getImage())
                     .mobileImage(categoryRequestDTO.getMobileImage())
-                    .status(Status.ACTIVE.name())
+                    .status((categoryRequestDTO.getStatus()==null) ? Status.ACTIVE.name(): categoryRequestDTO.getStatus())
                     .created(new Date())
                     .modified(new Date())
                     .build();
@@ -64,6 +64,7 @@ public class CategoryService {
                     category.setImage(categoryUpdateDTO.getImage());
                     category.setMobileImage(categoryUpdateDTO.getMobileImage());
                     category.setModified(new Date());
+                    category.setStatus((categoryUpdateDTO.getStatus()==null) ? category.getStatus(): categoryUpdateDTO.getStatus());
                     categoriesRepository.save(category);
                 } else
                     throw new AppException("Sorry!! No such Category exist :(", HttpStatus.BAD_REQUEST);

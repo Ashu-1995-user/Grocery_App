@@ -22,7 +22,7 @@ public class CartController {
     @PostMapping()
     public CommonResponseDTO addCartItemDetails(
             @ApiParam(name = "addCartItemDetails", value = "New CartItem details", required = true)
-            @RequestBody CartItemRequestDTO cartItemRequestDTO) throws Exception {
+            @RequestBody CartItemRequestDTO cartItemRequestDTO)  {
         return cartItemService.addItemsToCart(cartItemRequestDTO);
     }
 
@@ -39,7 +39,7 @@ public class CartController {
     @GetMapping("/{userId}")
     public CommonResponseDTO getItemDetails(
             @ApiParam(name = "userId", value = "user id", required = true)
-            @PathVariable(name = "userId") String userId) throws Exception {
+            @PathVariable(name = "userId") String userId) {
         return cartItemService.getAllItemList(userId);
     }
 
@@ -47,7 +47,7 @@ public class CartController {
     @PutMapping()
     public CommonResponseDTO updateItem(
             @ApiParam(name = "updateItem", value = "CartItem details for update", required = true)
-            @RequestBody  CartItemUpdateDTO cartItemUpdateDTO) throws Exception {
+            @RequestBody  CartItemUpdateDTO cartItemUpdateDTO)  {
         return cartItemService.updateCartItemDetails(cartItemUpdateDTO);
     }
 

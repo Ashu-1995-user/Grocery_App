@@ -35,8 +35,8 @@ public class CartItemService {
            Optional<Products> products = productsRepository.findById(cartItemRequestDTO.getProductId());
            if (user.isPresent() && products.isPresent()) {
                CartItem cartItem = CartItem.builder()
-                       .userId(user.get())
-                       .productId(products.get())
+                       .user(user.get())
+                       .product(products.get())
                        .quantity(cartItemRequestDTO.getQuantity())
                        .build();
                cartItemRepository.save(cartItem);
@@ -76,7 +76,7 @@ public class CartItemService {
         }else
                 throw new AppException("Invalid User Id", HttpStatus.BAD_REQUEST);
         }
-    public CommonResponseDTO updateCartItemDetails(CartItemUpdateDTO cartItemUpdateDTO)  throws Exception{
+    public CommonResponseDTO updateCartItemDetails(CartItemUpdateDTO cartItemUpdateDTO){
         if(!"".equalsIgnoreCase(cartItemUpdateDTO.getCartId()) || cartItemUpdateDTO.getCartId()!=null) {
             Optional<CartItem> cartItemOptional = cartItemRepository.findById(cartItemUpdateDTO.getCartId());
             if (cartItemOptional.isPresent()) {

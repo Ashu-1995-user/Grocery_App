@@ -9,5 +9,6 @@ public class CategoryRequestDTO {
     private String description;
     private String image;
     private String mobileImage;
+    private String status;
 
 }

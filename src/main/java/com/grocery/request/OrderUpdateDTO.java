@@ -21,4 +21,5 @@ public class OrderUpdateDTO {
     private String paymentMethod;
     private String specialInstruction;
     private Date paymentDate;
+    private String status;
 }

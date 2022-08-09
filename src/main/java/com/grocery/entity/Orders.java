@@ -23,9 +23,9 @@ public class Orders {
     @DBRef
     private Users user;
     @DBRef
-    private Addresses addressId;
+    private Addresses address;
     @DBRef
-    private PromoCodes promoId;
+    private PromoCodes promoCode;
 
     private String deliveryType;
     private String deliveryOption;
@@ -40,7 +40,9 @@ public class Orders {
     private String paymentMethod;
     private String specialInstruction;
     private String status;
-
+    private String receipt;
+    private int amount;
+    private String currency;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date paymentDate;
 

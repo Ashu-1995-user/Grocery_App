@@ -20,9 +20,9 @@ public class CartItem {
     private int quantity;
 
     @DBRef
-    private Products productId;
+    private Products product;
     @DBRef
-    private Users userId;
+    private Users user;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date created;
