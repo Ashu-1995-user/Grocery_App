@@ -31,8 +31,8 @@ public class BrandService {
                 Brands brands = Brands.builder()
                         .name(brandRequestDTO.getName())
                         .description(brandRequestDTO.getDescription())
-                        .status(Status.ACTIVE.name())
-                        .categoryId(category.get())
+                        .status((brandRequestDTO.getStatus()==null) ? Status.ACTIVE.name(): brandRequestDTO.getStatus())
+                        .category(category.get())
                         .created(new Date())
                         .modified(new Date())
                         .build();
@@ -70,6 +70,7 @@ public class BrandService {
                     brands.setName(brandUpdateDTO.getName());
                     brands.setDescription(brandUpdateDTO.getDescription());
                     brands.setModified(new Date());
+                    brands.setStatus((brandUpdateDTO.getStatus()==null) ? brands.getStatus(): brandUpdateDTO.getStatus());
                     brandRepository.save(brands);
                 } else
                     throw new AppException("No such brand exist :(", HttpStatus.BAD_REQUEST);

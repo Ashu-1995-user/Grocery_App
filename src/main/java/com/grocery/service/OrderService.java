@@ -42,8 +42,8 @@ public class OrderService {
             if (user.isPresent() && address.isPresent()) {
                 Orders order = Orders.builder()
                         .user(user.get())
-                        .addressId(address.get())
-                        .promoId((promo.isPresent()) ? promo.get() : null)
+                        .address(address.get())
+                        .promoCode((promo.isPresent()) ? promo.get() : null)
                         .deliveryType(orderRequestDTO.getDeliveryType())
                         .deliveryOption(orderRequestDTO.getDeliveryOption())
                         .code(orderRequestDTO.getCode())
@@ -148,8 +148,8 @@ public CommonResponseDTO addOrder(int amount) throws RazorpayException {
                 Optional<Orders> orderOptional = orderRepository.findById(orderUpdateDTO.getOrderId());
                 if (orderOptional.isPresent()) {
                     Orders order = orderOptional.get();
-                    order.setAddressId(address.get());
-                    order.setPromoId((promo.isPresent())? promo.get() : null);
+                    order.setAddress(address.get());
+                    order.setPromoCode((promo.isPresent())? promo.get() : null);
                     order.setDeliveryType(orderUpdateDTO.getDeliveryType());
                     order.setDeliveryOption(orderUpdateDTO.getDeliveryOption());
                     order.setCode(orderUpdateDTO.getCode());

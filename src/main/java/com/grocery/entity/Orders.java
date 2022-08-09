@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.json.JSONObject;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -24,9 +23,9 @@ public class Orders {
     @DBRef
     private Users user;
     @DBRef
-    private Addresses addressId;
+    private Addresses address;
     @DBRef
-    private PromoCodes promoId;
+    private PromoCodes promoCode;
 
     private String deliveryType;
     private String deliveryOption;

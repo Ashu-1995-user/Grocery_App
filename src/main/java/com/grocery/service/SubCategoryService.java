@@ -29,7 +29,7 @@ public class SubCategoryService {
                 SubCategories categories = SubCategories.builder()
                         .name(subCategoryRequestDTO.getName())
                         .description(subCategoryRequestDTO.getDescription())
-                        .status(Status.ACTIVE.name())
+                        .status((subCategoryRequestDTO.getStatus()==null) ? Status.ACTIVE.name(): subCategoryRequestDTO.getStatus())
                         .category(category.get())
                         .created(new Date())
                         .modified(new Date())
@@ -69,6 +69,7 @@ public class SubCategoryService {
                     subcategory.setName(subCategoryUpdateDTO.getName());
                     subcategory.setDescription(subCategoryUpdateDTO.getDescription());
                     subcategory.setModified(new Date());
+                    subcategory.setStatus((subCategoryUpdateDTO.getStatus()==null) ? subcategory.getStatus(): subCategoryUpdateDTO.getStatus());
                     subCategoryRepository.save(subcategory);
                 } else
                     throw new AppException("Sorry!! No such active Sub-Category available :(", HttpStatus.BAD_REQUEST);

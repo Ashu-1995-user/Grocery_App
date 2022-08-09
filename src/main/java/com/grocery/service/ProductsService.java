@@ -82,7 +82,7 @@ public class ProductsService {
                         .ratePer(productRequestDTO.getRatePer())
                         .totalStock(productRequestDTO.getTotalStock())
                         .alertStock(productRequestDTO.getAlertStock())
-                        .status(Status.ACTIVE.name())
+                        .status((productRequestDTO.getStatus()==null) ? Status.ACTIVE.name(): productRequestDTO.getStatus())
                         .created(new Date())
                         .modified(new Date())
                         .build();
@@ -111,6 +111,7 @@ public class ProductsService {
                     product.setTotalStock(productRequestDTO.getTotalStock());
                     product.setAlertStock(productRequestDTO.getAlertStock());
                     product.setModified(new Date());
+                    product.setStatus((productRequestDTO.getStatus()==null) ? product.getStatus(): productRequestDTO.getStatus());
                     productsRepository.save(product);
                 } else
                     throw new AppException("No such active product exist", HttpStatus.BAD_REQUEST);

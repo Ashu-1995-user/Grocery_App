@@ -35,8 +35,8 @@ public class CartItemService {
            Optional<Products> products = productsRepository.findById(cartItemRequestDTO.getProductId());
            if (user.isPresent() && products.isPresent()) {
                CartItem cartItem = CartItem.builder()
-                       .userId(user.get())
-                       .productId(products.get())
+                       .user(user.get())
+                       .product(products.get())
                        .quantity(cartItemRequestDTO.getQuantity())
                        .build();
                cartItemRepository.save(cartItem);

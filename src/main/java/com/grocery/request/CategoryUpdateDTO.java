@@ -8,6 +8,7 @@ public class CategoryUpdateDTO {
         private String description;
         private String image;
         private String mobileImage;
+        private String status;
 
 
 
