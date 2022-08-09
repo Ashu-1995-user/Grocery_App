@@ -3,10 +3,7 @@ package com.grocery.entity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import lombok.*;
-import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
-
-import javax.persistence.Entity;
 import javax.persistence.Id;
 import java.util.Date;
 @Data

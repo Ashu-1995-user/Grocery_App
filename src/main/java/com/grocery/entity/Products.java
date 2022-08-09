@@ -23,9 +23,8 @@ public class Products {
     private Categories category;
     @DBRef
     private SubCategories subCategory;
-   @DBRef
-   private Brands brandId;
-
+    @DBRef
+    private Brands brand;
     private String image;
     private Double price;
     private String priceRange;

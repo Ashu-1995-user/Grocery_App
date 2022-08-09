@@ -27,7 +27,7 @@ public class CategoryService {
                     .description(categoryRequestDTO.getDescription())
                     .image(categoryRequestDTO.getImage())
                     .mobileImage(categoryRequestDTO.getMobileImage())
-                    .status(Status.ACTIVE.name())
+                    .status((categoryRequestDTO.getStatus()==null) ? Status.ACTIVE.name(): categoryRequestDTO.getStatus())
                     .created(new Date())
                     .modified(new Date())
                     .build();

@@ -76,7 +76,7 @@ public class CartItemService {
         }else
                 throw new AppException("Invalid User Id", HttpStatus.BAD_REQUEST);
         }
-    public CommonResponseDTO updateCartItemDetails(CartItemUpdateDTO cartItemUpdateDTO)  throws Exception{
+    public CommonResponseDTO updateCartItemDetails(CartItemUpdateDTO cartItemUpdateDTO){
         if(!"".equalsIgnoreCase(cartItemUpdateDTO.getCartId()) || cartItemUpdateDTO.getCartId()!=null) {
             Optional<CartItem> cartItemOptional = cartItemRepository.findById(cartItemUpdateDTO.getCartId());
             if (cartItemOptional.isPresent()) {
