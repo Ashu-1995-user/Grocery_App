@@ -71,7 +71,7 @@ public class OrderService {
         return CommonResponseDTO.builder().code(200).message("Successfully added new Order").build();
     }
 public CommonResponseDTO addOrder(int amount) throws RazorpayException {
-    var client=new RazorpayClient("rzp_test_BRBJClPAqYsZFk","aPLB2I1Ny4fvdGSSjnmaa9Na");
+    RazorpayClient client=new RazorpayClient("rzp_test_BRBJClPAqYsZFk","aPLB2I1Ny4fvdGSSjnmaa9Na");
     JSONObject obj=new JSONObject();
     obj.put("amount",amount*100);
     obj.put("currency","INR");

@@ -18,8 +18,6 @@ import java.net.URISyntaxException;
 @Configuration
 @EnableMongoRepositories(basePackages = "com.grocery.repository")
 public class MongoConfig extends AbstractMongoClientConfiguration {
-    /*@Value("${spring.data.mongodb.port}")
-    private String port;*/
      
     @Value("${spring.data.mongodb.uri}")
     private String dbName;
