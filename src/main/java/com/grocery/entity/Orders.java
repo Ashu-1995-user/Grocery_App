@@ -26,7 +26,8 @@ public class Orders {
     private Addresses address;
     @DBRef
     private PromoCodes promoCode;
-
+    @DBRef
+    private CartItem cartItems;
     private String deliveryType;
     private String deliveryOption;
     private String code;
@@ -43,6 +44,8 @@ public class Orders {
     private String receipt;
     private int amount;
     private String currency;
+    private String RazorPayOrderId;
+    private String RazorPayReceipt;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date paymentDate;
 

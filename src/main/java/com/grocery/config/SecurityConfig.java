@@ -61,7 +61,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers(
                         "/user", "/authenticate", "/verifyOTP",
-                        "/user/register",
+                        "/user/register","/order/{orderId}",
                         "**/swagger-resources/**",
                         "/swagger-ui.html",
                         "/v2/api-docs",

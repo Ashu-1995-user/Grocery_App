@@ -3,10 +3,7 @@ package com.grocery.service;
 import com.grocery.entity.*;
 import com.grocery.enums.Status;
 import com.grocery.exception.AppException;
-import com.grocery.repository.AddressesRepository;
-import com.grocery.repository.OrderRepository;
-import com.grocery.repository.PromoCodesRepository;
-import com.grocery.repository.UserRepository;
+import com.grocery.repository.*;
 import com.grocery.request.OrderRequestDTO;
 import com.grocery.request.OrderUpdateDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
@@ -31,19 +28,21 @@ public class OrderService {
     private AddressesRepository addressesRepository;
     @Autowired
     private PromoCodesRepository promoCodesRepository;
-
-    public CommonResponseDTO addNewOrder(OrderRequestDTO orderRequestDTO)  {
+    @Autowired
+    private CartItemRepository cartItemRepository;
+    public CommonResponseDTO addOrderDetails(OrderRequestDTO orderRequestDTO)  {
         if(!"".equalsIgnoreCase(orderRequestDTO.getUserId())|| !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
                 ||orderRequestDTO.getUserId()!=null ||orderRequestDTO.getAddressId()!=null) {
             Optional<Users> user = userRepository.findById(orderRequestDTO.getUserId());
             Optional<Addresses> address = addressesRepository.findById(orderRequestDTO.getAddressId());
             Optional<PromoCodes> promo = promoCodesRepository.findById(orderRequestDTO.getPromoId());
-           // addOrder()
-            if (user.isPresent() && address.isPresent()) {
+            Optional<CartItem> cartItems = cartItemRepository.findById(orderRequestDTO.getCartItemId());
+            if (user.isPresent() && address.isPresent()&& cartItems.isPresent()) {
                 Orders order = Orders.builder()
                         .user(user.get())
                         .address(address.get())
                         .promoCode((promo.isPresent()) ? promo.get() : null)
+                        .cartItems(cartItems.get())
                         .deliveryType(orderRequestDTO.getDeliveryType())
                         .deliveryOption(orderRequestDTO.getDeliveryOption())
                         .code(orderRequestDTO.getCode())
@@ -65,19 +64,38 @@ public class OrderService {
                 orderRepository.save(order);
 
             } else
-                throw new AppException("Data is not available for User id or Address Id", HttpStatus.BAD_REQUEST);
+                throw new AppException("Data is not available for User id or Address Id and cartDetails", HttpStatus.BAD_REQUEST);
         }else
-            throw new AppException("Invalid  User id or Address Id", HttpStatus.BAD_REQUEST);
+            throw new AppException("Invalid  User id or Address Id or cartItemId", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Successfully added new Order").build();
     }
-public CommonResponseDTO addOrder(int amount) throws RazorpayException {
-    var client=new RazorpayClient("rzp_test_BRBJClPAqYsZFk","aPLB2I1Ny4fvdGSSjnmaa9Na");
-    JSONObject obj=new JSONObject();
-    obj.put("amount",amount*100);
-    obj.put("currency","INR");
-    obj.put("receipt","TNX_0096789");
-    client.orders.create(obj);
-   // orderRepository.save(obj);
+public CommonResponseDTO addOrder(String orderId) throws RazorpayException {
+    if(!"".equalsIgnoreCase(orderId) ||orderId!=null) {
+        var client = new RazorpayClient("rzp_test_BRBJClPAqYsZFk", "aPLB2I1Ny4fvdGSSjnmaa9Na");
+        Optional<Orders> order = orderRepository.findById(orderId);
+        System.out.println("order "+order);
+        if (order.isPresent()) {
+            Orders orders = order.get();
+            int amount = orders.getAmount();
+            JSONObject obj = new JSONObject();
+            obj.put("amount", amount * 100);
+            obj.put("currency", "INR");
+            obj.put("receipt", "TNX_0096789");
+            client.orders.create(obj);
+            String razorPayOrderId=client.orders.create(obj).toJson().getString("id");
+            String razorPayReceipt=client.orders.create(obj).toJson().getString("receipt");
+            OrderUpdateDTO orderUpdateDTO=new OrderUpdateDTO();
+            orderUpdateDTO.setOrderId(orderId);
+            orderUpdateDTO.setRazorPayReceipt(razorPayReceipt);
+            orderUpdateDTO.setAddressId(order.get().getAddress().getId());
+            orderUpdateDTO.setPromoId(order.get().getPromoCode().getId());
+            orderUpdateDTO.setRazorPayOrderId(razorPayOrderId);
+            updateOrderDetails(orderUpdateDTO);
+        } else
+            throw new AppException("Data is not available for Order Id", HttpStatus.BAD_REQUEST);
+    }else
+        throw new AppException("Invalid Order id", HttpStatus.BAD_REQUEST);
+
     return CommonResponseDTO.builder().code(200).message("Successfully order added ").build();
 }
     public CommonResponseDTO deleteOrders(String id) {
@@ -163,6 +181,8 @@ public CommonResponseDTO addOrder(int amount) throws RazorpayException {
                     order.setPaymentMethod(orderUpdateDTO.getPaymentMethod());
                     order.setPaymentDate(orderUpdateDTO.getPaymentDate());
                     order.setSpecialInstruction(orderUpdateDTO.getSpecialInstruction());
+                    order.setRazorPayOrderId(orderUpdateDTO.getRazorPayOrderId());
+                    order.setRazorPayReceipt(orderUpdateDTO.getRazorPayReceipt());
                      order.setModified(new Date());
                     orderRepository.save(order);
                 } else

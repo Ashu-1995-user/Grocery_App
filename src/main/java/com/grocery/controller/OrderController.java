@@ -23,21 +23,21 @@ public class OrderController {
     @PostMapping()
     public CommonResponseDTO addOrderDetails(
             @ApiParam(name = "OrderDetails", value = "New Order details", required = true)
-            @RequestBody OrderRequestDTO orderRequestDTO) throws Exception {
-        return orderService.addNewOrder(orderRequestDTO);
+            @RequestBody OrderRequestDTO orderRequestDTO) {
+        return orderService.addOrderDetails(orderRequestDTO);
     }
-  //  @ApiOperation(value = "Add new Order", notes = "${OrderController.addOrderDetails}")
-    @PostMapping("/add")
+  //  @ApiOperation(value = "Add new Order", notes = "${OrderController.addOrder}")
+    @PostMapping("{orderId}")
     public CommonResponseDTO addOrder(
-            @ApiParam(name = "OrderDetails", value = "New Order details", required = true)
-            @RequestParam int amount ) throws Exception {
-        return orderService.addOrder(amount);
+            @ApiParam(name = "orderId", value = "Enter Amount", required = true)
+            @PathVariable String orderId ) throws Exception {
+        return orderService.addOrder(orderId);
     }
    // @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteOrderDetails(
-            @ApiParam(name = "deleteOrderDetails", value = "Delete Order data", required = true)
-            @PathVariable String id) throws Exception
+            @ApiParam(name = "deleteOrderDetails", value = "Enter order id to Delete data", required = true)
+            @PathVariable String id)
     {
         return orderService.deleteOrders(id);
     }
@@ -46,7 +46,7 @@ public class OrderController {
     @PutMapping("/setStatus")
     public CommonResponseDTO updateOrderStatusDetails(
             @ApiParam(name = "updateOrderStatusDetails", value = "set Order status data", required = true)
-            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO)
     {
         return orderService.updateOrderStatus(statusUpdateRequestDTO);
     }
@@ -71,7 +71,7 @@ public class OrderController {
     @PutMapping()
     public CommonResponseDTO updateOrderAction(
             @ApiParam(name = "updateOrderAction", value = "Order details for update", required = true)
-            @RequestBody OrderUpdateDTO orderUpdateDTO) throws Exception {
+            @RequestBody OrderUpdateDTO orderUpdateDTO){
         return orderService.updateOrderDetails(orderUpdateDTO);
     }
 }
