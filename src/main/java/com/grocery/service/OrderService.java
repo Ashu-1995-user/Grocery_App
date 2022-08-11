@@ -73,6 +73,7 @@ public class OrderService {
     }
 public CommonResponseDTO addOrder(String orderId) throws RazorpayException {
     if(!"".equalsIgnoreCase(orderId) ||orderId!=null) {
+
         var client = new RazorpayClient("rzp_test_BRBJClPAqYsZFk", "aPLB2I1Ny4fvdGSSjnmaa9Na");
         Optional<Orders> order = orderRepository.findById(orderId);
         System.out.println("order "+order);
