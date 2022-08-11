@@ -36,8 +36,8 @@ public class OrderController {
    // @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteOrderDetails(
-            @ApiParam(name = "deleteOrderDetails", value = "Enter order id to Delete data", required = true)
-            @PathVariable String id)
+            @ApiParam(name = "deleteOrderDetails", value = "Delete Order data", required = true)
+            @PathVariable String id) throws Exception
     {
         return orderService.deleteOrders(id);
     }
@@ -46,7 +46,7 @@ public class OrderController {
     @PutMapping("/setStatus")
     public CommonResponseDTO updateOrderStatusDetails(
             @ApiParam(name = "updateOrderStatusDetails", value = "set Order status data", required = true)
-            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO)
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
     {
         return orderService.updateOrderStatus(statusUpdateRequestDTO);
     }
@@ -71,7 +71,7 @@ public class OrderController {
     @PutMapping()
     public CommonResponseDTO updateOrderAction(
             @ApiParam(name = "updateOrderAction", value = "Order details for update", required = true)
-            @RequestBody OrderUpdateDTO orderUpdateDTO){
+            @RequestBody OrderUpdateDTO orderUpdateDTO) throws Exception {
         return orderService.updateOrderDetails(orderUpdateDTO);
     }
 }
