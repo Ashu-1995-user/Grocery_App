@@ -27,9 +27,9 @@ public class OrderController {
         return orderService.addOrderDetails(orderRequestDTO);
     }
   //  @ApiOperation(value = "Add new Order", notes = "${OrderController.addOrder}")
-    @PostMapping("{orderId}")
+   @PostMapping("/{orderId}")
     public CommonResponseDTO addOrder(
-            @ApiParam(name = "orderId", value = "Enter Amount", required = true)
+            @ApiParam(name = "orderId", value = "Enter Order Id", required = true)
             @PathVariable String orderId ) throws Exception {
         return orderService.addOrder(orderId);
     }

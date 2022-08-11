@@ -42,16 +42,14 @@ public class Orders {
     private String paymentMethod;
     private String specialInstruction;
     private String status;
-    private String receipt;
-    private int amount;
-    private String currency;
-    private String RazorPayOrderId;
-    private String RazorPayReceipt;
-    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
-    private Date deliveryDate;
+
+    private RazorPay razorPay;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date paymentDate;
+
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
+    private Date deliveryDate;
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date created;
