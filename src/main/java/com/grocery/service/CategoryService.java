@@ -64,6 +64,7 @@ public class CategoryService {
                     category.setImage(categoryUpdateDTO.getImage());
                     category.setMobileImage(categoryUpdateDTO.getMobileImage());
                     category.setModified(new Date());
+                    category.setStatus((categoryUpdateDTO.getStatus()==null) ? category.getStatus(): categoryUpdateDTO.getStatus());
                     categoriesRepository.save(category);
                 } else
                     throw new AppException("Sorry!! No such Category exist :(", HttpStatus.BAD_REQUEST);

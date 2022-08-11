@@ -5,7 +5,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.json.JSONObject;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -25,10 +24,11 @@ public class Orders {
     @DBRef
     private Users user;
     @DBRef
-    private Addresses addressId;
+    private Addresses address;
     @DBRef
-    private PromoCodes promoId;
-
+    private PromoCodes promoCode;
+    @DBRef
+    private CartItem cartItems;
     private String deliveryType;
     private String deliveryOption;
     private String code;
@@ -45,6 +45,8 @@ public class Orders {
     private String receipt;
     private int amount;
     private String currency;
+    private String RazorPayOrderId;
+    private String RazorPayReceipt;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date deliveryDate;
 

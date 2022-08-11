@@ -16,4 +16,5 @@ public class ProductRequestDTO {
     private String ratePer;
     private Double totalStock;
     private Double alertStock;
+    private String status;
 }

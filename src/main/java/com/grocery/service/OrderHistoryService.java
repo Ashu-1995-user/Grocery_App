@@ -5,7 +5,6 @@ import com.grocery.entity.Orders;
 import com.grocery.exception.AppException;
 import com.grocery.repository.OrderHistoryRepository;
 import com.grocery.repository.OrderRepository;
-import com.grocery.repository.UserRepository;
 import com.grocery.request.OrderHistoryRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -14,7 +13,7 @@ import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-//--
+
 @Service
 public class OrderHistoryService {
 
@@ -22,13 +21,10 @@ public class OrderHistoryService {
     OrderRepository orderRepository;
 
     @Autowired
-    UserRepository userRepository;
-
-    @Autowired
     OrderHistoryRepository orderHistoryRepository;
 
-    public CommonResponseDTO addOrderToHistory(OrderHistoryRequestDTO orderHistoryRequestDTO){
-        if(!"".equalsIgnoreCase(orderHistoryRequestDTO.getOrderId()) ||orderHistoryRequestDTO.getOrderId()!=null) {
+    public CommonResponseDTO addOrderToHistory(OrderHistoryRequestDTO orderHistoryRequestDTO) {
+        if (!"".equalsIgnoreCase(orderHistoryRequestDTO.getOrderId()) || orderHistoryRequestDTO.getOrderId() != null) {
             Optional<Orders> order = orderRepository.findById(orderHistoryRequestDTO.getOrderId());
             if (order.isPresent()) {
                 OrderHistory orderHistory = OrderHistory.builder()
@@ -40,15 +36,15 @@ public class OrderHistoryService {
                 orderHistoryRepository.save(orderHistory);
             } else
                 throw new AppException("No Order is available", HttpStatus.BAD_REQUEST);
-        }else
+        } else
             throw new AppException("Invalid Order History id", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Successfully added order to history").build();
     }
 
-    public CommonResponseDTO getOrderHistoryList(String histId) throws Exception {
-        if(!"".equalsIgnoreCase(histId) || histId!=null) {
-            Optional<OrderHistory> promoCodesHistoryList = orderHistoryRepository.findById(histId);
-            if (promoCodesHistoryList.isPresent())
+   /* public CommonResponseDTO getOrderHistoryList(String userId) throws Exception {
+        if(!"".equalsIgnoreCase(userId) || userId!=null) {
+            Optional<List<OrderHistory>> promoCodesHistoryList = orderHistoryRepository.findById(userId);
+            if (promoCodesHistoryList.isPresent() && !promoCodesHistoryList.get().isEmpty())
                 return CommonResponseDTO.builder()
                         .code(200)
                         .message("Successfully returned order history list")
@@ -59,4 +55,5 @@ public class OrderHistoryService {
         }else
             throw new AppException("Invalid User id ", HttpStatus.BAD_REQUEST);
     }
+}*/
 }
