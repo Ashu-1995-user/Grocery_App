@@ -22,6 +22,7 @@ public class GroceryApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(GroceryApplication.class, args);
+		System.out.println("Local host connetcted...");
 	}
 
 

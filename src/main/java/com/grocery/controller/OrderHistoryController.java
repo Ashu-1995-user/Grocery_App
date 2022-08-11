@@ -27,10 +27,10 @@ public class OrderHistoryController {
     }
 
     //@ApiOperation(value = "Fetch list of orderHistorys for a user", notes = "${OrderHistoryController.getOrderHistoryList}")
-    @GetMapping("/{userId}")
+    @GetMapping("/{histId}")
     public CommonResponseDTO getOrderHistoryList(
-            @ApiParam(name = "userId", value = "user id", required = true)
-            @PathVariable(name = "userId") String userId) throws Exception {
-        return orderHistoryService.getOrderHistoryList(userId);
+            //@ApiParam(name = "userId", value = "user id", required = true)
+            @PathVariable(name = "histId") String histId) throws Exception {
+        return orderHistoryService.getOrderHistoryList(histId);
     }
 }

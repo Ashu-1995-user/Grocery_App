@@ -5,6 +5,7 @@ import com.grocery.entity.Orders;
 import com.grocery.exception.AppException;
 import com.grocery.repository.OrderHistoryRepository;
 import com.grocery.repository.OrderRepository;
+import com.grocery.repository.UserRepository;
 import com.grocery.request.OrderHistoryRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,9 @@ public class OrderHistoryService {
     OrderRepository orderRepository;
 
     @Autowired
+    UserRepository userRepository;
+
+    @Autowired
     OrderHistoryRepository orderHistoryRepository;
 
     public CommonResponseDTO addOrderToHistory(OrderHistoryRequestDTO orderHistoryRequestDTO){
@@ -28,7 +32,7 @@ public class OrderHistoryService {
             Optional<Orders> order = orderRepository.findById(orderHistoryRequestDTO.getOrderId());
             if (order.isPresent()) {
                 OrderHistory orderHistory = OrderHistory.builder()
-                        .order(order.get())
+                        .orders(order.get())
                         .orderStatus(orderHistoryRequestDTO.getOrderStatus())
                         .created(new Date())
                         .modified(new Date())
@@ -43,8 +47,8 @@ public class OrderHistoryService {
 
     public CommonResponseDTO getOrderHistoryList(String histId) throws Exception {
         if(!"".equalsIgnoreCase(histId) || histId!=null) {
-            Optional<List<OrderHistory>> promoCodesHistoryList = orderHistoryRepository.findByOrderUserId(histId);
-            if (promoCodesHistoryList.isPresent() && !promoCodesHistoryList.get().isEmpty())
+            Optional<OrderHistory> promoCodesHistoryList = orderHistoryRepository.findById(histId);
+            if (promoCodesHistoryList.isPresent())
                 return CommonResponseDTO.builder()
                         .code(200)
                         .message("Successfully returned order history list")

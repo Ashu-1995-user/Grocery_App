@@ -2,6 +2,7 @@ package com.grocery.controller;
 
 import com.grocery.request.OrderRequestDTO;
 import com.grocery.request.OrderUpdateDTO;
+import com.grocery.request.RazorPayRequestDTO;
 import com.grocery.request.StatusUpdateRequestDTO;
 import com.grocery.response.CommonResponseDTO;
 import com.grocery.service.OrderService;
@@ -30,9 +31,10 @@ public class OrderController {
     @PostMapping("/add")
     public CommonResponseDTO addOrder(
             @ApiParam(name = "OrderDetails", value = "New Order details", required = true)
-            @RequestParam int amount ) throws Exception {
-        return orderService.addOrder(amount);
+            @RequestBody RazorPayRequestDTO razorPayRequestDTO) throws Exception {
+        return orderService.addOrder(razorPayRequestDTO);
     }
+
    // @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteOrderDetails(
