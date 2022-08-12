@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping(value = "/user")
-@Api(value = "user")
+//@Api(value = "user")
 public class UsersController {
 
     @Autowired

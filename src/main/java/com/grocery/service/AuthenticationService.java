@@ -28,8 +28,10 @@ public class AuthenticationService {
 
     public AuthenticationResponse authenticate(MobileNumberRequest request) {
         Users user = userRepository.findByMobileNumber(request.getMobileNumber());
+        System.out.println("request.getMobileNumber()="+request.getMobileNumber());
         user.setOtp("1234");
         userRepository.save(user);
+        System.out.println(user);
         AuthenticationResponse response = new AuthenticationResponse();
         response.setMessage("OTP sent successfully.");
         return response;

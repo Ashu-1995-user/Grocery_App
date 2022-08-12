@@ -32,9 +32,9 @@ public class OrderService {
     private CartItemRepository cartItemRepository;
 
 
-    public CommonResponseDTO addOrderDetails(OrderRequestDTO orderRequestDTO) {
-        if (!"".equalsIgnoreCase(orderRequestDTO.getUserId()) || !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
-                || orderRequestDTO.getUserId() != null || orderRequestDTO.getAddressId() != null) {
+    public CommonResponseDTO addOrderDetails(OrderRequestDTO orderRequestDTO)  {
+        if(!"".equalsIgnoreCase(orderRequestDTO.getUserId())|| !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
+                ||orderRequestDTO.getUserId()!=null ||orderRequestDTO.getAddressId()!=null) {
             Optional<Users> user = userRepository.findById(orderRequestDTO.getUserId());
             Optional<Addresses> address = addressesRepository.findById(orderRequestDTO.getAddressId());
             Optional<PromoCodes> promo = promoCodesRepository.findById(orderRequestDTO.getPromoId());
@@ -192,4 +192,5 @@ public class OrderService {
 
         return CommonResponseDTO.builder().code(200).message("Successfully updated Order Details").build();
     }
+
 }

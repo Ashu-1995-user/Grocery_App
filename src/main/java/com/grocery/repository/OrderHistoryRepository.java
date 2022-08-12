@@ -10,5 +10,5 @@ import java.util.Optional;
 
 public interface OrderHistoryRepository extends MongoRepository<OrderHistory, String> {
 
-    Optional<List<OrderHistory>> findByOrderUserId(String id);
+    Optional<OrderHistory> findById(String id);
 }
