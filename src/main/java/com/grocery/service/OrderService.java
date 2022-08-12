@@ -75,7 +75,8 @@ public class OrderService {
     }
 
     public CommonResponseDTO addRazorOrder(String orderId) throws Exception {
-        String receiptNo = UUID.randomUUID().toString();
+        Random rnd = new Random();
+        int number = rnd.nextInt(999999);
         Optional<Orders> order = orderRepository.findById(orderId);
         if (order.isPresent()) {
             Orders orders = order.get();
@@ -84,7 +85,7 @@ public class OrderService {
             JSONObject obj = new JSONObject();
             obj.put("amount", totalPrice * 100);
             obj.put("currency", "INR");
-            obj.put("receipt", "TNX_" + receiptNo);
+            obj.put("receipt", "TNX_" + String.format("%06d", number));
             Order orderClient=client.orders.create(obj);
             //Embedded document for razorpay details - in one object holds the required data's
             RazorPay razorPayDocument = new RazorPay();

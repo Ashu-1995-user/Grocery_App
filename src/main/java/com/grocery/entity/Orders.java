@@ -10,6 +10,8 @@ import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import javax.persistence.Embedded;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import java.util.Date;
 
 @Data
@@ -20,6 +22,8 @@ import java.util.Date;
 public class Orders {
     @Id
     private String id;
+  //  @GeneratedValue(strategy = GenerationType.AUTO)
+
 
     @DBRef
     private Users user;
