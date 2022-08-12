@@ -31,7 +31,7 @@ public class OrderController {
     public CommonResponseDTO addOrder(
             @ApiParam(name = "orderId", value = "Enter Amount", required = true)
             @PathVariable String orderId ) throws Exception {
-        return orderService.addOrder(orderId);
+        return orderService.addRazorOrder(orderId);
     }
    // @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
     @DeleteMapping("/{id}")

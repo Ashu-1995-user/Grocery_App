@@ -25,5 +25,6 @@ public class OrderUpdateDTO {
     private String status;
     private String RazorPayOrderId;
     private String RazorPayReceipt;
+    private Date deliveryDate;
 
 }

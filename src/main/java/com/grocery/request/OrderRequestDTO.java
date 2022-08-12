@@ -23,6 +23,7 @@ public class OrderRequestDTO {
     private Date paymentDate;
     private String status;
     private String cartItemId;
+    private Date deliveryDate;
 
 
 }
