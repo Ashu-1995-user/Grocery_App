@@ -80,7 +80,7 @@ public class OrderService {
         if (order.isPresent()) {
             Orders orders = order.get();
             float totalPrice = Float.parseFloat(String.valueOf(orders.getTotalPrice()));
-            var client = new RazorpayClient("rzp_test_BRBJClPAqYsZFk", "aPLB2I1Ny4fvdGSSjnmaa9Na");
+            RazorpayClient client = new RazorpayClient("rzp_test_BRBJClPAqYsZFk", "aPLB2I1Ny4fvdGSSjnmaa9Na");
             JSONObject obj = new JSONObject();
             obj.put("amount", totalPrice * 100);
             obj.put("currency", "INR");
