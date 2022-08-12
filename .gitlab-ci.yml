@@ -3,7 +3,7 @@ services:
   - docker:dind
 stages:
   - build
-  - Build image
+  - package
 
 maven-build:
   image: maven:3-jdk-8
@@ -13,26 +13,9 @@ maven-build:
     paths:
       - target/*.jar
 
-
 docker-build:
-  image: docker:19.03.8
-  only:
-    refs:
-      - master
-  stage: Build image
-  cache:
-    untracked: true
-    key: "$CI_BUILD_REF_NAME"
-    paths:
-      - node_modules/
-  services:
-    - docker:19.03.8-dind
-  variables:
-    IMAGE_TAG: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
-  before_script:
-    - ls
-    - pwd
+  stage: package
   script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
-    - docker build -t $IMAGE_TAG .
-    - docker push $IMAGE_TAG
+  - docker build -t registry.gitlab.com/sts_java_training/grocery .
+  - docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN registry.gitlab.com
+  - docker push registry.gitlab.com/sts_java_training/grocery
