@@ -23,6 +23,8 @@ public class Users {
     private String email;
     private String otp = "";
     private String mobileNumber;
+    private String password;
+    private String confirmPassword;
     private String gender;
     private String avatar;
     private int isVerified;
