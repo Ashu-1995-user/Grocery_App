@@ -9,7 +9,6 @@ import java.util.Optional;
 
 @Repository
 public interface AddressesRepository extends MongoRepository<Addresses, String> {
-
     Optional<List<Addresses>> findByUserIdAndStatus(String userId, String status);
 
     Optional<Addresses> findByIdAndStatus(String addressId, String status);
