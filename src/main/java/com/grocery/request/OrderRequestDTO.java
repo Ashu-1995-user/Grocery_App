@@ -22,6 +22,8 @@ public class OrderRequestDTO {
     private String specialInstruction;
     private Date paymentDate;
     private String status;
+    private String cartItemId;
+    private Date deliveryDate;
 
 
 }

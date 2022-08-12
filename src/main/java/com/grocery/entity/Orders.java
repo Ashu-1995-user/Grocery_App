@@ -9,6 +9,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import javax.persistence.Embedded;
 import java.util.Date;
 
 @Data
@@ -26,7 +27,8 @@ public class Orders {
     private Addresses address;
     @DBRef
     private PromoCodes promoCode;
-
+    @DBRef
+    private CartItem cartItems;
     private String deliveryType;
     private String deliveryOption;
     private String code;
@@ -40,11 +42,13 @@ public class Orders {
     private String paymentMethod;
     private String specialInstruction;
     private String status;
-    private String receipt;
-    private int amount;
-    private String currency;
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
+    private Date deliveryDate;
+
+    private RazorPay razorPay;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date paymentDate;
+
 
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date created;

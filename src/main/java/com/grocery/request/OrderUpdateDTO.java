@@ -8,6 +8,7 @@ public class OrderUpdateDTO {
     private String orderId;
     private String addressId;
     private String promoId;
+    private String cartItemId;
     private String deliveryType;
     private String deliveryOption;
     private String code;
@@ -22,4 +23,8 @@ public class OrderUpdateDTO {
     private String specialInstruction;
     private Date paymentDate;
     private String status;
+    private String RazorPayOrderId;
+    private String RazorPayReceipt;
+    private Date deliveryDate;
+
 }
