@@ -32,6 +32,13 @@ public class UsersService {
         if(userSignUpRequestDTO.getEmail() != null && !userSignUpRequestDTO.getEmail().matches("^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$")) {
            throw new AppException("Please check your email", HttpStatus.BAD_REQUEST);
         }
+        if(!userSignUpRequestDTO.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}$") && userSignUpRequestDTO.getPassword()!=null && userSignUpRequestDTO.getPassword().length()<8) {
+           throw new AppException("Please check your password that matches Minimum eight characters, at least one letter, one number and one special character", HttpStatus.BAD_REQUEST);
+        }
+        if(!userSignUpRequestDTO.getPassword().equalsIgnoreCase(userSignUpRequestDTO.getConfirmPassword()))
+        {
+            throw new AppException("Password do not match Please enter correctly", HttpStatus.BAD_REQUEST);
+        }
         Optional<Users> user = Optional.ofNullable(userRepository.findByMobileNumber(userSignUpRequestDTO.getMobileNumber()));
         if(!user.isPresent()) {
             Users users = Users.builder()
@@ -40,6 +47,8 @@ public class UsersService {
                     .userName(userSignUpRequestDTO.getEmail())
                     .email(userSignUpRequestDTO.getEmail())
                     .mobileNumber(userSignUpRequestDTO.getMobileNumber())
+                    .password(userSignUpRequestDTO.getPassword())
+                    .confirmPassword(userSignUpRequestDTO.getConfirmPassword())
                     .gender(userSignUpRequestDTO.getGender())
                     .avatar(userSignUpRequestDTO.getAvatar())
                     .isVerified(0)
@@ -78,6 +87,8 @@ public class UsersService {
                     Users users = userOptional.get();
                     users.setFirstName(userUpdateRequestDTO.getFirstName());
                     users.setLastName(userUpdateRequestDTO.getLastName());
+                    users.setPassword(userUpdateRequestDTO.getPassword());
+                    users.setConfirmPassword(userUpdateRequestDTO.getConfirmPassword());
                     users.setAvatar(userUpdateRequestDTO.getAvatar());
                     users.setGender(userUpdateRequestDTO.getGender());
                     users.setSocialId(userUpdateRequestDTO.getSocialId());

@@ -9,6 +9,8 @@ public class UserSignUpRequestDTO {
     private String lastName;
     private String email;
     private String mobileNumber;
+    private String password;
+    private String confirmPassword;
     private String gender;
     private String avatar;
     private String deviceToken;
