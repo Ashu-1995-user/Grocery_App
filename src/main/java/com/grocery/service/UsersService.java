@@ -49,7 +49,6 @@ public class UsersService {
                     .mobileNumber(userSignUpRequestDTO.getMobileNumber())
                     .password(userSignUpRequestDTO.getPassword())
                     .confirmPassword(userSignUpRequestDTO.getConfirmPassword())
-                    .status(userSignUpRequestDTO.getStatus())
                     .gender(userSignUpRequestDTO.getGender())
                     .avatar(userSignUpRequestDTO.getAvatar())
                     .isVerified(0)
@@ -58,7 +57,7 @@ public class UsersService {
                     .deviceType(userSignUpRequestDTO.getDeviceType())
                     .socialId(userSignUpRequestDTO.getSocialId())
                     .role(userSignUpRequestDTO.getRole())
-                    .status(Status.ACTIVE.name())
+                    .status((userSignUpRequestDTO.getStatus()==null) ? Status.ACTIVE.name(): userSignUpRequestDTO.getStatus())
                     .created(new Date())
                     .modified(new Date())
                     .build();
@@ -91,7 +90,7 @@ public class UsersService {
                     users.setPassword(userUpdateRequestDTO.getPassword());
                     users.setConfirmPassword(userUpdateRequestDTO.getConfirmPassword());
                     users.setAvatar(userUpdateRequestDTO.getAvatar());
-                    users.setStatus(userUpdateRequestDTO.getStatus());
+                    users.setStatus((userUpdateRequestDTO.getStatus()==null) ? users.getStatus(): userUpdateRequestDTO.getStatus());
                     users.setGender(userUpdateRequestDTO.getGender());
                     users.setSocialId(userUpdateRequestDTO.getSocialId());
                     users.setModified(new Date());
