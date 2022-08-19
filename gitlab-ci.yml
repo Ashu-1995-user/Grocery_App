@@ -13,6 +13,7 @@ maven-build:
     paths:
       - target/*.jar
 
+######
 docker-build:
   stage: package
   script:
