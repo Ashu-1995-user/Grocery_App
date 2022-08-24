@@ -3,6 +3,7 @@ package com.grocery.controller;
 import com.grocery.entity.AuthRequest;
 import com.grocery.model.MobileNumberRequest;
 import com.grocery.response.AuthenticationResponse;
+import com.grocery.response.CommonResponseDTO;
 import com.grocery.service.AuthenticationService;
 import com.grocery.util.JwUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +29,7 @@ public class AuthenticationController {
     }
 
     @PostMapping("/authenticate")
-    public AuthenticationResponse authentication(@RequestBody MobileNumberRequest request) {
+    public CommonResponseDTO authentication(@RequestBody MobileNumberRequest request) {
        return userService.authenticate(request);
     }
 

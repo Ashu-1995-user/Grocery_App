@@ -7,6 +7,7 @@ import com.grocery.exception.AppException;
 import com.grocery.model.MobileNumberRequest;
 import com.grocery.repository.UserRepository;
 import com.grocery.response.AuthenticationResponse;
+import com.grocery.response.CommonResponseDTO;
 import com.grocery.util.JwUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,13 +27,14 @@ public class AuthenticationService {
     @Autowired
     JwUtil jwUtil;
 
-    public AuthenticationResponse authenticate(MobileNumberRequest request) {
+    public CommonResponseDTO authenticate(MobileNumberRequest request) {
         Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         user.setOtp("1234");
         userRepository.save(user);
-        AuthenticationResponse response = new AuthenticationResponse();
-        response.setMessage("OTP sent successfully.");
-        return response;
+        return CommonResponseDTO.builder()
+                .code(200)
+                .message("OTP sent successfully.")
+                .build();
     }
 
     public AuthenticationResponse authenticateUser(AuthRequest request) {
@@ -42,6 +44,10 @@ public class AuthenticationService {
         } catch (Exception exception) {
             throw new AppException(exception.getMessage(), HttpStatus.UNAUTHORIZED);
         }
+        /*return CommonResponseDTO<AuthenticationResponse>.builder()
+                .code(200)
+                .message("OTP sent successfully.")
+                .build();*/
         AuthenticationResponse response = new AuthenticationResponse();
         response.setToken(jwUtil.generateToken(user.getUserName()));
         response.setMessage("User Login Successfully.");
