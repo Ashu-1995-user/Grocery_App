@@ -34,7 +34,7 @@ public class AuthenticationController {
     }
 
     @PostMapping("/verifyOTP")
-    public AuthenticationResponse verifyOTP(@RequestBody AuthRequest authRequest) {
+    public CommonResponseDTO verifyOTP(@RequestBody AuthRequest authRequest) {
         return userService.authenticateUser(authRequest);
     }
 }

@@ -37,21 +37,20 @@ public class AuthenticationService {
                 .build();
     }
 
-    public AuthenticationResponse authenticateUser(AuthRequest request) {
+    public CommonResponseDTO authenticateUser(AuthRequest request) {
         Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUserName(), request.getOtp()));
         } catch (Exception exception) {
             throw new AppException(exception.getMessage(), HttpStatus.UNAUTHORIZED);
         }
-        /*return CommonResponseDTO<AuthenticationResponse>.builder()
-                .code(200)
-                .message("OTP sent successfully.")
-                .build();*/
         AuthenticationResponse response = new AuthenticationResponse();
         response.setToken(jwUtil.generateToken(user.getUserName()));
-        response.setMessage("User Login Successfully.");
-        return response;
+        return CommonResponseDTO.builder()
+                .code(200)
+                .message("User Login Successfully.")
+                .data(response)
+                .build();
     }
 
 }
