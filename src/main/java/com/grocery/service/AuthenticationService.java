@@ -7,6 +7,7 @@ import com.grocery.exception.AppException;
 import com.grocery.model.MobileNumberRequest;
 import com.grocery.repository.UserRepository;
 import com.grocery.response.AuthenticationResponse;
+import com.grocery.response.CommonResponseDTO;
 import com.grocery.util.JwUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,18 +27,17 @@ public class AuthenticationService {
     @Autowired
     JwUtil jwUtil;
 
-    public AuthenticationResponse authenticate(MobileNumberRequest request) {
+    public CommonResponseDTO authenticate(MobileNumberRequest request) {
         Users user = userRepository.findByMobileNumber(request.getMobileNumber());
-        System.out.println("request.getMobileNumber()="+request.getMobileNumber());
         user.setOtp("1234");
         userRepository.save(user);
-        System.out.println(user);
-        AuthenticationResponse response = new AuthenticationResponse();
-        response.setMessage("OTP sent successfully.");
-        return response;
+        return CommonResponseDTO.builder()
+                .code(200)
+                .message("OTP sent successfully.")
+                .build();
     }
 
-    public AuthenticationResponse authenticateUser(AuthRequest request) {
+    public CommonResponseDTO authenticateUser(AuthRequest request) {
         Users user = userRepository.findByMobileNumber(request.getMobileNumber());
         try {
             authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUserName(), request.getOtp()));
@@ -46,8 +46,11 @@ public class AuthenticationService {
         }
         AuthenticationResponse response = new AuthenticationResponse();
         response.setToken(jwUtil.generateToken(user.getUserName()));
-        response.setMessage("User Login Successfully.");
-        return response;
+        return CommonResponseDTO.builder()
+                .code(200)
+                .message("User Login Successfully.")
+                .data(response)
+                .build();
     }
 
 }
