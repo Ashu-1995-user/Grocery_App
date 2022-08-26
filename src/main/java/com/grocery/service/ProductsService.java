@@ -36,7 +36,7 @@ public class ProductsService {
     @Autowired
     BrandRepository brandRepository;
 
-    public CommonResponseDTO getProductList() throws Exception {
+    public CommonResponseDTO getProductList() {
             Optional<List<Products>> productsList = productsRepository.findByStatus(Status.ACTIVE.name());
             if (productsList.isPresent() && !productsList.get().isEmpty())
                 return CommonResponseDTO.builder()
@@ -48,6 +48,22 @@ public class ProductsService {
                 throw new AppException("Sorry!! No product available :(", HttpStatus.BAD_REQUEST);
     }
 
+    public CommonResponseDTO getProductBySubCategoryId(String subCategoryId)  {
+        if(!"".equalsIgnoreCase(subCategoryId) || subCategoryId!=null) {
+            System.out.println("SubCategoryId "+subCategoryId);
+            Optional<List<Products>> productsList = productsRepository.findBySubCategoryIdAndStatus(subCategoryId,Status.ACTIVE.name());
+            System.out.println("productsList "+productsList);
+            if (productsList.isPresent())
+                return CommonResponseDTO.builder()
+                        .code(200)
+                        .message("Successfully returned product details")
+                        .data(productsList.get())
+                        .build();
+            else
+                throw new AppException("No Product submitted for Subcategory", HttpStatus.BAD_REQUEST);
+        }else
+            throw new AppException("Invalid SubCategoryId Id", HttpStatus.BAD_REQUEST);
+    }
     public CommonResponseDTO getProductById(String id)  {
         if(!"".equalsIgnoreCase(id) || id!=null) {
             Optional<Products> productsList = productsRepository.findByIdAndStatus(id, Status.ACTIVE.name());

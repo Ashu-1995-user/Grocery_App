@@ -15,4 +15,8 @@ public interface ProductsRepository extends MongoRepository<Products, String> {
     Optional<List<Products>> findByStatus(String status);
 
     Optional<Products> findByIdAndStatus(String id, String name);
+
+    Optional<List<Products>> findBySubCategoryIdAndStatus(String subCategoryId, String name);
+
+    Optional<List<Products>> findBySubCategoryId(String subCategoryId);
 }

@@ -28,14 +28,18 @@ public class ProductsController {
 
     //@ApiOperation(value = "Fetch list of products", notes = "${ProductsController.getProductList}")
     @GetMapping()
-    public CommonResponseDTO getProductList() throws Exception {
+    public CommonResponseDTO getProductList()  {
         return productsService.getProductList();
     }
 
     //@ApiOperation(value = "Fetch product details by Id", notes = "${ProductsController.getProductById}")
     @GetMapping("/{productId}")
-    public CommonResponseDTO getProductById(@PathVariable String id) throws Exception {
+    public CommonResponseDTO getProductById(@PathVariable String id)  {
         return productsService.getProductById(id);
+    }
+    @GetMapping("/subcategory/{subcategoryId}")
+    public CommonResponseDTO getProductBySubCategoryId(@PathVariable String subcategoryId)  {
+        return productsService.getProductBySubCategoryId(subcategoryId);
     }
 
     //@ApiOperation(value = "update existing product", notes = "${ProductsController.updateProduct}")
@@ -48,7 +52,7 @@ public class ProductsController {
 
     //@ApiOperation(value = "Delete product", notes = "${ProductsController.deleteProduct}")
     @DeleteMapping("/{id}")
-    public CommonResponseDTO deleteProduct(@PathVariable String id) throws Exception {
+    public CommonResponseDTO deleteProduct(@PathVariable String id) {
         return productsService.deleteProduct(id);
     }
 
