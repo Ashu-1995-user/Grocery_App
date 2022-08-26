@@ -8,5 +8,7 @@ import java.util.Optional;
 public interface OrderRepository extends MongoRepository<Orders,String> {
 
     Optional<List<Orders>> findByUserId(String id);
+
+    Optional<List<Orders>> findByRazorPay();
 }
 

@@ -16,9 +16,12 @@ import java.util.Date;
 @Document(collection = "order_history")
 public class OrderHistory {
     @Id
-    private String id;
+    private String histId;
     @DBRef
-    private Orders order;
+    private Orders orders;
+    @DBRef
+    private Users users;
+
     private String orderStatus;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Kolkata")
     private Date created;

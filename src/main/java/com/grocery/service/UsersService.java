@@ -32,7 +32,13 @@ public class UsersService {
         if (userSignUpRequestDTO.getEmail() != null && !userSignUpRequestDTO.getEmail().matches("^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$")) {
             throw new AppException("Please check your email", HttpStatus.BAD_REQUEST);
         }
-
+        if(!userSignUpRequestDTO.getPassword().matches("^(?=.*[A-Za-z])(?=.*\\d)(?=.*[@$!%*#?&])[A-Za-z\\d@$!%*#?&]{8,}$") && userSignUpRequestDTO.getPassword()!=null && userSignUpRequestDTO.getPassword().length()<8) {
+           throw new AppException("Please check your password that matches Minimum eight characters, at least one letter, one number and one special character", HttpStatus.BAD_REQUEST);
+        }
+        if(!userSignUpRequestDTO.getPassword().equalsIgnoreCase(userSignUpRequestDTO.getConfirmPassword()))
+        {
+            throw new AppException("Password do not match Please enter correctly", HttpStatus.BAD_REQUEST);
+        }
         Optional<Users> user = Optional.ofNullable(userRepository.findByMobileNumber(userSignUpRequestDTO.getMobileNumber()));
         if (!user.isPresent()) {
             Users users = Users.builder()
@@ -41,6 +47,8 @@ public class UsersService {
                     .userName(userSignUpRequestDTO.getEmail())
                     .email(userSignUpRequestDTO.getEmail())
                     .mobileNumber(userSignUpRequestDTO.getMobileNumber())
+                    .password(userSignUpRequestDTO.getPassword())
+                    .confirmPassword(userSignUpRequestDTO.getConfirmPassword())
                     .gender(userSignUpRequestDTO.getGender())
                     .avatar(userSignUpRequestDTO.getAvatar())
                     .isVerified(0)
@@ -49,7 +57,7 @@ public class UsersService {
                     .deviceType(userSignUpRequestDTO.getDeviceType())
                     .socialId(userSignUpRequestDTO.getSocialId())
                     .role(userSignUpRequestDTO.getRole())
-                    .status(Status.ACTIVE.name())
+                    .status((userSignUpRequestDTO.getStatus()==null) ? Status.ACTIVE.name(): userSignUpRequestDTO.getStatus())
                     .created(new Date())
                     .modified(new Date())
                     .build();
@@ -72,22 +80,25 @@ public class UsersService {
             throw new AppException("No such active User exist", HttpStatus.BAD_REQUEST);
     }
 
-    public CommonResponseDTO updateUserDetails(UserUpdateRequestDTO userUpdateRequestDTO) {
-        if (userUpdateRequestDTO.getUserId() != null && userUpdateRequestDTO.getUserId() != "") {
-            Optional<Users> userOptional = userRepository.findByIdAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
-            if (userOptional.isPresent()) {
-                Users users = userOptional.get();
-                users.setFirstName(userUpdateRequestDTO.getFirstName());
-                users.setLastName(userUpdateRequestDTO.getLastName());
-                users.setAvatar(userUpdateRequestDTO.getAvatar());
-                users.setGender(userUpdateRequestDTO.getGender());
-                users.setSocialId(userUpdateRequestDTO.getSocialId());
-                users.setModified(new Date());
-                userRepository.save(users);
+    public CommonResponseDTO updateUserDetails(UserUpdateRequestDTO userUpdateRequestDTO){
+            if (userUpdateRequestDTO.getUserId() != null && userUpdateRequestDTO.getUserId() != "") {
+                Optional<Users> userOptional = userRepository.findByIdAndStatus(userUpdateRequestDTO.getUserId(), Status.ACTIVE.name());
+                if (userOptional.isPresent()) {
+                    Users users = userOptional.get();
+                    users.setFirstName(userUpdateRequestDTO.getFirstName());
+                    users.setLastName(userUpdateRequestDTO.getLastName());
+                    users.setPassword(userUpdateRequestDTO.getPassword());
+                    users.setConfirmPassword(userUpdateRequestDTO.getConfirmPassword());
+                    users.setAvatar(userUpdateRequestDTO.getAvatar());
+                    users.setStatus((userUpdateRequestDTO.getStatus()==null) ? users.getStatus(): userUpdateRequestDTO.getStatus());
+                    users.setGender(userUpdateRequestDTO.getGender());
+                    users.setSocialId(userUpdateRequestDTO.getSocialId());
+                    users.setModified(new Date());
+                    userRepository.save(users);
+                } else
+                    throw new AppException("No such active user exist", HttpStatus.BAD_REQUEST);
             } else
-                throw new AppException("No such active user exist", HttpStatus.BAD_REQUEST);
-        } else
-            throw new AppException("Invalid user Id", HttpStatus.BAD_REQUEST);
+                throw new AppException("Invalid user Id", HttpStatus.BAD_REQUEST);
 
         return CommonResponseDTO.builder().code(200).message("Successfully updated user profile").build();
     }

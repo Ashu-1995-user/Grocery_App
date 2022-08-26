@@ -10,7 +10,7 @@ import java.util.Optional;
 public interface UserRepository extends MongoRepository<Users, String> {
     Users findByUserName(String userName);
 
-    Users findByMobileNumber(String userName);
+    Users findByMobileNumber(String mobileNumber);
 
     Optional<Users> findByMobileNumberAndStatus(String mobile, String status);
 

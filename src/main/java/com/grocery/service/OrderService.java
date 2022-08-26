@@ -32,9 +32,9 @@ public class OrderService {
     private CartItemRepository cartItemRepository;
 
 
-    public CommonResponseDTO addOrderDetails(OrderRequestDTO orderRequestDTO) {
-        if (!"".equalsIgnoreCase(orderRequestDTO.getUserId()) || !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
-                || orderRequestDTO.getUserId() != null || orderRequestDTO.getAddressId() != null) {
+    public CommonResponseDTO addOrderDetails(OrderRequestDTO orderRequestDTO)  {
+        if(!"".equalsIgnoreCase(orderRequestDTO.getUserId())|| !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
+                ||orderRequestDTO.getUserId()!=null ||orderRequestDTO.getAddressId()!=null) {
             Optional<Users> user = userRepository.findById(orderRequestDTO.getUserId());
             Optional<Addresses> address = addressesRepository.findById(orderRequestDTO.getAddressId());
             Optional<PromoCodes> promo = promoCodesRepository.findById(orderRequestDTO.getPromoId());
@@ -75,7 +75,8 @@ public class OrderService {
     }
 
     public CommonResponseDTO addRazorOrder(String orderId) throws Exception {
-        String receiptNo = UUID.randomUUID().toString();
+        Random rnd = new Random();
+        int number = rnd.nextInt(999999);
         Optional<Orders> order = orderRepository.findById(orderId);
         if (order.isPresent()) {
             Orders orders = order.get();
@@ -84,7 +85,7 @@ public class OrderService {
             JSONObject obj = new JSONObject();
             obj.put("amount", totalPrice * 100);
             obj.put("currency", "INR");
-            obj.put("receipt", "TNX_" + receiptNo);
+            obj.put("receipt", "TNX_" + String.format("%06d", number));
             Order orderClient=client.orders.create(obj);
             //Embedded document for razorpay details - in one object holds the required data's
             RazorPay razorPayDocument = new RazorPay();
@@ -191,4 +192,5 @@ public class OrderService {
 
         return CommonResponseDTO.builder().code(200).message("Successfully updated Order Details").build();
     }
+
 }

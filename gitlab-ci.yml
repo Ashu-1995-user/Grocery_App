@@ -13,9 +13,10 @@ maven-build:
     paths:
       - target/*.jar
 
+#...
 docker-build:
   stage: package
   script:
-  - docker build -t registry.gitlab.com/sts_java_training/grocery .
+  - docker build -t registry.gitlab.com/sts_java_training/grocery
   - docker login -u gitlab-ci-token -p $CI_BUILD_TOKEN registry.gitlab.com
   - docker push registry.gitlab.com/sts_java_training/grocery
