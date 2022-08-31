@@ -5,7 +5,6 @@ import com.grocery.request.CartItemUpdateDTO;
 import com.grocery.response.CommonResponseDTO;
 import com.grocery.service.CartItemService;
 import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -22,7 +21,7 @@ public class CartController {
     @PostMapping()
     public CommonResponseDTO addCartItemDetails(
             @ApiParam(name = "addCartItemDetails", value = "New CartItem details", required = true)
-            @RequestBody CartItemRequestDTO cartItemRequestDTO)  {
+            @RequestBody CartItemRequestDTO cartItemRequestDTO) {
         return cartItemService.addItemsToCart(cartItemRequestDTO);
     }
 
@@ -30,8 +29,7 @@ public class CartController {
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteCartItemDetails(
             @ApiParam(name = "deleteCartItemDetails", value = "Delete Items from the Cart", required = true)
-            @PathVariable String id) throws Exception
-    {
+            @PathVariable String id) throws Exception {
         return cartItemService.deleteCartItem(id);
     }
 
@@ -47,7 +45,7 @@ public class CartController {
     @PutMapping()
     public CommonResponseDTO updateItem(
             @ApiParam(name = "updateItem", value = "CartItem details for update", required = true)
-            @RequestBody  CartItemUpdateDTO cartItemUpdateDTO)  {
+            @RequestBody CartItemUpdateDTO cartItemUpdateDTO) {
         return cartItemService.updateCartItemDetails(cartItemUpdateDTO);
     }
 

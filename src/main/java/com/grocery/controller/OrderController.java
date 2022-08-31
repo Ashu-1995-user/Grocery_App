@@ -26,19 +26,20 @@ public class OrderController {
             @RequestBody OrderRequestDTO orderRequestDTO) {
         return orderService.addOrderDetails(orderRequestDTO);
     }
-  //  @ApiOperation(value = "Add new Order", notes = "${OrderController.addOrder}")
-   @PostMapping("/{orderId}")
+
+    //@ApiOperation(value = "Add new Order", notes = "${OrderController.addOrder}")
+    @PostMapping("/{orderId}")
     public CommonResponseDTO addOrder(
             @ApiParam(name = "orderId", value = "Enter Order Id", required = true)
-            @PathVariable String orderId ) throws Exception {
+            @PathVariable String orderId) throws Exception {
         return orderService.addRazorOrder(orderId);
     }
-   // @ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
+
+    //@ApiOperation(value = "delete existing Order", notes = "${OrderController.deleteOrderDetails}")
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteOrderDetails(
             @ApiParam(name = "deleteOrderDetails", value = "Delete Order data", required = true)
-            @PathVariable String id) throws Exception
-    {
+            @PathVariable String id) throws Exception {
         return orderService.deleteOrders(id);
     }
 
@@ -46,8 +47,7 @@ public class OrderController {
     @PutMapping("/setStatus")
     public CommonResponseDTO updateOrderStatusDetails(
             @ApiParam(name = "updateOrderStatusDetails", value = "set Order status data", required = true)
-            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
-    {
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception {
         return orderService.updateOrderStatus(statusUpdateRequestDTO);
     }
 
@@ -63,7 +63,7 @@ public class OrderController {
     @GetMapping("/getById")
     public CommonResponseDTO getOrderDetailsById(
             @ApiParam(name = "orderId", value = "order id", required = true)
-            @RequestParam(name = "orderId") String orderId)  {
+            @RequestParam(name = "orderId") String orderId) {
         return orderService.getOrderDetailsById(orderId);
     }
 

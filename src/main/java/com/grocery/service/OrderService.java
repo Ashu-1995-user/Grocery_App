@@ -32,9 +32,11 @@ public class OrderService {
     private CartItemRepository cartItemRepository;
 
 
-    public CommonResponseDTO addOrderDetails(OrderRequestDTO orderRequestDTO)  {
-        if(!"".equalsIgnoreCase(orderRequestDTO.getUserId())|| !"".equalsIgnoreCase(orderRequestDTO.getAddressId())
-                ||orderRequestDTO.getUserId()!=null ||orderRequestDTO.getAddressId()!=null) {
+    public CommonResponseDTO addOrderDetails(OrderRequestDTO orderRequestDTO) {
+        if (orderRequestDTO.getUserId() != null &&
+                orderRequestDTO.getAddressId() != null &&
+                !orderRequestDTO.getUserId().isEmpty() &&
+                !orderRequestDTO.getAddressId().isEmpty()) {
             Optional<Users> user = userRepository.findById(orderRequestDTO.getUserId());
             Optional<Addresses> address = addressesRepository.findById(orderRequestDTO.getAddressId());
             Optional<PromoCodes> promo = promoCodesRepository.findById(orderRequestDTO.getPromoId());
@@ -86,7 +88,7 @@ public class OrderService {
             obj.put("amount", totalPrice * 100);
             obj.put("currency", "INR");
             obj.put("receipt", "TNX_" + String.format("%06d", number));
-            Order orderClient=client.orders.create(obj);
+            Order orderClient = client.orders.create(obj);
             //Embedded document for razorpay details - in one object holds the required data's
             RazorPay razorPayDocument = new RazorPay();
             razorPayDocument.setRazorPayOrderId(orderClient.get("id").toString());
@@ -99,27 +101,26 @@ public class OrderService {
         }
         return CommonResponseDTO.builder().code(200).message("Successfully order added ").build();
     }
+
     public CommonResponseDTO deleteOrders(String id) {
         Optional<Orders> ordersOptional = orderRepository.findById(id);
         if (ordersOptional.isPresent()) {
             orderRepository.deleteById(id);
-        }else
+        } else
             throw new AppException("No such Order exist", HttpStatus.BAD_REQUEST);
         return CommonResponseDTO.builder().code(200).message("Order Deleted Successfully").build();
 
     }
 
-    public CommonResponseDTO updateOrderStatus(StatusUpdateRequestDTO statusUpdateRequestDTO)
-    {
-        if (statusUpdateRequestDTO.getId() != "" || statusUpdateRequestDTO.getId() != null) {
+    public CommonResponseDTO updateOrderStatus(StatusUpdateRequestDTO statusUpdateRequestDTO) {
+        if (statusUpdateRequestDTO.getId() != null && !statusUpdateRequestDTO.getId().isEmpty()) {
             Optional<Orders> orderOptional = orderRepository.findById(statusUpdateRequestDTO.getId());
-            if(orderOptional.isPresent())
-            {
-                Orders order=orderOptional.get();
+            if (orderOptional.isPresent()) {
+                Orders order = orderOptional.get();
                 order.setStatus(statusUpdateRequestDTO.getStatus());
                 order.setModified(new Date());
                 orderRepository.save(order);
-            }else
+            } else
                 throw new AppException("No such Order exist", HttpStatus.BAD_REQUEST);
         } else
             throw new AppException("Invalid Order id", HttpStatus.BAD_REQUEST);
@@ -127,8 +128,8 @@ public class OrderService {
         return CommonResponseDTO.builder().code(200).message("Order status updated Successfully").build();
     }
 
-    public CommonResponseDTO getAllOrderList(String id)  {
-        if(!"".equalsIgnoreCase(id) ||id!=null) {
+    public CommonResponseDTO getAllOrderList(String id) {
+        if (id != null && !id.isEmpty()) {
             Optional<List<Orders>> orders = orderRepository.findByUserId(id);
             if (orders.isPresent() && !orders.get().isEmpty())
                 return CommonResponseDTO.builder()
@@ -138,13 +139,13 @@ public class OrderService {
                         .build();
             else
                 throw new AppException("No Order submitted for User", HttpStatus.BAD_REQUEST);
-        }else
+        } else
             throw new AppException("Invalid User Id", HttpStatus.BAD_REQUEST);
 
     }
 
-    public CommonResponseDTO getOrderDetailsById(String id){
-        if(!"".equalsIgnoreCase(id) ||id!=null) {
+    public CommonResponseDTO getOrderDetailsById(String id) {
+        if (id != null && !id.isEmpty()) {
             Optional<Orders> orders = orderRepository.findById(id);
             if (orders.isPresent())
                 return CommonResponseDTO.builder()
@@ -154,21 +155,21 @@ public class OrderService {
                         .build();
             else
                 throw new AppException("No Order submitted for User", HttpStatus.BAD_REQUEST);
-        }else
+        } else
             throw new AppException("Invalid User Id", HttpStatus.BAD_REQUEST);
 
     }
 
 
-    public CommonResponseDTO updateOrderDetails(OrderUpdateDTO orderUpdateDTO){
-        Optional<Addresses> address= addressesRepository.findById(orderUpdateDTO.getAddressId());
-        Optional<PromoCodes> promo= promoCodesRepository.findById(orderUpdateDTO.getPromoId());
-        if (orderUpdateDTO.getOrderId() != null && orderUpdateDTO.getOrderId()  != "") {
+    public CommonResponseDTO updateOrderDetails(OrderUpdateDTO orderUpdateDTO) {
+        Optional<Addresses> address = addressesRepository.findById(orderUpdateDTO.getAddressId());
+        Optional<PromoCodes> promo = promoCodesRepository.findById(orderUpdateDTO.getPromoId());
+        if (orderUpdateDTO.getOrderId() != null && orderUpdateDTO.getOrderId() != "") {
             Optional<Orders> orderOptional = orderRepository.findById(orderUpdateDTO.getOrderId());
             if (orderOptional.isPresent()) {
                 Orders order = orderOptional.get();
                 order.setAddress(address.get());
-                order.setPromoCode((promo.isPresent())? promo.get() : null);
+                order.setPromoCode((promo.isPresent()) ? promo.get() : null);
                 order.setDeliveryType(orderUpdateDTO.getDeliveryType());
                 order.setDeliveryOption(orderUpdateDTO.getDeliveryOption());
                 order.setCode(orderUpdateDTO.getCode());

@@ -1,6 +1,7 @@
 package com.grocery.response;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.grocery.entity.Users;
 import lombok.Data;
 
 @Data
@@ -8,4 +9,5 @@ import lombok.Data;
 public class AuthenticationResponse {
     private String message;
     private String token;
+    private Users user;
 }

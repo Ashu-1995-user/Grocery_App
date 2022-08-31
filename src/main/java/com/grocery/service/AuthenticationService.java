@@ -46,11 +46,11 @@ public class AuthenticationService {
         }
         AuthenticationResponse response = new AuthenticationResponse();
         response.setToken(jwUtil.generateToken(user.getUserName()));
+        response.setUser(user);
         return CommonResponseDTO.builder()
                 .code(200)
                 .message("User Login Successfully.")
                 .data(response)
                 .build();
     }
-
 }

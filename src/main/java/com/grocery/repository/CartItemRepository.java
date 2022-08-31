@@ -9,4 +9,6 @@ public interface CartItemRepository extends MongoRepository<CartItem,String> {
 
     Optional<List<CartItem>> findByUserId(String userId);
 
+    Optional<CartItem> findByUserIdAndProductId(String userId, String product);
+
 }

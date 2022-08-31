@@ -27,8 +27,7 @@ public class CategoriesController {
 
     //@ApiOperation(value = "Fetch list of categories", notes = "${CategoriesController.getAllCategories}")
     @GetMapping()
-    public CommonResponseDTO getAllCategories()
-    {
+    public CommonResponseDTO getAllCategories() {
         return categoryService.getCategoryDetails();
     }
 
@@ -44,16 +43,15 @@ public class CategoriesController {
     @DeleteMapping("/{id}")
     public CommonResponseDTO deleteCategoryDetails(
             @ApiParam(name = "deleteCategoryDetails", value = "Delete Category data", required = true)
-            @PathVariable String id) throws Exception
-    {
+            @PathVariable String id) throws Exception {
         return categoryService.deleteCategory(id);
     }
+
     //@ApiOperation(value = "set status of categories", notes = "${CategoriesController.updateCategoryDetails}")
     @PutMapping("/setStatus")
     public CommonResponseDTO updateCategoryStatusDetails(
             @ApiParam(name = "updateCategoryStatusDetails", value = "set Category status data", required = true)
-            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception
-    {
+            @RequestBody StatusUpdateRequestDTO statusUpdateRequestDTO) throws Exception {
         return categoryService.updateCategoryStatus(statusUpdateRequestDTO);
     }
 }
