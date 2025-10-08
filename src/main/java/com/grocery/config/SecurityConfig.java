@@ -25,6 +25,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     private UserDetailsService userDetailsServiceService;
 
     private static final String[] AUTH_WHITELIST = {
+            "/",
             "/swagger-resources/**",
             "/swagger-ui.html",
             "/v2/api-docs",
@@ -60,10 +61,10 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     @Override
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf().disable().authorizeRequests().antMatchers(
-                        "/user", "/authenticate", "/verifyOTP",
+                        "/","/user", "/authenticate", "/verifyOTP",
                         "/user/register","/transaction","/order/{orderId}","/order",
                         "**/swagger-resources/**",
-                        "/swagger-ui.html",
+                        "/git init\n",
                         "/v2/api-docs",
                         "/v3/api-docs",
                         "/webjars/**",
