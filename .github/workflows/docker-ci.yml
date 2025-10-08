@@ -1,0 +1,56 @@
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches:
+      - main   # or master if that's your default branch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 1.8 (Maven)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+
+      - name: Build with Maven
+        run: mvn clean package -DskipTests
+
+      - name: Upload artifact (optional)
+        uses: actions/upload-artifact@v4
+        with:
+          name: grocery-jar
+          path: target/*.jar
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: build   # Wait for build job
+
+    permissions:
+      contents: read
+      packages: write    # REQUIRED to push to GHCR
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ashu-1995-user       # your GitHub username
+          password: ${{ secrets.GITHUB_TOKEN }}   # auto-generated for each workflow run
+
+      - name: Build Docker image
+        run: |
+          docker build -t ghcr.io/ashu-1995-user/grocery-app:latest .
+
+      - name: Push Docker image
+        run: |
+          docker push ghcr.io/ashu-1995-user/grocery-app:latest
